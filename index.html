@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dodd: a local workspace for your AI-assisted work</title>
+<meta name="description" content="Dodd keeps your tasks, missions, notes, session logs and scheduled jobs as markdown on your machine, with a dashboard and an MCP server your coding agents can use. Open source, MIT.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05090A">
+<link rel="canonical" href="https://dodd.zone/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dodd.zone/">
+<meta property="og:title" content="Dodd: your AI work, in one place you own">
+<meta property="og:description" content="A local workspace for one person's AI-assisted work: tasks, missions, notes, session logs and jobs as markdown, a dashboard, and an MCP server for Claude Code, Codex and Antigravity. MIT.">
+<meta property="og:image" content="https://dodd.zone/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Dodd dashboard's Today page beside the words: Your AI work, in one place you own.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="Dodd home">
+      <svg class="mark" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><path d="M7 3.5h10" stroke-linecap="round"/><circle cx="12" cy="14" r="6.5"/></svg>
+      <span>Dodd</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#agents">How it works</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#packs">Packs</a></li>
+        <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/README.md">Docs</a></li>
+        <li><a href="https://github.com/Dodd-Zone/dodd">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-text">
+      <p class="eyebrow">open source · MIT · runs on your machine</p>
+      <h1 id="hero-title">Your AI work, in one place you own.</h1>
+      <p class="lede">Dodd is a local workspace for one person's AI-assisted work. Tasks, missions, notes, session logs and scheduled jobs live as markdown in a folder you own. A dashboard shows all of it, and an MCP server lets Claude Code, Codex and Antigravity read and write it too.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/Dodd-Zone/dodd#quick-start">Get started</a>
+        <a class="btn" href="https://github.com/Dodd-Zone/dodd">View on GitHub</a>
+      </div>
+      <p class="facts">Node 24+ · Windows: used daily · Linux: self-tested, CI · macOS: not tested yet</p>
+    </div>
+    <div class="wrap-wide">
+      <figure class="shot shot-hero">
+        <picture>
+          <source type="image/avif" srcset="/img/today-1440.avif 1440w, /img/today-2400.avif 2400w" sizes="(min-width: 1320px) 1240px, 94vw">
+          <source type="image/webp" srcset="/img/today-1440.webp 1440w, /img/today-2400.webp 2400w" sizes="(min-width: 1320px) 1240px, 94vw">
+          <img src="/img/today-1440.jpg" width="1440" height="900" fetchpriority="high" alt="The Today page of the Dodd dashboard. A Needs you card lists three questions from agent sessions, one answered with yes or no and two with options. Below it the open agenda shows the most overdue task, a day late. A side column lists recent Claude Code and Codex sessions with commands to resume them.">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what-title">
+    <div class="wrap">
+      <h2 id="what-title" class="sr-only">What Dodd is</h2>
+      <ul class="pillars">
+        <li>
+          <h3>A workspace of plain files</h3>
+          <p>Everything is markdown in one folder: tasks, the inbox, missions, roadmaps, the library and session logs. Version it with git and read it with any editor.</p>
+        </li>
+        <li>
+          <h3>A dashboard to drive it</h3>
+          <p>A local dashboard shows what needs you today, what is running and what your agents left for review. By default it answers only on your own machine.</p>
+        </li>
+        <li>
+          <h3>A home for your agents</h3>
+          <p>A Claude Code plugin and an MCP server let agent sessions create tasks, ask you questions, log their work and pick up lessons from earlier sessions.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="features" class="section" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title" class="section-title">What you see</h2>
+      <p class="section-lede">Screens from Dodd v0.60.0, on sample data.</p>
+    </div>
+
+    <div class="wrap feature">
+      <div class="feature-text">
+        <h3>Tasks</h3>
+        <p>A register of your own work with keys, projects, priorities and due dates. Agents create and update tasks through MCP, and you see every change.</p>
+      </div>
+      <figure class="shot">
+        <picture>
+          <source type="image/avif" srcset="/img/tasks-1440.avif 1440w, /img/tasks-2400.avif 2400w" sizes="(min-width: 1100px) 760px, 94vw">
+          <source type="image/webp" srcset="/img/tasks-1440.webp 1440w, /img/tasks-2400.webp 2400w" sizes="(min-width: 1100px) 760px, 94vw">
+          <img src="/img/tasks-1440.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Tasks page. An overdue task is outlined at the top, then four tasks in progress, each with a project key such as ORBIT-2 or ATLAS-2, a priority, an owner of Me or AI, a due chip and labels.">
+        </picture>
+      </figure>
+    </div>
+
+    <div class="wrap feature flip">
+      <div class="feature-text">
+        <h3>Missions and roadmaps</h3>
+        <p>Group longer work into missions with their own sessions and evidence. A roadmap tracks the steps, and the decisions that wait on you sit at the top.</p>
+      </div>
+      <figure class="shot">
+        <picture>
+          <source type="image/avif" srcset="/img/roadmap-1440.avif 1440w, /img/roadmap-2400.avif 2400w" sizes="(min-width: 1100px) 760px, 94vw">
+          <source type="image/webp" srcset="/img/roadmap-1440.webp 1440w, /img/roadmap-2400.webp 2400w" sizes="(min-width: 1100px) 760px, 94vw">
+          <img src="/img/roadmap-1440.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A roadmap called Orbit 2.8 release train. A progress bar sits above a Waiting on you section with one decision, Ship Orbit 2.8.1 on Friday or wait for the crash fix, offered as options A and B. Below, the Candidate step lists one task in progress and one to do.">
+        </picture>
+      </figure>
+    </div>
+
+    <div class="wrap feature">
+      <div class="feature-text">
+        <h3>Review</h3>
+        <p>Agents propose; you decide. Knowledge updates and lesson candidates wait in one queue until you read the change and apply it or turn it down.</p>
+      </div>
+      <figure class="shot">
+        <picture>
+          <source type="image/avif" srcset="/img/review-1440.avif 1440w, /img/review-2400.avif 2400w" sizes="(min-width: 1100px) 760px, 94vw">
+          <source type="image/webp" srcset="/img/review-1440.webp 1440w, /img/review-2400.webp 2400w" sizes="(min-width: 1100px) 760px, 94vw">
+          <img src="/img/review-1440.jpg" width="1440" height="620" loading="lazy" decoding="async" alt="The Review queue with ten items that need a decision. Two pending knowledge updates for the ORBIT and ATLAS project notes are followed by lessons, each with a short title such as Run the cheap check before saying done.">
+        </picture>
+      </figure>
+    </div>
+
+    <div class="wrap feature flip">
+      <div class="feature-text">
+        <h3>Library and lessons</h3>
+        <p>Notes, missions, research and session logs in one searchable library. Lessons learned in one session are injected into later sessions when they apply.</p>
+      </div>
+      <figure class="shot">
+        <picture>
+          <source type="image/avif" srcset="/img/library-1440.avif 1440w, /img/library-2400.avif 2400w" sizes="(min-width: 1100px) 760px, 94vw">
+          <source type="image/webp" srcset="/img/library-1440.webp 1440w, /img/library-2400.webp 2400w" sizes="(min-width: 1100px) 760px, 94vw">
+          <img src="/img/library-1440.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Knowledge library. A register of inbox notes, an investigation, a session and a mission sits beside a reader that shows the mission Orbit release train 2.8 with its objective, status and linked session.">
+        </picture>
+      </figure>
+    </div>
+
+    <div class="wrap feature">
+      <div class="feature-text">
+        <h3>Sessions</h3>
+        <p>See your recent agent sessions, which ones are linked to a task or a log, and copy the command to resume one where it stopped.</p>
+      </div>
+      <figure class="shot">
+        <picture>
+          <source type="image/avif" srcset="/img/sessions-1440.avif 1440w, /img/sessions-2400.avif 2400w" sizes="(min-width: 1100px) 760px, 94vw">
+          <source type="image/webp" srcset="/img/sessions-1440.webp 1440w, /img/sessions-2400.webp 2400w" sizes="(min-width: 1100px) 760px, 94vw">
+          <img src="/img/sessions-1440.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Sessions page. A banner says four sessions from the last seven days are not linked to a task or a session log. A selected session shows Copy resume command, Link to a task, its turn and token counts and the start of the conversation.">
+        </picture>
+      </figure>
+    </div>
+
+    <div class="wrap feature flip">
+      <div class="feature-text">
+        <h3>Scheduled jobs</h3>
+        <p>Node scripts and <code>claude -p</code> runs on a schedule you set. A failing job shows up on Today with its error. Every Claude job ships switched off, because it spends tokens.</p>
+      </div>
+      <figure class="shot">
+        <picture>
+          <source type="image/avif" srcset="/img/jobs-1440.avif 1440w, /img/jobs-2400.avif 2400w" sizes="(min-width: 1100px) 760px, 94vw">
+          <source type="image/webp" srcset="/img/jobs-1440.webp 1440w, /img/jobs-2400.webp 2400w" sizes="(min-width: 1100px) 760px, 94vw">
+          <img src="/img/jobs-1440.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Jobs page. Jobs are grouped by source with their state, schedule and a strip of recent runs. The selected job, Lessons Intake, is failing; its panel shows the error, a failure streak of three runs, and Change schedule and Run now buttons.">
+        </picture>
+      </figure>
+    </div>
+
+    <div class="wrap duo">
+      <div class="duo-text">
+        <h3>On a phone</h3>
+        <p>The dashboard has its own phone layout, with a tab bar for Today, Review, Capture and Work.</p>
+        <h3>On your desktop</h3>
+        <p>The widget pack adds a small always-on-top bar on Windows. It shows what needs you, and its card opens the right page or takes a quick note.</p>
+        <figure class="widget">
+          <picture>
+            <source type="image/avif" srcset="/img/widget-bar-444.avif 444w, /img/widget-bar-888.avif 888w" sizes="444px">
+            <source type="image/webp" srcset="/img/widget-bar-444.webp 444w, /img/widget-bar-888.webp 888w" sizes="444px">
+            <img src="/img/widget-bar-444.jpg" width="444" height="32" loading="lazy" decoding="async" alt="The widget bar: Dodd, Failed, Lessons Intake times 3, 5 questions, plus 3 more.">
+          </picture>
+          <picture>
+            <source type="image/avif" srcset="/img/widget-card-444.avif 444w, /img/widget-card-888.avif 888w" sizes="444px">
+            <source type="image/webp" srcset="/img/widget-card-444.webp 444w, /img/widget-card-888.webp 888w" sizes="444px">
+            <img src="/img/widget-card-444.jpg" width="444" height="372" loading="lazy" decoding="async" alt="The widget card: Needs you 9, with a failed job and five questions, an Inbox count of 15, and Quick capture and Open dashboard buttons.">
+          </picture>
+        </figure>
+      </div>
+      <ul class="phones">
+        <li>
+          <picture>
+            <source type="image/avif" srcset="/img/phone-today-585.avif 585w, /img/phone-today-1170.avif 1170w" sizes="(min-width: 900px) 220px, 30vw">
+            <source type="image/webp" srcset="/img/phone-today-585.webp 585w, /img/phone-today-1170.webp 1170w" sizes="(min-width: 900px) 220px, 30vw">
+            <img src="/img/phone-today-585.jpg" width="585" height="1266" loading="lazy" decoding="async" alt="Today on a phone: the Needs you card with three questions waiting for an answer, above the tab bar.">
+          </picture>
+        </li>
+        <li>
+          <picture>
+            <source type="image/avif" srcset="/img/phone-tasks-585.avif 585w, /img/phone-tasks-1170.avif 1170w" sizes="(min-width: 900px) 220px, 30vw">
+            <source type="image/webp" srcset="/img/phone-tasks-585.webp 585w, /img/phone-tasks-1170.webp 1170w" sizes="(min-width: 900px) 220px, 30vw">
+            <img src="/img/phone-tasks-585.jpg" width="585" height="1266" loading="lazy" decoding="async" alt="Tasks on a phone: an overdue task and tasks in progress, stacked as cards.">
+          </picture>
+        </li>
+        <li>
+          <picture>
+            <source type="image/avif" srcset="/img/phone-review-585.avif 585w, /img/phone-review-1170.avif 1170w" sizes="(min-width: 900px) 220px, 30vw">
+            <source type="image/webp" srcset="/img/phone-review-585.webp 585w, /img/phone-review-1170.webp 1170w" sizes="(min-width: 900px) 220px, 30vw">
+            <img src="/img/phone-review-585.jpg" width="585" height="1266" loading="lazy" decoding="async" alt="Review on a phone: knowledge updates and lessons as cards with their status.">
+          </picture>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="agents" class="section band" aria-labelledby="agents-title">
+    <div class="wrap">
+      <h2 id="agents-title" class="section-title">Beside your agents, not instead of them</h2>
+      <p class="section-lede">Dodd does not run your agents. It gives them a place to put their work, and gives you one place to read it.</p>
+      <ol class="flow">
+        <li><span class="step">1</span><h3>Your agent</h3><p>A Claude Code, Codex or Antigravity session calls the Dodd MCP server.</p><p class="mono">task_create · inbox_capture · decision_ask · session_log_write</p></li>
+        <li><span class="step">2</span><h3>Your files</h3><p>The server writes markdown into your workspace folder.</p></li>
+        <li><span class="step">3</span><h3>Your dashboard</h3><p>The dashboard reads the same files and shows what changed and what needs an answer.</p></li>
+        <li><span class="step">4</span><h3>Your lessons</h3><p>Sessions note what went wrong. You accept the lessons worth keeping, and the plugin's hooks bring them into later sessions.</p></li>
+      </ol>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Where Dodd has been run, with each agent</caption>
+          <thead>
+            <tr><th scope="col">Platform</th><th scope="col">Claude Code</th><th scope="col">Codex</th><th scope="col">Antigravity</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Windows</th><td><span class="tag ok">Used daily</span></td><td><span class="tag">Self-tested locally</span></td><td><span class="tag">Self-tested locally</span></td></tr>
+            <tr><th scope="row">Linux, WSL</th><td><span class="tag">Self-tested</span></td><td><span class="tag">Self-tested</span></td><td><span class="tag">Self-tested</span></td></tr>
+            <tr><th scope="row">macOS</th><td><span class="tag off">Unverified</span></td><td><span class="tag off">Unverified</span></td><td><span class="tag off">Unverified</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Self-tested</strong>: the self-tests and sync scripts pass on throwaway workspaces, and CI runs the self-tests on Ubuntu. <strong>Unverified</strong>: never run on a Mac; reports and fixes are welcome. The full table is in the <a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/setup.md#platform-and-harness-support">setup guide</a>.</p>
+    </div>
+  </section>
+
+  <section id="install" class="section" aria-labelledby="install-title">
+    <div class="wrap install">
+      <div>
+        <h2 id="install-title" class="section-title">Quick start</h2>
+        <p>You need Node 24 or newer, pnpm 9.15.0 and git. These steps are for Windows; the setup guide has the Linux and macOS commands.</p>
+        <ol class="steps">
+          <li>Clone the core and install it (the commands on the right).</li>
+          <li>Copy <code>templates/workspace/</code> to a folder of your own and edit the paths in its <code>start.bat</code>, <code>CLAUDE.md</code> and <code>.claude/settings.json</code>.</li>
+          <li>Run <code>start.bat</code> and open <code>http://localhost:38472</code>.</li>
+          <li>Register the MCP server once with <code>claude mcp add</code>.</li>
+        </ol>
+        <p class="note">Dodd has no <code>init</code> command yet, so the first setup takes a few minutes of editing. <a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/setup.md">Read the setup guide</a>.</p>
+      </div>
+      <figure class="code">
+        <figcaption>Terminal</figcaption>
+<pre><code>git clone https://github.com/Dodd-Zone/dodd.git dodd-core
+cd dodd-core
+pnpm install --frozen-lockfile
+node ops/scripts/ensure-native.mjs</code></pre>
+      </figure>
+    </div>
+  </section>
+
+  <section id="packs" class="section" aria-labelledby="packs-title">
+    <div class="wrap">
+      <h2 id="packs-title" class="section-title">Packs</h2>
+      <p class="section-lede">Optional features you add to a workspace. Each lives in its own repository.</p>
+      <ul class="packs">
+        <li><h3>GitHub</h3><p>Review requests, your pull requests and assigned issues, in Dodd.</p><a href="https://github.com/Dodd-Zone/dodd-pack-github">dodd-pack-github</a></li>
+        <li><h3>Worktrees</h3><p>The <code>dodd wt</code> worktree tool and a Worktrees page on the dashboard.</p><a href="https://github.com/Dodd-Zone/dodd-pack-worktree-monitoring">dodd-pack-worktree-monitoring</a></li>
+        <li><h3>Widget</h3><p>A small always-on-top Windows widget that shows workspace health.</p><a href="https://github.com/Dodd-Zone/dodd-pack-widget">dodd-pack-widget</a></li>
+        <li><h3>Workspace automation</h3><p>Scheduled maintenance for a workspace, such as committing content.</p><a href="https://github.com/Dodd-Zone/dodd-pack-workspace-automation">dodd-pack-workspace-automation</a></li>
+        <li><h3>Agent integration</h3><p><code>dodd sync</code> for Claude Code, Codex and Antigravity homes, and Dodd's Git checks.</p><a href="https://github.com/Dodd-Zone/dodd-pack-agent-integration">dodd-pack-agent-integration</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band" aria-labelledby="oss-title">
+    <div class="wrap oss">
+      <h2 id="oss-title" class="section-title">Open source</h2>
+      <p>Dodd is released under the MIT license. Contributions are welcome: pull requests go to the <code>stage</code> branch, small and with one purpose. Report security problems privately, not in a public issue.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Dodd-Zone/dodd">Source code</a></li>
+        <li><a href="https://github.com/Dodd-Zone/.github/blob/main/CONTRIBUTING.md">Contributing</a></li>
+        <li><a href="https://github.com/Dodd-Zone/.github/blob/main/SECURITY.md">Security policy</a></li>
+        <li><a href="https://github.com/Dodd-Zone/.github/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <p>Dodd · MIT license · © 2026 Dodd contributors</p>
+    <p>This site sets no cookies and loads nothing from other sites.</p>
+  </div>
+</footer>
+</body>
+</html>
