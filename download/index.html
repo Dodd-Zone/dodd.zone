@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dōdd · Download</title>
-<meta name="description" content="Install Dōdd from source, create a local workspace and connect your coding agents.">
+<meta name="description" content="Install Dōdd, create a local workspace and connect your coding agents.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05090A">
 <link rel="canonical" href="https://dodd.zone/download/">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/styles.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dōdd · Download">
-<meta property="og:description" content="Install Dōdd from source, create a local workspace and connect your coding agents.">
+<meta property="og:description" content="Install Dōdd, create a local workspace and connect your coding agents.">
 <meta property="og:url" content="https://dodd.zone/download/">
 <meta property="og:image" content="https://dodd.zone/og.png">
 <meta property="og:image:alt" content="Dōdd. Many agents. One plan.">
@@ -35,23 +35,35 @@
 <main id="main" tabindex="-1">
 <article class="reading">
   <h1>Download Dōdd</h1>
-  <p>Use the source checkout to set up a local workspace and connect your coding agents.</p>
-  <section id="source">
-    <h2>Install from source</h2>
-    <p>For Dōdd v0.61.0, install Node.js 24 or newer, Git and pnpm 9.15.0. Run these commands from the folder that will hold your checkout and workspace.</p>
-    <div class="cmd"><pre><code>git clone --branch v0.61.0 https://github.com/Dodd-Zone/dodd.git dodd-core
+  <p>Install Dōdd and create the local workspace your coding agents will open.</p>
+  <section id="setup">
+    <h2>Set up your workspace</h2>
+    <p>Use Node.js 24 or newer. Prebuilt releases are available for Windows x64, Linux x64 and Apple silicon macOS. The macOS build is unverified on hardware. Install Git if you want to add packs.</p>
+    <div class="cmd"><pre><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
+    <p>Setup downloads and verifies the core release, creates your workspace, and offers packs and agent integrations. It starts the dashboard by default. Open your coding agent in the workspace folder that setup created.</p>
+  </section>
+  <section id="start">
+    <h2>Start Dōdd again</h2>
+    <p>Install the CLI globally once to use <code>dodd</code> directly.</p>
+    <div class="cmd"><pre><code>npm install -g @dodd-zone/dodd</code></pre></div>
+    <div class="cmd"><pre><code>dodd start</code></pre></div>
+    <p>You can also run <code>npx @dodd-zone/dodd@latest start</code>.</p>
+  </section>
+  <section id="maintenance">
+    <h2>Update or roll back</h2>
+    <p>For release installs, run <code>dodd update</code> when you want to install a newer version. Run <code>dodd rollback</code> to preview a return to the previous installed version.</p>
+    <p><a href="https://github.com/Dodd-Zone/dodd/blob/v0.61.0/docs/setup.md#install">Setup and platform guide on GitHub ↗</a></p>
+  </section>
+  <details id="source">
+    <summary>Install from source</summary>
+    <div>
+      <p>For Dōdd v0.61.0, install Node.js 24 or newer, Git and pnpm 9.15.0. Run these commands from the folder that will hold your checkout and workspace.</p>
+      <div class="cmd"><pre><code>git clone --branch v0.61.0 https://github.com/Dodd-Zone/dodd.git dodd-core
 cd dodd-core
 pnpm install --frozen-lockfile
 node ops/scripts/ensure-native.mjs
 node ops/scripts/dodd.mjs setup</code></pre></div>
-    <p>Setup creates the workspace beside core, offers packs and agent setup, and starts the dashboard. Use the tagged guide to check prerequisites and platform support.</p>
-    <p><a href="https://github.com/Dodd-Zone/dodd/blob/v0.61.0/docs/setup.md#from-source">Full source setup guide on GitHub ↗</a></p>
-  </section>
-  <details>
-    <summary>About the npm installer</summary>
-    <div>
-      <p>Core v0.61.0 has release artifacts. The npm package still contains a placeholder, so use the source steps above for now.</p>
-      <p><a href="https://github.com/Dodd-Zone/dodd-cli">CLI project on GitHub ↗</a></p>
+      <p><a href="https://github.com/Dodd-Zone/dodd/blob/v0.61.0/docs/setup.md#from-source">Source setup guide on GitHub ↗</a></p>
     </div>
   </details>
 </article>
