@@ -4,9 +4,9 @@ Static site for [Dōdd](https://github.com/Dodd-Zone/dodd), an open-source local
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Home page, with an interactive workflow and a static outline |
-| `docs/index.html` | Visual guides with links to GitHub reference docs |
-| `download/index.html` | Source installation and CLI availability |
+| `index.html` | Home page, with a looping workflow and a static outline |
+| `docs/` | Visual examples, diagram code and links to GitHub reference docs |
+| `download/index.html` | CLI setup and source installation |
 | `changelog/index.html` | Release timeline and links to GitHub |
 | `404.html` | Missing-page response |
 | `workflow-graph.js` | Workflow diagram and ambient motion |
@@ -14,7 +14,7 @@ Static site for [Dōdd](https://github.com/Dodd-Zone/dodd), an open-source local
 | `styles.css`, `fonts/` | Carbon styles and self-hosted fonts |
 | `favicon.svg`, `og.png` | Icon and share card |
 
-The site uses HTML, CSS and plain JavaScript. It makes no third-party requests on load, sets no cookies and uses no analytics. The workflow outline is available with JavaScript disabled. The short release example and lesson are anonymized.
+The site uses HTML, CSS and plain JavaScript. It makes no third-party requests on load, sets no cookies and uses no analytics. The workflow and examples have text outlines that work with JavaScript disabled. The release example and lesson are anonymized.
 
 ## Preview locally
 

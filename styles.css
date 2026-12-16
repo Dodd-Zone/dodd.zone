@@ -236,20 +236,6 @@ body{margin:0}
 #dodd .record-list dt { color: var(--fg); font: 600 14px/20px var(--font-display); }
 #dodd .record-list dd { color: var(--fg-2); font-size: 13px; margin-top: 3px; }
 #dodd .record-list > div + div { border-top: 1px solid var(--line); padding-top: 12px; }
-#dodd .section-intro { padding: 65px 0 44px; max-width: 680px; }
-#dodd .section-intro p { margin-top: 14px; max-width: 55ch; }
-#dodd .visual-docs { padding-bottom: 86px; }
-#dodd .visual-lesson { padding-block: 38px; border-top: 1px solid var(--line); display:grid; grid-template-columns:.72fr 1.28fr; align-items:center; gap:44px; }
-#dodd .visual-lesson h2 { font-size: 30px; line-height: 1.13; }
-#dodd .visual-lesson p { margin: 12px 0; max-width: 44ch; }
-#dodd .mini-flow { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); align-items:stretch; gap:22px; padding:20px; list-style:none; }
-#dodd .mini-flow li { position:relative; padding:12px 14px; background:var(--surface-1); border:1px solid var(--line-strong); border-radius:6px; }
-#dodd .mini-flow li + li::before { content:"→"; position:absolute; width:22px; top:50%; left:-23px; transform:translateY(-50%); text-align:center; color:var(--fg-2); }
-#dodd .mini-flow .result { background:var(--ok-weak); border-color:var(--forest); }
-#dodd .mini-flow .decision { background:var(--warn-weak); }
-#dodd .mini-flow strong { display:block; color:var(--fg); margin-bottom:5px; font:600 15px/20px var(--font-display); }
-#dodd .mini-flow small { display:block; color:var(--fg-2); font-size:13px; line-height:1.5; }
-#dodd .visual-docs .quiet-line { color:var(--fg-2); padding:12px 20px; border-top:1px solid var(--line); font-size:13px; }
 #dodd .release-layout { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); align-items:start; gap:64px; padding-block: 70px 90px; }
 #dodd .release-intro { position:sticky; top:42px; }
 #dodd .release-intro p { margin:16px 0 20px; max-width:33ch; }
@@ -269,17 +255,11 @@ body{margin:0}
 #dodd .release-card .release-tags { display:flex; flex-wrap:wrap; list-style:none; gap:6px; padding:0; }
 #dodd .release-tags li { margin:0; padding:3px 8px; background:var(--surface-2); border:1px solid var(--line); border-radius:4px; font:500 12px/16px var(--font-mono); color:var(--fg-2); }
 @container(max-width:860px){
-  #dodd .visual-lesson { gap:25px; }
   #dodd .release-layout { gap:28px; }
 }
 @container(max-width:680px){
   #dodd .top nav { gap:14px; }
   #dodd .top .nav-repo { display:none; }
-  #dodd .section-intro { padding:42px 0 28px; }
-  #dodd .visual-docs { padding-bottom:44px; }
-  #dodd .visual-lesson { grid-template-columns:1fr; gap:12px; padding-block:24px; }
-  #dodd .mini-flow { grid-template-columns:1fr; padding:14px; gap:20px; }
-  #dodd .mini-flow li + li::before { content:"↓"; top:-20px; left:calc(50% - 11px); transform:none; }
   #dodd .release-layout { grid-template-columns:1fr; padding-block:40px 60px; }
   #dodd .release-intro { position:static; }
   #dodd .release-entry { padding-left:17px; }

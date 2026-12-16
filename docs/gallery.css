@@ -1,0 +1,139 @@
+#dodd .gallery-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center;
+  gap: 40px;
+  min-height: 340px;
+  padding-block: 74px 60px;
+}
+
+#dodd .gallery-hero h1 {
+  font-size: clamp(43px, 5.15cqw, 76px);
+  line-height: .99;
+  letter-spacing: -.054em;
+  max-width: 750px;
+}
+
+#dodd .gallery-hero p { max-width: 53ch; font-size: 18px; margin: 22px 0 15px; }
+#dodd .gallery-hero .eyebrow { margin-bottom: 15px; font-size: 14px; }
+#dodd .gallery-hero .link, #dodd .reference a, #dodd .references a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 14px;
+}
+
+#dodd .hero-collection-nav {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-rail);
+}
+
+#dodd .hero-collection-nav a {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 69px;
+  padding: 10px 14px;
+}
+
+#dodd .hero-collection-nav a + a { border-top: 1px solid var(--line); }
+#dodd .hero-collection-nav strong { display: block; font: 600 16px/22px var(--font-display); }
+#dodd .hero-collection-nav small { color: var(--fg-2); font-size: 13px; }
+#dodd .hero-collection-nav .icon { color: var(--accent); }
+#dodd .hero-collection-nav a:hover { background: var(--surface-2); text-decoration: none; }
+
+#dodd .gallery-groups { padding-bottom: 65px; }
+#dodd .gallery-groups section, #dodd .example-card, #dodd .example-head h3 { scroll-margin-top: 20px; }
+#dodd .group-head { margin: 34px 0 18px; font-size: clamp(25px, 2.9cqw, 39px); }
+#dodd .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+#dodd .example-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+#dodd .example-card.wide-example {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: .7fr 1.3fr;
+  align-items: center;
+  column-gap: 23px;
+}
+
+#dodd .wide-example .motion-figure { grid-column: 2; grid-row: 1/4; }
+#dodd .example-head .category { display: block; color: var(--fg-2); margin-bottom: 10px; }
+#dodd .example-head h3 { font: 600 clamp(19px, 2.1cqw, 30px)/1.13 var(--font-display); letter-spacing: -.025em; }
+#dodd .example-head p { margin: 12px 0 17px; max-width: 70ch; font-size: 14px; }
+
+#dodd .motion-figure {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface-rail);
+  overflow: hidden;
+}
+
+#dodd .graph {
+  width: 100%;
+  background-image: radial-gradient(var(--line) .75px, transparent .75px);
+  background-size: 14px 14px;
+}
+
+#dodd .graph:not(:empty) { padding-bottom: 4px; }
+#dodd .graph-plot { width: 100%; display: block; overflow: hidden; }
+#dodd .graph-wire { fill: none; stroke: var(--line-strong); stroke-width: 1.25; stroke-dasharray: 4 5; }
+#dodd .graph-arrow { fill: none; stroke: var(--line-strong); stroke-width: 1.25; }
+#dodd .graph-signal { fill: none; stroke: var(--accent); stroke-width: 2.5; opacity: 0; stroke-linecap: round; }
+#dodd .node-body { fill: var(--surface-1); stroke: var(--line-strong); }
+#dodd .node-mark { fill: var(--surface-0); stroke: var(--line); }
+#dodd .node-icon { fill: none; stroke: var(--fg-2); stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+#dodd .node-title { fill: var(--fg); font: 600 14px var(--font-display); }
+#dodd .node-detail { fill: var(--fg-2); font: 500 11px var(--font-sans); }
+#dodd .graph-node.key .node-body { fill: var(--ok-weak); stroke: var(--forest); }
+#dodd .graph-node.key .node-icon { stroke: var(--accent); }
+#dodd .graph-node.decision .node-body { fill: var(--warn-weak); stroke: var(--warn); }
+#dodd .graph-node.decision .node-icon { stroke: var(--warn); }
+
+#dodd .motion-figure :is(figcaption, .diagram-outline) { padding: 13px 16px; color: var(--fg-2); font-size: 13px; }
+#dodd .motion-figure figcaption { border-top: 1px solid var(--line); }
+#dodd .graph:not(:empty) + .diagram-outline {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#dodd .example-details { border-bottom: 1px solid var(--line); margin-top: 8px; }
+#dodd .example-details summary { padding: 13px 0; min-height: 44px; color: var(--fg-2); font: 500 14px/20px var(--font-sans); }
+#dodd .example-details summary:hover { color: var(--fg); }
+#dodd .features { display: grid; gap: 8px; padding: 0 8px 12px 18px; color: var(--fg-2); font-size: 14px; }
+#dodd .references { display: flex; flex-wrap: wrap; gap: 0 18px; padding: 0 0 8px; list-style: none; }
+#dodd .references a { font-size: 13px; }
+#dodd .reference { margin-top: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #dodd .graph-signal { display: none; }
+}
+
+@container (max-width: 950px) {
+  #dodd .docs-gallery .bound { width: calc(100% - 52px); }
+}
+
+@container (max-width: 700px) {
+  #dodd .docs-gallery .bound { width: calc(100% - 32px); }
+  #dodd .gallery-hero { grid-template-columns: minmax(0, 1fr); gap: 12px; min-height: auto; padding-block: 42px 28px; }
+  #dodd .gallery-hero p { font-size: 16px; margin: 14px 0 8px; }
+  #dodd .card-grid { grid-template-columns: 1fr; }
+  #dodd .example-card { padding: 12px; }
+  #dodd .example-card.wide-example { display: flex; align-items: stretch; }
+  #dodd .motion-figure :is(figcaption, .diagram-outline) { padding-inline: 12px; }
+  #dodd .graph:not(:empty) + .diagram-outline { padding: 0; }
+}
