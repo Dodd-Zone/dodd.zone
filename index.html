@@ -254,21 +254,21 @@
     <div class="wrap install">
       <div>
         <h2 id="install-title" class="section-title">Quick start</h2>
-        <p>You need Node 24 or newer, pnpm 9.15.0 and git. These steps are for Windows; the setup guide has the Linux and macOS commands.</p>
+        <p>You need Node 24 or newer. No git, no pnpm and no build step: the installer downloads a ready-built Dodd for your platform.</p>
         <ol class="steps">
-          <li>Clone the core and install it (the commands on the right).</li>
-          <li>Copy <code>templates/workspace/</code> to a folder of your own and edit the paths in its <code>start.bat</code>, <code>CLAUDE.md</code> and <code>.claude/settings.json</code>.</li>
-          <li>Run <code>start.bat</code> and open <code>http://localhost:38472</code>.</li>
-          <li>Register the MCP server once with <code>claude mcp add</code>.</li>
+          <li>Run <code>npx @dodd-zone/dodd@latest setup</code>. It puts Dodd in <code>~/dodd</code> (or the folder you name with <code>--org</code>), downloads the core, checks it against the release checksums and creates your workspace.</li>
+          <li>Pick the packs you want, and let it connect Claude Code, Codex and Antigravity. It shows each change before it makes it.</li>
+          <li>It starts the dashboard and prints its address, <code>http://localhost:38472</code>. Later, <code>dodd start</code> starts it again (<code>npm install -g @dodd-zone/dodd</code> puts <code>dodd</code> on your PATH).</li>
+          <li>To update, run <code>dodd update</code>. It prepares the new version while the dashboard runs and switches in one step; <code>dodd rollback</code> goes back.</li>
         </ol>
-        <p class="note"><strong>Coming soon:</strong> a command-line installer that sets up Dodd with one npm command, with no clone, and updates it in place with rollback. Until then, install from source as above; the first setup takes a few minutes of editing. <a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/setup.md">Read the setup guide</a>.</p>
+        <p class="note">Working on Dodd itself? Install from source with git and pnpm: <a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/setup.md">read the setup guide</a>.</p>
       </div>
       <figure class="code">
         <figcaption>Terminal</figcaption>
-<pre><code>git clone https://github.com/Dodd-Zone/dodd.git dodd-core
-cd dodd-core
-pnpm install --frozen-lockfile
-node ops/scripts/ensure-native.mjs</code></pre>
+<pre><code>npx @dodd-zone/dodd@latest setup
+dodd start
+dodd update
+dodd rollback</code></pre>
       </figure>
     </div>
   </section>
