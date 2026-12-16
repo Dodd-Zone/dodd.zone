@@ -119,9 +119,59 @@ body{margin:0}
 #dodd .reading details > div {padding: 0 17px 17px}
 #dodd .reading details h2 {margin-top: 12px}
 #dodd .reading .btn {margin-bottom: 16px; border-color: var(--line-strong)}
-#dodd .reading .cmd {margin-top: 12px}
-#dodd .reading .cmd button {margin-bottom: 2px}
-#dodd textarea {width: 100%; min-height: 80px; background: var(--surface-1); color: var(--fg); padding: 10px}
+#dodd .reading .cmd {position: relative; margin-block: 12px}
+#dodd .reading .cmd pre {margin: 0; min-height: 46px}
+#dodd .reading .cmd:has(.copy-command) pre {padding-inline-end: 53px}
+#dodd .copy-command {
+  position: absolute;
+  inset: 1px 1px auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 5px;
+  color: var(--fg-2);
+}
+#dodd .copy-command:hover {background: var(--surface-2); color: var(--fg)}
+#dodd .copy-command[data-state="copied"] {color: var(--accent)}
+#dodd .copy-command .copy-check, #dodd .copy-command[data-state="copied"] .copy-icon {display: none}
+#dodd .copy-command[data-state="copied"] .copy-check {display: block}
+#dodd .copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#dodd .copy-command[data-state="selected"] + .copy-status {
+  z-index: 1;
+  inset: 44px 6px auto auto;
+  width: auto;
+  height: auto;
+  padding: 6px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface-1);
+  clip-path: none;
+  font-size: 12px;
+  white-space: normal;
+}
+
+#dodd .workspace-views {padding-block: 0 68px; scroll-margin-top: 20px}
+#dodd .workspace-views > p {max-width: 68ch; margin: 12px 0 24px}
+#dodd .workspace-views > .link {margin-top: 12px}
+#dodd .product-shots {display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); align-items: start; gap: 16px}
+#dodd .product-shot {overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-rail)}
+#dodd .product-shot figcaption {display: grid; gap: 4px; min-height: 74px; padding: 13px 16px}
+#dodd .product-shot figcaption strong {font: 600 16px/22px var(--font-display)}
+#dodd .product-shot figcaption span {font-size: 13px; color: var(--fg-2)}
+#dodd .product-shot img {display: block; width: 100%; height: auto; border-top: 1px solid var(--line)}
+@container (max-width: 760px) {
+  #dodd .product-shots {grid-template-columns: 1fr}
+  #dodd .product-shot figcaption {min-height: auto}
+  #dodd .workspace-views {padding-bottom: 40px}
+}
 @media(prefers-reduced-motion: reduce) {
 }
 @container(max-width:1080px){
@@ -147,6 +197,7 @@ body{margin:0}
 @container(max-width:680px){
  #dodd .bound {width: calc(100% - 32px)}
  #dodd .wide {display: none !important}
+ #dodd .hero h1 {font-size: clamp(30px, 8.9cqw, 55px)}
  #dodd .brand {font-size: 17px; gap: 4px}
  #dodd .brand .icon {width: 20px}
  #dodd .top nav {gap: 14px}

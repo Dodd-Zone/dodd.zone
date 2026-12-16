@@ -15,7 +15,7 @@
 <meta property="og:description" content="Install Dōdd, create a local workspace and connect your coding agents.">
 <meta property="og:url" content="https://dodd.zone/download/">
 <meta property="og:image" content="https://dodd.zone/og.png">
-<meta property="og:image:alt" content="Dōdd. Many agents. One plan.">
+<meta property="og:image:alt" content="Dōdd. Many projects. One starting point.">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -35,30 +35,33 @@
 <main id="main" tabindex="-1">
 <article class="reading">
   <h1>Download Dōdd</h1>
-  <p>Install Dōdd and create the local workspace your coding agents will open.</p>
+  <p>Install Dōdd and create a local workspace you can open whenever you switch projects or agents.</p>
   <section id="setup">
     <h2>Set up your workspace</h2>
     <p>Use Node.js 24 or newer. Prebuilt releases are available for Windows x64, Linux x64 and Apple silicon macOS. The macOS build is unverified on hardware. Install Git if you want to add packs.</p>
-    <div class="cmd"><pre><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
-    <p>Setup downloads and verifies the core release, creates your workspace, and offers packs and agent integrations. It starts the dashboard by default. Open your coding agent in the workspace folder that setup created.</p>
+    <div class="cmd" data-copy-label="setup command"><pre><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
+    <p>Setup verifies the core release, creates your workspace and offers packs and agent integrations. It starts the dashboard by default. Open your coding agent in the new workspace folder.</p>
   </section>
   <section id="start">
     <h2>Start Dōdd again</h2>
     <p>Install the CLI globally once to use <code>dodd</code> directly.</p>
-    <div class="cmd"><pre><code>npm install -g @dodd-zone/dodd</code></pre></div>
-    <div class="cmd"><pre><code>dodd start</code></pre></div>
+    <div class="cmd" data-copy-label="global CLI install command"><pre><code>npm install -g @dodd-zone/dodd</code></pre></div>
+    <div class="cmd" data-copy-label="start command"><pre><code>dodd start</code></pre></div>
     <p>You can also run <code>npx @dodd-zone/dodd@latest start</code>.</p>
   </section>
   <section id="maintenance">
     <h2>Update or roll back</h2>
-    <p>For release installs, run <code>dodd update</code> when you want to install a newer version. Run <code>dodd rollback</code> to preview a return to the previous installed version.</p>
+    <p>For release installs, check for and install a newer version.</p>
+    <div class="cmd" data-copy-label="update command"><pre><code>dodd update</code></pre></div>
+    <p>Preview a return to the previous installed version.</p>
+    <div class="cmd" data-copy-label="rollback command"><pre><code>dodd rollback</code></pre></div>
     <p><a href="https://github.com/Dodd-Zone/dodd/blob/v0.61.0/docs/setup.md#install">Setup and platform guide on GitHub ↗</a></p>
   </section>
   <details id="source">
     <summary>Install from source</summary>
     <div>
       <p>For Dōdd v0.61.0, install Node.js 24 or newer, Git and pnpm 9.15.0. Run these commands from the folder that will hold your checkout and workspace.</p>
-      <div class="cmd"><pre><code>git clone --branch v0.61.0 https://github.com/Dodd-Zone/dodd.git dodd-core
+      <div class="cmd" data-copy-label="source install commands"><pre><code>git clone --branch v0.61.0 https://github.com/Dodd-Zone/dodd.git dodd-core
 cd dodd-core
 pnpm install --frozen-lockfile
 node ops/scripts/ensure-native.mjs

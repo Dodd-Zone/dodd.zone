@@ -67,6 +67,7 @@
 }
 
 #dodd .wide-example .motion-figure { grid-column: 2; grid-row: 1/4; }
+#dodd .wide-example .product-shots { grid-column: 1/-1; margin-top: 16px; scroll-margin-top: 20px; }
 #dodd .example-head .category { display: block; color: var(--fg-2); margin-bottom: 10px; }
 #dodd .example-head h3 { font: 600 clamp(19px, 2.1cqw, 30px)/1.13 var(--font-display); letter-spacing: -.025em; }
 #dodd .example-head p { margin: 12px 0 17px; max-width: 70ch; font-size: 14px; }
