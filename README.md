@@ -17,7 +17,7 @@ The site loads nothing from other domains and sets no cookies. There are no anal
 
 ## Screenshots
 
-The screenshots show the Dodd v0.60.0 dashboard running on **fictional sample data** (sample projects ORBIT, ATLAS and LEDGER, a made-up owner and made-up tasks). No real workspace, person or machine appears in them.
+The screenshots show Today, Review and Sessions in Dodd v0.60.0 with fictional sample data. The desktop and phone crops come from the dashboard itself. Machine paths in the session list are masked.
 
 ## Preview locally
 
