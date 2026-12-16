@@ -1,6 +1,6 @@
 # dodd.zone
 
-The source of [dodd.zone](https://dodd.zone), the home page of [Dodd](https://github.com/Dodd-Zone/dodd), an open-source local workspace for AI-assisted work.
+The source of [dodd.zone](https://dodd.zone), the home page of [Dōdd](https://github.com/Dodd-Zone/dodd), an open-source local workspace for AI-assisted work.
 
 It is a static site: plain HTML and CSS, no JavaScript, no build step and no framework. GitHub Pages serves this repository's root as it is (`CNAME` sets the domain, `.nojekyll` turns off Jekyll).
 
@@ -17,7 +17,7 @@ The site loads nothing from other domains and sets no cookies. There are no anal
 
 ## Screenshots
 
-The screenshots show Today, Review and Sessions in Dodd v0.60.0 with fictional sample data. The desktop and phone crops come from the dashboard itself. Machine paths in the session list are masked.
+The screenshots show Today, Review and Sessions in Dōdd v0.60.0 with fictional sample data. The desktop and phone crops come from the dashboard itself. Machine paths in the session list are masked.
 
 ## Preview locally
 
