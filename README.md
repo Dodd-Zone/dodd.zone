@@ -7,7 +7,7 @@ Static site for [Dōdd](https://github.com/Dodd-Zone/dodd), an open-source local
 | `index.html` | Home page, with a looping workflow and a static outline |
 | `docs/` | Visual examples, diagram code and links to GitHub reference docs |
 | `download/index.html` | CLI setup and source installation |
-| `changelog/index.html` | Release timeline and links to GitHub |
+| `changelog/` | Filterable release timeline, individual release pages and links to the full notes |
 | `404.html` | Missing-page response |
 | `workflow-graph.js` | Workflow diagram and ambient motion |
 | `install.js` | Copy buttons for installation commands |

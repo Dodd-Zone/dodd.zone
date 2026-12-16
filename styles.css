@@ -236,34 +236,10 @@ body{margin:0}
 #dodd .record-list dt { color: var(--fg); font: 600 14px/20px var(--font-display); }
 #dodd .record-list dd { color: var(--fg-2); font-size: 13px; margin-top: 3px; }
 #dodd .record-list > div + div { border-top: 1px solid var(--line); padding-top: 12px; }
-#dodd .release-layout { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); align-items:start; gap:64px; padding-block: 70px 90px; }
-#dodd .release-intro { position:sticky; top:42px; }
-#dodd .release-intro p { margin:16px 0 20px; max-width:33ch; }
-#dodd .release-intro .link { text-decoration:underline; text-underline-offset:4px; }
-#dodd .release-feed > h2 { font: 600 18px/24px var(--font-display); letter-spacing:0; margin-bottom:20px; }
-#dodd .release-rail { list-style:none; padding:0; }
-#dodd .release-entry { position:relative; padding:0 0 28px 25px; border-left:1px solid var(--line-strong); }
-#dodd .release-entry:last-child { border-left-color:transparent; padding-bottom:0; }
-#dodd .release-entry::before { content:""; position:absolute; left:-5px; top:29px; width:9px; height:9px; border-radius:50%; background:var(--surface-0); border:1px solid var(--line-strong); outline:5px solid var(--surface-0); }
-#dodd .release-entry:first-child::before { background:var(--accent); border-color:var(--accent); }
-#dodd .release-card { border:1px solid var(--line); border-radius:6px; background:var(--surface-rail); padding:24px; }
-#dodd .release-date { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center; }
-#dodd .release-card h3 { margin:12px 0 10px; font:600 25px/1.18 var(--font-display); }
-#dodd .release-card ul { margin:16px 0 6px; padding-left:20px; color:var(--fg-2); font-size:14px; }
-#dodd .release-card li + li { margin-top:6px; }
-#dodd .release-card .link { margin-top:10px; }
-#dodd .release-card .release-tags { display:flex; flex-wrap:wrap; list-style:none; gap:6px; padding:0; }
 #dodd .release-tags li { margin:0; padding:3px 8px; background:var(--surface-2); border:1px solid var(--line); border-radius:4px; font:500 12px/16px var(--font-mono); color:var(--fg-2); }
-@container(max-width:860px){
-  #dodd .release-layout { gap:28px; }
-}
 @container(max-width:680px){
   #dodd .top nav { gap:14px; }
   #dodd .top .nav-repo { display:none; }
-  #dodd .release-layout { grid-template-columns:1fr; padding-block:40px 60px; }
-  #dodd .release-intro { position:static; }
-  #dodd .release-entry { padding-left:17px; }
-  #dodd .release-card { padding:17px; }
 }
 @container(max-width:350px){
   #dodd .top nav { gap:9px; }

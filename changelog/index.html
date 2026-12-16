@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://dodd.zone/changelog/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/changelog/changelog.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dōdd · Changelog">
 <meta property="og:description" content="Dōdd core release highlights, notes and upgrade links.">
@@ -26,49 +27,69 @@
     <a class="brand" href="/" aria-label="Dōdd home"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10"/><circle cx="12" cy="14" r="7"/></svg> Dōdd</a>
     <nav aria-label="Main">
       <a href="/#workflow" class="wide">How it works</a>
-      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/docs/">Docs</a><a href="/changelog/" aria-current="page">Changelog</a>
       <a href="/download/">Download</a>
       <a class="nav-repo" href="https://github.com/Dodd-Zone/dodd">GitHub ↗</a>
     </nav>
   </div>
 </header>
 <main id="main" tabindex="-1">
-<div class="bound release-layout">
-  <section class="release-intro" aria-labelledby="changelog-title">
-    <h1 id="changelog-title">Changelog</h1>
-    <p>Updates to the core, newest first. Find full notes and upgrade steps on GitHub.</p>
-    <a class="link" href="https://github.com/Dodd-Zone/dodd/releases.atom">Subscribe to releases ↗</a>
-    <a class="link" href="https://github.com/Dodd-Zone/dodd/releases">All releases on GitHub ↗</a>
-  </section>
-  <section class="release-feed" aria-labelledby="december">
-    <h2 id="december">December 2026</h2>
-    <ol class="release-rail">
-      <li class="release-entry" id="v0-61-0">
-        <article class="release-card">
-          <div class="release-date"><time class="mono" datetime="2026-12-16">Dec 16, 2026</time><span class="mono">v0.61.0</span></div>
-          <h3>Prebuilt core releases</h3>
-          <p>Core releases now include tested platform artifacts. Artifact-based installs support updates and rollback.</p>
-          <ul>
-            <li>Platform assets for Windows x64, Linux x64 and macOS on Apple silicon.</li>
-            <li>Improved keyboard focus and mobile layouts across the dashboard.</li>
-            <li>Task edits preserve notes during a slow save.</li>
-          </ul>
-          <ul class="release-tags" aria-label="Topics"><li>Installation</li><li>Dashboard</li><li>Tasks</li></ul>
-          <a class="link" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.61.0">Dōdd v0.61.0 release notes ↗</a>
-        </article>
-      </li>
-      <li class="release-entry" id="v0-60-0">
-        <article class="release-card">
-          <div class="release-date"><time class="mono" datetime="2026-12-15">Dec 15, 2026</time><span class="mono">v0.60.0</span></div>
-          <h3>First public release</h3>
-          <p>The core moved to the Dodd-Zone organization. Core jobs now use UTC, and a hung self-test fails with its suite name.</p>
-          <ul class="release-tags" aria-label="Topics"><li>Core</li><li>CI</li></ul>
-          <a class="link" href="https://github.com/Dodd-Zone/dodd/blob/v0.60.0/changelog/0.60.0.md">Dōdd v0.60.0 changelog ↗</a>
-        </article>
-      </li>
-    </ol>
-  </section>
-</div>
+  <div class="bound changelog-layout">
+    <section class="changelog-lead" aria-labelledby="changelog-title">
+      <p class="changelog-kicker">Dōdd releases</p>
+      <h1 id="changelog-title">Changelog</h1>
+      <p>See what changed in each release and find the full notes and upgrade instructions.</p>
+      <div class="changelog-links">
+        <a class="btn" href="https://github.com/Dodd-Zone/dodd/releases.atom">Release feed ↗</a>
+        <a class="link" href="https://github.com/Dodd-Zone/dodd/releases">GitHub releases ↗</a>
+      </div>
+      <div class="release-totals">
+        <h2 class="changelog-kicker" id="totals-title">Public core releases</h2>
+        <dl class="release-stats" aria-labelledby="totals-title">
+          <div><dt>Releases</dt><dd>2</dd></div>
+          <div><dt>Changes</dt><dd>38</dd></div>
+        </dl>
+      </div>
+      <div class="release-filters" role="group" aria-label="Filter releases by topic" hidden>
+        <a href="/changelog/" data-topic="all" aria-current="true">All releases (2)</a>
+        <a href="/changelog/?topic=core" data-topic="core" data-topic-chip="core">Core (2)</a>
+        <a href="/changelog/?topic=install" data-topic="install" data-topic-chip="install">Installation (1)</a>
+        <a href="/changelog/?topic=dashboard" data-topic="dashboard" data-topic-chip="dashboard">Dashboard (1)</a>
+        <a href="/changelog/?topic=packs" data-topic="packs" data-topic-chip="packs">Packs (1)</a>
+      </div>
+      <p class="release-status" role="status"></p>
+    </section>
+    <section class="release-feed" aria-labelledby="december">
+      <h2 class="release-month" id="december">December 2026</h2>
+      <ol class="release-rail" role="list">
+        <li class="release-entry latest" id="v0-61-0" data-topics="core install dashboard">
+          <p class="post-date"><time datetime="2026-12-16">16 Dec 2026</time><span>v0.61.0</span></p>
+          <article class="release-post" aria-labelledby="v61-title">
+            <h3 id="v61-title"><a href="/changelog/v0.61.0/">Install Dōdd in one command</a></h3>
+            <p>The npm installer sets up a workspace with a verified core release. Release installs can update and roll back, and the dashboard is easier to use on a phone.</p>
+            <ul class="topic-chips" aria-label="Topics" role="list">
+              <li data-topic-chip="core">Core</li>
+              <li data-topic-chip="install">Installation</li>
+              <li data-topic-chip="dashboard">Dashboard</li>
+            </ul>
+            <p class="release-count"><strong>31</strong> changes · <strong>3</strong> platform builds</p>
+          </article>
+        </li>
+        <li class="release-entry" id="v0-60-0" data-topics="core packs">
+          <p class="post-date"><time datetime="2026-12-15">15 Dec 2026</time><span>v0.60.0</span></p>
+          <article class="release-post" aria-labelledby="v60-title">
+            <h3 id="v60-title"><a href="/changelog/v0.60.0/">The first public Dōdd core release</a></h3>
+            <p>Dōdd core and five optional packs moved to Dodd-Zone. Core jobs now run on UTC, and a hung self-test times out with the suite name.</p>
+            <ul class="topic-chips" aria-label="Topics" role="list">
+              <li data-topic-chip="core">Core</li>
+              <li data-topic-chip="packs">Packs</li>
+            </ul>
+            <p class="release-count"><strong>7</strong> changes · <strong>5</strong> public packs</p>
+          </article>
+        </li>
+      </ol>
+    </section>
+  </div>
 </main>
 <footer>
   <div class="bound top">
@@ -82,5 +103,6 @@
 </footer>
 </div>
 
+<script defer src="/changelog/filters.js"></script>
 </body>
 </html>

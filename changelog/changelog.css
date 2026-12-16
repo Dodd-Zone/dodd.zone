@@ -1,0 +1,137 @@
+#dodd .changelog-layout {
+  display: grid;
+  gap: 48px;
+  padding-block: clamp(48px, 7vw, 88px) 80px;
+}
+
+#dodd .changelog-lead, #dodd .release-detail { display: grid; gap: 20px; align-content: start; }
+#dodd .changelog-kicker, #dodd .release-month, #dodd .post-date, #dodd .release-detail .version-line {
+  color: var(--fg-3);
+  font: 500 12px/1.4 var(--font-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+#dodd .changelog-lead h1, #dodd .release-detail h1 {
+  font-size: clamp(36px, 5vw, 52px);
+  line-height: 1.08;
+  text-wrap: initial;
+}
+#dodd .changelog-lead > p:not(.changelog-kicker), #dodd .release-summary {
+  max-width: 62ch;
+  font-size: clamp(16px, 1.65vw, 20px);
+  line-height: 1.55;
+}
+#dodd .changelog-links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+#dodd .changelog-links .link, #dodd .release-detail .link { text-decoration: underline; text-underline-offset: 4px; }
+
+#dodd .release-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#dodd .release-totals .release-stats { margin-top: 10px; }
+#dodd .release-stats > div { padding: 12px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-1); }
+#dodd .release-stats dd { color: var(--fg); font: 600 24px/1.25 var(--font-display); }
+#dodd .release-stats dt { color: var(--fg-2); font-size: 13px; margin-top: 4px; }
+#dodd .release-stats > div { display: flex; flex-direction: column-reverse; }
+
+#dodd .release-filters, #dodd .topic-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+#dodd .release-filters a, #dodd .topic-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  font: 500 13px/1.25 var(--font-mono);
+}
+#dodd .release-filters a { min-height: 44px; padding: 7px 13px; color: var(--fg-2); }
+#dodd .release-filters a:hover { color: var(--fg); }
+#dodd .release-filters a[aria-current="true"] { background: var(--fg); color: var(--surface-0); border-color: var(--fg); }
+#dodd .release-filters a[aria-current="true"]:focus-visible { outline-color: var(--surface-0); }
+#dodd .topic-chips { padding: 0; list-style: none; }
+#dodd .topic-chips li { padding: 5px 9px; background: var(--surface-1); }
+#dodd .topic-chips .version-chip { color: var(--accent); background: var(--ok-weak); border-color: var(--forest); }
+#dodd [data-topic-chip]::before, #dodd .release-section h2::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--fg-3);
+}
+#dodd [data-topic-chip="core"]::before, #dodd .release-section.core h2::before { background: var(--accent); }
+#dodd [data-topic-chip="install"]::before, #dodd .release-section.install h2::before { background: var(--fg); }
+#dodd .release-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#dodd .release-month { padding: 0 0 20px 28px; }
+#dodd .release-rail { list-style: none; padding: 0; }
+#dodd .release-entry {
+  position: relative;
+  display: grid;
+  padding: 0 0 40px 28px;
+  scroll-margin-top: 20px;
+}
+#dodd .release-entry::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  bottom: 0;
+  width: 1px;
+  background: var(--line-strong);
+}
+#dodd .release-entry::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface-0);
+  box-shadow: 0 0 0 5px var(--surface-0);
+  pointer-events: none;
+}
+#dodd .release-entry.latest::after { background: var(--accent); }
+#dodd .release-entry .post-date { margin-bottom: 14px; }
+#dodd .post-date span::before { content: " · "; }
+#dodd .release-post { display: grid; gap: 10px; align-content: start; }
+#dodd .release-post h3 { font-size: clamp(20px, 2.4vw, 30px); line-height: 1.15; text-wrap: initial; }
+#dodd .release-post h3 a::after {
+  content: "";
+  position: absolute;
+  inset: -8px -5px 24px 20px;
+  border-radius: 8px;
+}
+#dodd .release-post h3 a:focus-visible { outline: none; }
+#dodd .release-post h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+#dodd .release-post > p:not(.release-count) { color: var(--fg-2); font-size: 15.5px; line-height: 1.6; max-width: 62ch; }
+#dodd .release-post .release-count { color: var(--fg-2); font: 400 13px/1.6 var(--font-mono); }
+#dodd .release-count strong { color: var(--fg); font-weight: 600; }
+
+#dodd .release-page { padding-block: clamp(24px, 5vw, 64px) 80px; }
+#dodd .release-detail { max-width: 760px; }
+#dodd .release-detail .version-line { color: var(--accent); }
+#dodd .release-crumbs { display: flex; align-items: center; gap: 8px; color: var(--fg-2); font-size: 13px; }
+#dodd .release-crumbs a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+#dodd .release-section { display: grid; gap: 15px; margin-top: 16px; max-width: 65ch; }
+#dodd .release-section h2 { display: flex; align-items: center; gap: 12px; font-size: 22px; letter-spacing: -.025em; }
+#dodd .release-section p strong { color: var(--fg); }
+#dodd .release-pagination { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+@container (min-width: 640px) {
+  #dodd .changelog-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); column-gap: 32px; }
+  #dodd .changelog-lead > :not(.release-totals) { grid-column: 1; }
+  #dodd .changelog-lead > .release-totals { grid-column: 2; grid-row: 1 / span 4; }
+  #dodd .changelog-lead > .release-filters { grid-column: 1/-1; }
+  #dodd .release-entry { grid-template-columns: 108px minmax(0, 1fr); column-gap: 24px; }
+  #dodd .post-date span { display: block; margin-top: 5px; }
+  #dodd .post-date span::before { content: none; }
+  #dodd .release-post h3 a::after { left: 150px; }
+  #dodd .release-detail .release-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (min-width: 1024px) {
+  #dodd .changelog-layout { grid-template-columns: 280px minmax(0, 1fr); gap: 52px; }
+  #dodd .changelog-lead { display: flex; flex-direction: column; }
+  #dodd .release-filters { flex-direction: column; align-items: flex-start; }
+  #dodd .release-entry { grid-template-columns: 138px minmax(0, 1fr); }
+  #dodd .release-post h3 a::after { left: 180px; }
+}
