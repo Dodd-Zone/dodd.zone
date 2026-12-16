@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dōdd · User guide</title>
+<meta name="description" content="Plan work across agents, review the results, and preserve decisions and handoffs in Dōdd.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05090A">
+<link rel="canonical" href="https://dodd.zone/docs/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dōdd · User guide">
+<meta property="og:description" content="Plan work across agents, review the results, and preserve decisions and handoffs in Dōdd.">
+<meta property="og:url" content="https://dodd.zone/docs/">
+<meta property="og:image" content="https://dodd.zone/og.png">
+<meta property="og:image:alt" content="Dōdd. Many agents. One plan.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="dodd" class="variant-b">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bound top">
+    <a class="brand" href="/" aria-label="Dōdd home"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10"/><circle cx="12" cy="14" r="7"/></svg> Dōdd</a>
+    <nav aria-label="Main">
+      <a href="/#workflow" class="wide">How it works</a>
+      <a href="/docs/">Docs</a>
+      <a href="/download/">Download</a>
+      <a href="https://github.com/Dodd-Zone/dodd">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<article class="reading">
+  <h1>Dōdd user guide</h1>
+  <p>Use the same personal workspace when you start an agent session. Dōdd stores project context, tasks, decisions and handoffs there. Your code stays in its repositories.</p>
+  <nav aria-label="Contents">
+    <a href="#first">First project</a><a href="#roadmaps">Plan the work</a><a href="#reviews">Review and iterate</a><a href="#lessons">Lessons and proposals</a><a href="#handoffs">Handoffs</a>
+  </nav>
+  <section id="first">
+    <h2>Connect your agent and add a project</h2>
+    <p>Set up the workspace beside core. Follow the integration guide for Claude Code, Codex or Antigravity. Share the checkout with the agent and ask it to read the repository rules, build and test commands, and open work.</p>
+    <p>Use the project key or alias to find its registered context in a later session. Store local repository bindings in the private machine registry. Review the information an agent proposes recording.</p>
+    <div class="support-links"><a href="https://github.com/Dodd-Zone/dodd/blob/v0.60.0/docs/agent-integration.md">Agent integration ↗</a><a href="https://github.com/Dodd-Zone/dodd/blob/v0.60.0/docs/project-context.md">Project context ↗</a></div>
+  </section>
+  <section id="roadmaps">
+    <h2>Plan the outcome and link the work</h2>
+    <p>Put the goal and constraints in a mission. List the steps and dependencies in a roadmap and link them to concrete tasks. Start sessions in your chosen coding tools, share the current project context and link each session to its task.</p>
+    <p>For parallel work, give each session a clear scope. Use the optional Worktrees pack if you want separate checkouts. The GitHub pack can surface PRs and review requests.</p>
+    <div class="support-links"><a href="https://github.com/Dodd-Zone/dodd/blob/v0.60.0/docs/tasks-and-mcp.md">Tasks and session links ↗</a><a id="packs" href="https://github.com/Dodd-Zone/dodd/blob/v0.60.0/docs/modules-and-packs.md">Optional packs ↗</a></div>
+  </section>
+  <section id="reviews">
+    <h2>Review results and keep the plan current</h2>
+    <p>Ask a review agent to check the patch against the brief, repo rules and actual test results. Review the process too. Record missing checks and repeated mistakes with examples. Update the linked tasks and roadmap as findings are resolved or become blockers.</p>
+    <p>Before opening a new pass, have the agent read the updated task and recheck the current branch and checks.</p>
+    <div class="support-links"><a href="https://github.com/Dodd-Zone/dodd/blob/v0.60.0/docs/shipping.md">Example core review process ↗</a></div>
+  </section>
+  <section id="lessons">
+    <h2>Decide what should carry forward</h2>
+    <p>Record lesson candidates and improvement proposals in session logs or review reports. Intake jobs can surface them for review when the scheduler runs. Check the wording and trigger before accepting a lesson. Once active, the lesson can appear on a matching prompt or tool event in a configured harness.</p>
+    <p>Use an improvement proposal to track follow-up work. A proposed project knowledge edit has a separate diff and reason. Review and explicitly apply the revision before using that change as current guidance.</p>
+    <div class="support-links"><a href="https://github.com/Dodd-Zone/dodd/blob/v0.60.0/docs/lessons.md">Lesson review and hooks ↗</a><a href="https://github.com/Dodd-Zone/dodd/blob/v0.60.0/docs/shipping.md#ideas-from-sessions">Improvement proposals ↗</a></div>
+  </section>
+  <section id="handoffs">
+    <h2>Summarize completed work or leave a handoff</h2>
+    <p>Save the outcome, checks, decisions and remaining work. If the next session will continue the same task, leave a handoff with the next action, linked task and evidence. Ask the new agent to verify the current state before proceeding.</p>
+    <div class="support-links"><a href="https://github.com/Dodd-Zone/dodd/blob/v0.60.0/docs/tasks-and-mcp.md">Writing session summaries and handoffs ↗</a></div>
+  </section>
+</article>
+</main>
+<footer>
+  <div class="bound top">
+    <span class="mono">Dōdd · MIT</span>
+    <nav aria-label="Footer">
+      <a href="/docs/">Docs</a>
+      <a href="/download/">Download</a>
+      <a href="https://github.com/Dodd-Zone/dodd">GitHub ↗</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+</body>
+</html>
