@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dōdd · Many agents. One plan.</title>
-<meta name="description" content="Plan, review and carry work across coding agent sessions in one local workspace.">
+<meta name="description" content="Keep plans, reviews and handoffs in a local workspace your coding agents can share.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05090A">
 <link rel="canonical" href="https://dodd.zone/">
@@ -26,9 +26,9 @@
     <a class="brand" href="/" aria-label="Dōdd home"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10"/><circle cx="12" cy="14" r="7"/></svg> Dōdd</a>
     <nav aria-label="Main">
       <a href="/#workflow" class="wide">How it works</a>
-      <a href="/docs/">Docs</a>
+      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Download</a>
-      <a href="https://github.com/Dodd-Zone/dodd">GitHub ↗</a>
+      <a class="nav-repo" href="https://github.com/Dodd-Zone/dodd">GitHub ↗</a>
     </nav>
   </div>
 </header>
@@ -37,49 +37,41 @@
   <div class="bound center">
     <div class="tiles" aria-hidden="true"><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9m0 0C6 11 18 15 18 9.5"/></svg></span><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Zm0 0v5h5M9 12h6m-6 4h4"/></svg></span><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg></span><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4m3 2h9M3 17l2 2 4-4m3 2h9"/></svg></span><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></span></div>
     <h1>Many agents.<br>One plan.</h1>
-    <p>Plan, review and carry work across sessions. Dōdd gives your coding agents a shared record of projects, tasks and decisions in one local workspace.</p>
+    <p>Give each agent the current task, the repo rules and the last verified result. Keep those records together in one local workspace.</p>
     <div class="actions">
       <a class="btn primary" href="/download/"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg> Download Dōdd ↓</a>
-      <a class="link" href="#workflow">Explore the workflow ↓</a>
+      <a class="link" href="#workflow">See how it works ↓</a>
     </div>
   </div>
 </section>
 <div class="bound exhibit" id="features">
   <section class="panel replay" id="workflow" aria-labelledby="worktitle">
     <div class="bar">
-      <div><div class="mono"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9m0 0C6 11 18 15 18 9.5"/></svg> Interactive walkthrough</div><h2 id="worktitle">From plan to next session</h2></div>
-      <span class="mono scope">Build · Review · Iterate</span>
-    </div>
-    <div class="controls" hidden>
-      <button type="button" class="btn" id="play"><span aria-hidden="true">▶</span> Play workflow</button>
-      <button type="button" class="btn" id="prev" aria-label="Previous stage">←</button>
-      <div class="progress">
-        <span class="mono" id="number">01 / 08</span>
-        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-      <button type="button" class="btn" id="next" aria-label="Next stage">→</button>
-      <span class="mono" id="activeShort"></span>
+      <div><div class="mono"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9m0 0C6 11 18 15 18 9.5"/></svg> Working across agents</div><h2 id="worktitle">From plan to handoff</h2></div>
+
     </div>
     <div class="replaybody" hidden>
-      <div class="diagram" id="diagram" role="group" aria-label="Workflow stages"></div>
-      <div class="evidence" aria-live="polite" aria-atomic="true">
-        <span class="mono" id="stepActor"></span>
-        <h3 id="stepTitle"></h3>
-        <p id="stepDetail"></p>
-        <div id="stepSource"></div>
-      </div>
+      <div class="diagram" id="diagram" aria-hidden="true"></div>
+      <aside class="evidence" aria-label="What the workspace keeps">
+        <h3>Pick up where work stopped</h3>
+        <dl class="record-list">
+          <div><dt>Mission and roadmap</dt><dd>What you’re trying to finish and which steps are open.</dd></div>
+          <div><dt>Linked tasks</dt><dd>Who is working, what passed review and what needs another pass.</dd></div>
+          <div><dt>Summary or handoff</dt><dd>What changed, what was checked and where the next session should start.</dd></div>
+        </dl>
+      </aside>
     </div>
     <details class="outline" open>
       <summary>Read the full workflow</summary>
       <ol>
-        <li><strong>Plan · Agree on the goal and how to check it</strong><p>Define the outcome, constraints and acceptance checks. Read the project notes and recent handoffs so the plan starts from what is already known.</p></li>
-        <li><strong>Set up work · Create the mission, roadmap and tasks</strong><p>Use the mission for the goal, the roadmap for steps and dependencies, and tasks for specific outcomes. Start agent sessions in your coding tools and link them to the work.</p></li>
-        <li><strong>Build and test · Run parallel sessions and record evidence</strong><p>Give each session a defined scope. Agents read the repository rules, work on their assigned tasks and record what changed, which checks passed and what is blocked.</p></li>
-        <li><strong>Review code · Review the change against the plan</strong><p>Compare the patch with the goal, repository rules and test results. Record findings and recheck the fix before marking the task complete.</p></li>
-        <li><strong>Review process · Review how the work was handled</strong><p>Look for repeated mistakes, missing evidence and slow or fragile steps. Record lesson candidates and improvement proposals with enough context for the owner to decide.</p></li>
-        <li><strong>Update work · Update the records and run the next pass</strong><p>Update the tasks and roadmap with the reviewed result, remaining checks and blockers. Send open findings back to the relevant session or start another one with the latest evidence.</p></li>
-        <li><strong>Owner review · Decide what guidance and changes to keep</strong><p>Accept lessons you want a matching hook to supply in a later prompt or session. Review improvement proposals as follow-up work. Apply an approved knowledge change only after reviewing its exact diff.</p></li>
-        <li><strong>Close or hand off · Save a summary or a handoff</strong><p>At the end, summarize what changed, what was verified and what is still open. If the work will continue in another session, leave a handoff with the next action and the records to read.</p></li>
+        <li><strong>Plan the outcome</strong><p>Agree on what needs to change and how you’ll check it. Read the project notes and the last handoff.</p></li>
+        <li><strong>Link the work</strong><p>Create a mission for the goal, a roadmap for the steps, and a task for each outcome. Start sessions in your coding tools and link them to their tasks.</p></li>
+        <li><strong>Build and test</strong><p>Give each session a scope. Record what changed, which checks passed and what is blocked.</p></li>
+        <li><strong>Review code</strong><p>Check the patch against the task, repo rules and test results. Recheck fixes before closing the task.</p></li>
+        <li><strong>Review the process</strong><p>Record missed checks and repeated mistakes. Draft lesson candidates and improvement proposals for the owner.</p></li>
+        <li><strong>Update work</strong><p>Record the review result on the task and roadmap. Send open findings back for another pass.</p></li>
+        <li><strong>Review proposed changes</strong><p>Approve lessons you want a matching hook to surface later. Track improvements as follow-up work. Apply changes to project knowledge after reviewing the exact diff.</p></li>
+        <li><strong>Summarize or hand off</strong><p>Save what changed and what passed. For unfinished work, leave the next action and link the evidence the next session will need.</p></li>
       </ol>
     </details>
   </section>
@@ -88,9 +80,9 @@
   <div class="bound chapter">
     <div class="copy">
       <span class="eyebrow"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10"/></svg> Across agents</span>
-      <h2>Give the next session a place to start.</h2>
-      <p>Use a mission to keep the objective in view, a roadmap to track the steps, and tasks to hold the work. When agents finish a pass, save the checks and link the sessions.</p>
-      <p>Connect Claude Code, Codex or Antigravity so a fresh session can read the records you share.</p>
+      <h2>What a handoff contains</h2>
+      <p>A release handoff names what shipped, records the checks that passed and flags the decisions still open.</p>
+      <p>Connect Claude Code, Codex or Antigravity so a new session can read the handoff and find the linked tasks.</p>
       <a class="link" href="/docs/#handoffs">See what to save →</a>
     </div>
     <figure class="panel handoff">
@@ -107,9 +99,9 @@
 <section class="bound chapter flip" id="lesson">
   <div class="copy">
     <span class="eyebrow"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4m3 2h9M3 17l2 2 4-4m3 2h9"/></svg> Across iterations</span>
-    <h2>Give useful feedback a second life.</h2>
-    <p>In one release, a PR description still said “No schema changes” after the work expanded. An agent logged the mistake. The owner approved a lesson, and a later matching prompt brought the reminder back.</p>
-    <p>Review improvement proposals as follow-up work. Review and apply changes to project knowledge as a separate step.</p>
+    <h2>Keep a reminder for the next review</h2>
+    <p>A release changed the database schema, but the PR description still said “No schema changes.” An agent recorded the miss. The owner approved a lesson, and the hook surfaced it on a later prompt about a schema change.</p>
+    <p>An improvement proposal can become a follow-up task. A change to project knowledge needs its own review before you apply it.</p>
     <a class="link" href="/docs/#lessons">Read about lessons and proposals →</a>
   </div>
   <figure class="panel lesson">
@@ -123,7 +115,7 @@
 </section>
 <section class="band" id="install">
   <div class="bound closing">
-    <div><h2>Start with one project.</h2><p>Keep your checkouts and connect the coding tools you use.</p></div>
+    <div><h2>Start with one project.</h2><p>Keep your existing checkouts and connect the coding tools you use.</p></div>
     <div class="actions"><a class="btn" href="/download/">See setup steps →</a><a class="link" href="/docs/">Read the docs ↗</a></div>
   </div>
 </section>
@@ -132,15 +124,13 @@
   <div class="bound top">
     <span class="mono">Dōdd · MIT</span>
     <nav aria-label="Footer">
-      <a href="/docs/">Docs</a>
+      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Download</a>
       <a href="https://github.com/Dodd-Zone/dodd">GitHub ↗</a>
     </nav>
   </div>
 </footer>
 </div>
-<script defer src="/workflow-stages.js"></script>
 <script defer src="/workflow-graph.js"></script>
-<script defer src="/workflow.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dōdd · Download</title>
-<meta name="description" content="Install Dōdd, create a local workspace, and connect your coding agents.">
+<meta name="description" content="Install Dōdd from source, create a local workspace and connect your coding agents.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05090A">
 <link rel="canonical" href="https://dodd.zone/download/">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/styles.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dōdd · Download">
-<meta property="og:description" content="Install Dōdd, create a local workspace, and connect your coding agents.">
+<meta property="og:description" content="Install Dōdd from source, create a local workspace and connect your coding agents.">
 <meta property="og:url" content="https://dodd.zone/download/">
 <meta property="og:image" content="https://dodd.zone/og.png">
 <meta property="og:image:alt" content="Dōdd. Many agents. One plan.">
@@ -26,41 +26,41 @@
     <a class="brand" href="/" aria-label="Dōdd home"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10"/><circle cx="12" cy="14" r="7"/></svg> Dōdd</a>
     <nav aria-label="Main">
       <a href="/#workflow" class="wide">How it works</a>
-      <a href="/docs/">Docs</a>
+      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Download</a>
-      <a href="https://github.com/Dodd-Zone/dodd">GitHub ↗</a>
+      <a class="nav-repo" href="https://github.com/Dodd-Zone/dodd">GitHub ↗</a>
     </nav>
   </div>
 </header>
 <main id="main" tabindex="-1">
 <article class="reading">
-<h1>Download Dōdd</h1><p>Install core, create your workspace and connect your coding agents.</p>
-<section id="source"><h2>1. Get the core</h2>
-<p>For Dōdd v0.60.0, use Git, Node.js 24 or newer and pnpm 9.15.0. Run these commands from the parent folder that will hold both core and your workspace.</p><div class="cmd"><pre><code>git clone --branch v0.60.0 https://github.com/Dodd-Zone/dodd.git dodd-core
+  <h1>Download Dōdd</h1>
+  <p>Use the source checkout to set up a local workspace and connect your coding agents.</p>
+  <section id="source">
+    <h2>Install from source</h2>
+    <p>For Dōdd v0.61.0, install Node.js 24 or newer, Git and pnpm 9.15.0. Run these commands from the folder that will hold your checkout and workspace.</p>
+    <div class="cmd"><pre><code>git clone --branch v0.61.0 https://github.com/Dodd-Zone/dodd.git dodd-core
 cd dodd-core
 pnpm install --frozen-lockfile
-node ops/scripts/ensure-native.mjs</code></pre></div>
-<h2>2. Create your workspace</h2>
-<p>Copy <code>templates/workspace/</code> beside <code>dodd-core/</code> as <code>dodd/</code>. Keep its content folder. Check the launcher paths, update the import in <code>CLAUDE.md</code>, set the marketplace path in <code>.claude/settings.json</code> and fill in your name in <code>dodd.config.yaml</code>.</p>
-<h2>3. Launch and connect</h2>
-<p>On Windows, start <code>start.bat</code> from the workspace. On Linux or macOS, make the shell launcher executable and use <code>./start.sh</code>. The local dashboard defaults to port 38472. Follow the setup guide for MCP and plugin registration.</p>
-<p><a href="https://github.com/Dodd-Zone/dodd/blob/v0.60.0/docs/setup.md">Full source setup guide ↗</a></p></section>
-<details><summary>CLI setup preview</summary><div>
-<h2>Planned CLI setup</h2>
-<p>Use source installation until the CLI and compatible core release are available. The release plan calls for the following setup command.</p>
-<div class="cmd"><pre><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
-<p>Review the workspace location and the proposed agent configuration. The CLI staging guide lists a separate global install to keep the executable available for later use.</p>
-<div class="cmd"><pre><code>npm install -g @dodd-zone/dodd</code></pre></div>
-<div class="cmd"><pre><code>dodd start</code></pre></div>
-<div><p>Update and rollback are separate maintenance operations planned for the release. Verify the shipped commands before using either.</p></div>
-</div></details>
+node ops/scripts/ensure-native.mjs
+node ops/scripts/dodd.mjs setup</code></pre></div>
+    <p>Setup creates the workspace beside core, offers packs and agent setup, and starts the dashboard. Use the tagged guide to check prerequisites and platform support.</p>
+    <p><a href="https://github.com/Dodd-Zone/dodd/blob/v0.61.0/docs/setup.md#from-source">Full source setup guide on GitHub ↗</a></p>
+  </section>
+  <details>
+    <summary>About the npm installer</summary>
+    <div>
+      <p>Core v0.61.0 has release artifacts. The npm package still contains a placeholder, so use the source steps above for now.</p>
+      <p><a href="https://github.com/Dodd-Zone/dodd-cli">CLI project on GitHub ↗</a></p>
+    </div>
+  </details>
 </article>
 </main>
 <footer>
   <div class="bound top">
     <span class="mono">Dōdd · MIT</span>
     <nav aria-label="Footer">
-      <a href="/docs/">Docs</a>
+      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Download</a>
       <a href="https://github.com/Dodd-Zone/dodd">GitHub ↗</a>
     </nav>

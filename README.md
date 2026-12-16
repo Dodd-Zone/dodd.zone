@@ -5,10 +5,11 @@ Static site for [Dōdd](https://github.com/Dodd-Zone/dodd), an open-source local
 | Path | Purpose |
 | --- | --- |
 | `index.html` | Home page, with an interactive workflow and a static outline |
-| `docs/index.html` | User guide |
-| `download/index.html` | Source installation and the planned CLI |
+| `docs/index.html` | Visual guides with links to GitHub reference docs |
+| `download/index.html` | Source installation and CLI availability |
+| `changelog/index.html` | Release timeline and links to GitHub |
 | `404.html` | Missing-page response |
-| `workflow-stages.js`, `workflow-graph.js`, `workflow.js` | Local walkthrough data, diagram and playback |
+| `workflow-graph.js` | Workflow diagram and ambient motion |
 | `install.js` | Copy buttons for installation commands |
 | `styles.css`, `fonts/` | Carbon styles and self-hosted fonts |
 | `favicon.svg`, `og.png` | Icon and share card |
@@ -23,7 +24,7 @@ Serve the folder over HTTP because asset paths start at the site root.
 python -m http.server 8000
 ```
 
-Then open <http://localhost:8000/>. Try the walkthrough with keyboard controls and reduced motion enabled. When updating the workflow copy, keep the static outline and the interactive stages in sync.
+Then open <http://localhost:8000/>. Check the diagram with reduced motion enabled. Keep its labels and the written outline in sync.
 
 ## Contributing
 

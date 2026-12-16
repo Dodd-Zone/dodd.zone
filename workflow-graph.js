@@ -23,7 +23,7 @@ const wideGraph = {
     ['M750 174H828Q839 174 839 186V231Q839 243 851 243', 7],
     ['M927 107V217', 7],
     ['M750 148V65Q750 52 737 52H425Q412 52 412 65V148', 5, true],
-    ['M927 81V67Q927 52 912 52H750', 6, true, true],
+
     ['M927 269V300Q927 313 914 313H102Q89 313 89 300V202', 7, true]
   ]
 };
@@ -47,67 +47,75 @@ const narrowGraph = {
   ]
 };
 
-function drawWorkflow(host, steps, active, animated, choose) {
-  const compact = host.clientWidth < 690;
-  const { size, centers, routes } = compact ? narrowGraph : wideGraph;
-  const [width, height] = size;
-  let diagram = host.querySelector('.work-map');
-  if (!diagram || diagram.dataset.compact !== String(compact)) {
-    const focusStage = host.contains(document.activeElement) ? document.activeElement.dataset.stage : undefined;
-    diagram = document.createElement('div');
+(() => {
+  const section = document.getElementById('workflow');
+  const host = document.getElementById('diagram');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const labels = ['Plan', 'Link work', 'Build and test', 'Review code', 'Review process', 'Update work', 'Owner review', 'Summarize or hand off'];
+  let compact;
+  let inView = false;
+  let animationPaths = [];
+  let signals = [];
+
+  function updateMotion() {
+    signals.forEach(signal => signal.cancel());
+    signals = [];
+    if (!inView || document.hidden || reducedMotion.matches) return;
+    for (const { path, slot } of animationPaths) {
+      const length = path.getTotalLength();
+      const dash = Math.min(24, length / 3);
+      signals.push(path.animate([
+        { strokeDashoffset: dash, opacity: 0, offset: 0 },
+        { opacity: 1, offset: .14 },
+        { strokeDashoffset: -length, opacity: 1, offset: .83 },
+        { strokeDashoffset: -length - dash, opacity: 0, offset: 1 }
+      ], { duration: 2600, iterations: Infinity, delay: -(slot * 320) }));
+      path.style.strokeDasharray = dash + ' ' + (length + dash * 2);
+    }
+  }
+
+  function draw() {
+    const narrow = host.clientWidth < 690;
+    if (compact === narrow) return;
+    compact = narrow;
+    const { size, centers, routes } = narrow ? narrowGraph : wideGraph;
+    const [width, height] = size;
+    const diagram = document.createElement('div');
     diagram.className = 'work-map';
-    diagram.dataset.compact = String(compact);
+    diagram.dataset.compact = String(narrow);
     diagram.style.setProperty('--diagram-height', height + 'px');
-    diagram.innerHTML = '<svg class="work-wires" viewBox="0 0 ' + width + ' ' + height + '" preserveAspectRatio="none" aria-hidden="true">'
-      + '<defs><marker id="route-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 5 3 1 5" /></marker></defs>'
-      + routes.map(([path, , loop, hidden], index) => '<path d="' + path + '" data-route="' + index + '"'
-        + (loop ? ' class="loop-wire" marker-end="url(#route-arrow)"' : '')
-        + (hidden ? ' data-idle-hidden="true"' : '') + '/>').join('') + '</svg>'
-      + '<span class="mono wire-caption iterate">↺ Iterate on findings</span><span class="mono wire-caption carry">↳ Carry records into the next session</span>';
-    steps.forEach((step, index) => {
-      const node = document.createElement('button');
-      node.type = 'button';
+    const basePaths = routes.map(([path, , loop]) => '<path d="' + path + '"'
+      + (loop ? ' class="loop-wire" marker-end="url(#route-arrow)"' : '') + '/>').join('');
+    const traces = routes.map(([path, slot]) => '<path class="wire-signal" d="' + path + '" data-slot="' + slot + '"/>').join('');
+    diagram.innerHTML = '<svg class="work-wires" viewBox="0 0 ' + width + ' ' + height
+      + '" preserveAspectRatio="none" aria-hidden="true">'
+      + '<defs><marker id="route-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 5 3 1 5"/></marker></defs>'
+      + basePaths + traces + '</svg>'
+      + '<span class="mono wire-caption iterate">↺ Address review findings</span>'
+      + '<span class="mono wire-caption carry">↳ Save context for the next session</span>';
+    labels.forEach((label, index) => {
+      const node = document.createElement('div');
       node.className = 'work-node';
       node.dataset.stage = String(index);
       node.style.left = centers[index][0] / width * 100 + '%';
       node.style.top = centers[index][1] / height * 100 + '%';
-      node.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + workflowGlyphs[index]
-        + '</svg><span><b></b><small aria-hidden="true">' + String(index + 1).padStart(2, '0') + '</small></span>';
-      node.querySelector('b').textContent = step.short;
+      node.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + workflowGlyphs[index] + '</svg><b></b>';
+      node.querySelector('b').textContent = label;
       diagram.append(node);
     });
     host.replaceChildren(diagram);
-    if (focusStage !== undefined) diagram.querySelector('[data-stage="' + focusStage + '"]')?.focus({preventScroll:true});
+    animationPaths = Array.from(diagram.querySelectorAll('.wire-signal'), path => ({ path, slot: Number(path.dataset.slot) }));
+    updateMotion();
   }
-  diagram.querySelectorAll('[data-route]').forEach((wire, index) => {
-    const [, target, loop] = routes[index];
-    const state = target === active ? 'current' : target < active && !loop ? 'complete' : 'upcoming';
-    if (wire.dataset.state === state && animated) return;
-    wire.getAnimations().forEach(animation => animation.cancel());
-    wire.dataset.state = state;
-    if (state === 'current' && animated) {
-      const length = wire.getTotalLength();
-      wire.animate([
-        { strokeDasharray: length + ' ' + length, strokeDashoffset: length },
-        { strokeDasharray: length + ' ' + length, strokeDashoffset: 0 }
-      ], { duration: 650, easing: 'ease-out' });
-    }
-  });
-  const nodes = Array.from(diagram.querySelectorAll('button'));
-  nodes.forEach((node, index) => {
-    node.dataset.state = index === active ? 'current' : index < active ? 'complete' : 'upcoming';
-    if (index === active) node.setAttribute('aria-current', 'step');
-    else node.removeAttribute('aria-current');
-    node.onclick = () => choose(index);
-    node.onkeydown = event => {
-      const moves = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
-      let target;
-      if (event.key === 'Home') target = 0;
-      else if (event.key === 'End') target = nodes.length - 1;
-      else if (Object.hasOwn(moves, event.key)) target = Math.max(0, Math.min(nodes.length - 1, index + moves[event.key]));
-      if (target === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
-      event.preventDefault();
-      nodes[target].focus();
-    };
-  });
-}
+
+  section.querySelector('.replaybody').hidden = false;
+  section.querySelector('.outline').open = false;
+  draw();
+  new ResizeObserver(draw).observe(host);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    updateMotion();
+  }, { threshold: .05 }).observe(host);
+  reducedMotion.addEventListener('change', updateMotion);
+  document.addEventListener('visibilitychange', updateMotion);
+})();
