@@ -256,16 +256,16 @@
         <h2 id="install-title" class="section-title">Quick start</h2>
         <p>You need Node 24 or newer. No git, no pnpm and no build step: the installer downloads a ready-built Dodd for your platform.</p>
         <ol class="steps">
-          <li>Run <code>npx dodd@latest setup</code>. It asks where to put Dodd, downloads the core, checks it against the release checksums and creates your workspace.</li>
+          <li>Run <code>npx @dodd-zone/dodd@latest setup</code>. It puts Dodd in <code>~/dodd</code> (or the folder you name with <code>--org</code>), downloads the core, checks it against the release checksums and creates your workspace.</li>
           <li>Pick the packs you want, and let it connect Claude Code, Codex and Antigravity. It shows each change before it makes it.</li>
-          <li>It starts the dashboard and prints its address, <code>http://localhost:38472</code>. Later, <code>dodd start</code> and <code>dodd stop</code>.</li>
+          <li>It starts the dashboard and prints its address, <code>http://localhost:38472</code>. Later, <code>dodd start</code> starts it again (<code>npm install -g @dodd-zone/dodd</code> puts <code>dodd</code> on your PATH).</li>
           <li>To update, run <code>dodd update</code>. It prepares the new version while the dashboard runs and switches in one step; <code>dodd rollback</code> goes back.</li>
         </ol>
         <p class="note">Working on Dodd itself? Install from source with git and pnpm: <a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/setup.md">read the setup guide</a>.</p>
       </div>
       <figure class="code">
         <figcaption>Terminal</figcaption>
-<pre><code>npx dodd@latest setup
+<pre><code>npx @dodd-zone/dodd@latest setup
 dodd start
 dodd update
 dodd rollback</code></pre>
