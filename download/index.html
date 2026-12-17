@@ -23,12 +23,12 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="bound top">
-    <a class="brand" href="/" aria-label="Dōdd home"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10"/><circle cx="12" cy="14" r="7"/></svg> Dōdd</a>
+    <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
       <a href="/#workflow" class="wide">How it works</a>
       <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Download</a>
-      <a class="nav-repo" href="https://github.com/Dodd-Zone/dodd">GitHub ↗</a>
+      <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
   </div>
 </header>
@@ -39,34 +39,36 @@
   <section id="setup">
     <h2>Set up your workspace</h2>
     <p>Use Node.js 24 or newer. Prebuilt releases are available for Windows x64, Linux x64 and Apple silicon macOS. The macOS build is unverified on hardware. Install Git if you want to add packs.</p>
-    <div class="cmd" data-copy-label="setup command"><pre><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
+    <div class="cmd" data-copy-label="setup command"><pre tabindex="0"><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
     <p>Setup verifies the core release, creates your workspace and offers packs and agent integrations. It starts the dashboard by default. Open your coding agent in the new workspace folder.</p>
   </section>
   <section id="start">
     <h2>Start Dōdd again</h2>
     <p>Install the CLI globally once to use <code>dodd</code> directly.</p>
-    <div class="cmd" data-copy-label="global CLI install command"><pre><code>npm install -g @dodd-zone/dodd</code></pre></div>
-    <div class="cmd" data-copy-label="start command"><pre><code>dodd start</code></pre></div>
+    <div class="command-stack">
+      <div class="cmd" data-copy-label="global CLI install command"><pre tabindex="0"><code>npm install -g @dodd-zone/dodd</code></pre></div>
+      <div class="cmd" data-copy-label="start command"><pre tabindex="0"><code>dodd start</code></pre></div>
+    </div>
     <p>You can also run <code>npx @dodd-zone/dodd@latest start</code>.</p>
   </section>
   <section id="maintenance">
     <h2>Update or roll back</h2>
     <p>For release installs, check for and install a newer version.</p>
-    <div class="cmd" data-copy-label="update command"><pre><code>dodd update</code></pre></div>
+    <div class="cmd" data-copy-label="update command"><pre tabindex="0"><code>dodd update</code></pre></div>
     <p>Preview a return to the previous installed version.</p>
-    <div class="cmd" data-copy-label="rollback command"><pre><code>dodd rollback</code></pre></div>
-    <p><a href="https://github.com/Dodd-Zone/dodd/blob/v0.61.0/docs/setup.md#install">Setup and platform guide on GitHub ↗</a></p>
+    <div class="cmd" data-copy-label="rollback command"><pre tabindex="0"><code>dodd rollback</code></pre></div>
+    <p><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/setup.md#install" target="_blank" rel="noopener noreferrer" class="link-icon">Setup and platform guide on GitHub</a></p>
   </section>
   <details id="source">
     <summary>Install from source</summary>
     <div>
-      <p>For Dōdd v0.61.0, install Node.js 24 or newer, Git and pnpm 9.15.0. Run these commands from the folder that will hold your checkout and workspace.</p>
-      <div class="cmd" data-copy-label="source install commands"><pre><code>git clone --branch v0.61.0 https://github.com/Dodd-Zone/dodd.git dodd-core
+      <p>Install Git, a supported Node.js version and Corepack. Run these commands from the folder that will hold your checkout and workspace. Corepack uses the pnpm version declared by the checkout.</p>
+      <div class="cmd" data-copy-label="source install commands"><pre tabindex="0"><code>git clone --branch main https://github.com/Dodd-Zone/dodd.git dodd-core
 cd dodd-core
-pnpm install --frozen-lockfile
+corepack pnpm install --frozen-lockfile
 node ops/scripts/ensure-native.mjs
 node ops/scripts/dodd.mjs setup</code></pre></div>
-      <p><a href="https://github.com/Dodd-Zone/dodd/blob/v0.61.0/docs/setup.md#from-source">Source setup guide on GitHub ↗</a></p>
+      <p><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/setup.md#from-source" target="_blank" rel="noopener noreferrer" class="link-icon">Source setup guide on GitHub</a></p>
     </div>
   </details>
 </article>
@@ -77,7 +79,7 @@ node ops/scripts/dodd.mjs setup</code></pre></div>
     <nav aria-label="Footer">
       <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Download</a>
-      <a href="https://github.com/Dodd-Zone/dodd">GitHub ↗</a>
+      <a href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer" class="link-icon">GitHub</a>
     </nav>
   </div>
 </footer>

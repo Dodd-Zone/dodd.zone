@@ -10,11 +10,11 @@ document.querySelectorAll('.cmd').forEach(command => {
   button.setAttribute('aria-label', label);
   button.title = label;
   button.innerHTML = `
-    <svg class="icon copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+    <svg class="icon copy-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.3a.8.8 0 0 0-.8-.8H3.3a.8.8 0 0 0-.8.8v6.4a.8.8 0 0 0 .8.8h2.2"/>
     </svg>
-    <svg class="icon copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="m5 12 4 4L19 6"/>
+    <svg class="icon copy-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m3.5 8 3 3 6-6"/>
     </svg>`;
   status.className = 'copy-status';
   status.setAttribute('role', 'status');
@@ -25,6 +25,8 @@ document.querySelectorAll('.cmd').forEach(command => {
     try {
       await navigator.clipboard.writeText(code.textContent);
       button.dataset.state = 'copied';
+      button.setAttribute('aria-label', 'Copied');
+      button.title = 'Copied';
       status.textContent = 'Copied.';
     } catch {
       const selection = window.getSelection();
@@ -37,7 +39,9 @@ document.querySelectorAll('.cmd').forEach(command => {
     }
     resetTimer = setTimeout(() => {
       delete button.dataset.state;
+      button.setAttribute('aria-label', label);
+      button.title = label;
       status.textContent = '';
-    }, 2500);
+    }, 2200);
   });
 });

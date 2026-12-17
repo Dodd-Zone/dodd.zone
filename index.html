@@ -10,6 +10,8 @@
 <link rel="canonical" href="https://dodd.zone/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/landing.css">
+<link rel="stylesheet" href="/components/workspace-files.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dōdd · Many projects. One starting point.">
 <meta property="og:description" content="Start each coding session in one local workspace. Give your agent the right repository, project rules, tasks and last handoff.">
@@ -23,95 +25,96 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="bound top">
-    <a class="brand" href="/" aria-label="Dōdd home"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10"/><circle cx="12" cy="14" r="7"/></svg> Dōdd</a>
+    <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
       <a href="/#workflow" class="wide">How it works</a>
       <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Download</a>
-      <a class="nav-repo" href="https://github.com/Dodd-Zone/dodd">GitHub ↗</a>
+      <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
   </div>
 </header>
 <main id="main" tabindex="-1">
 <section class="hero">
   <div class="bound center">
-    <div class="tiles" aria-hidden="true"><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9m0 0C6 11 18 15 18 9.5"/></svg></span><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Zm0 0v5h5M9 12h6m-6 4h4"/></svg></span><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg></span><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4m3 2h9M3 17l2 2 4-4m3 2h9"/></svg></span><span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></span></div>
+    <div class="tiles hero-tools" aria-hidden="true">
+      <span class="tool-claude"><img src="/img/marks/claude-code.webp" alt="" width="28" height="28"></span>
+      <span class="tool-t3"><img src="/img/marks/t3-code.webp" alt="" width="28" height="28"></span>
+      <span class="tool-codex"><img src="/img/marks/codex.webp" alt="" width="28" height="28"></span>
+      <span class="tool-antigravity"><img src="/img/marks/antigravity.webp" alt="" width="28" height="28"></span>
+    </div>
     <h1>Many projects.<br>One starting point.</h1>
     <p>Open your coding agent in one local workspace. Ask for a project and it can find the right repo, read its rules and pick up from the last handoff.</p>
     <div class="actions">
-      <a class="btn primary" href="/download/#setup"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg> Setup</a>
-      <a class="link" href="#workflow">See how it works ↓</a>
+      <a class="btn primary link-button" href="/download/#setup"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg> Setup</a>
     </div>
   </div>
-</section>
-<div class="bound exhibit" id="features">
-  <section class="panel replay" id="workflow" aria-labelledby="worktitle">
-    <div class="bar">
-      <div><div class="mono"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9m0 0C6 11 18 15 18 9.5"/></svg> Working across agents</div><h2 id="worktitle">From plan to handoff</h2></div>
-
+  <section class="bound workspace-map" id="workflow" data-layout="lanes" aria-label="From coding tools to project work">
+    <svg class="workspace-wires" aria-hidden="true"></svg>
+    <div class="map-lane map-inputs">
+      <h2>Coding tools</h2>
+      <ul class="map-harnesses">
+        <li class="maker-claude"><img src="/img/marks/claude-code.webp" alt="" width="24" height="24"><div><strong>Claude Code</strong><span>Configured MCP and hooks</span></div></li>
+        <li class="maker-codex"><img src="/img/marks/codex.webp" alt="" width="24" height="24"><div><strong>Codex</strong><span>Configured MCP and hooks</span></div></li>
+        <li class="maker-antigravity"><img src="/img/marks/antigravity.webp" alt="" width="24" height="24"><div><strong>Antigravity</strong><span>Configured workspace access</span></div></li>
+        <li class="maker-t3"><img src="/img/marks/t3-code.webp" alt="" width="24" height="24"><div><strong>T3 Code</strong><span>Through its connected agent</span></div></li>
+      </ul>
     </div>
-    <div class="replaybody" hidden>
-      <div class="diagram" id="diagram" aria-hidden="true"></div>
-      <aside class="evidence" aria-label="What the workspace keeps">
-        <h3>Pick up where work stopped</h3>
-        <dl class="record-list">
-          <div><dt>Mission and roadmap</dt><dd>What you’re trying to finish and which steps are open.</dd></div>
-          <div><dt>Linked tasks</dt><dd>Who is working, what passed review and what needs another pass.</dd></div>
-          <div><dt>Summary or handoff</dt><dd>What changed, what was checked and where the next session should start.</dd></div>
-        </dl>
-      </aside>
+    <div class="map-center">
+      <p class="map-connection">MCP or workspace access</p>
+      <div class="map-core">
+        <div class="map-identity">
+          <img class="map-brand" src="/favicon.svg" alt="" width="42" height="42">
+          <div><h2>Dōdd workspace</h2><p>Local MCP server and agent hooks</p></div>
+        </div>
+        <div class="workspace-files" data-workspace-files>
+          <div class="workspace-files-title">Workspace files</div>
+          <p>Projects, missions, roadmaps, tasks, sessions and lessons.</p>
+        </div>
+      </div>
     </div>
-    <details class="outline" open>
-      <summary>Read the full workflow</summary>
-      <ol>
-        <li><strong>Plan the outcome</strong><p>Agree on what needs to change and how you’ll check it. Read the project notes and the last handoff.</p></li>
-        <li><strong>Link the work</strong><p>Create a mission for the goal, a roadmap for the steps, and a task for each outcome. Start sessions in your coding tools and link them to their tasks.</p></li>
-        <li><strong>Build and test</strong><p>Give each session a scope. Record what changed, which checks passed and what is blocked.</p></li>
-        <li><strong>Review code</strong><p>Check the patch against the task, repo rules and test results. Recheck fixes before closing the task.</p></li>
-        <li><strong>Review the process</strong><p>Record missed checks and repeated mistakes. Draft lesson candidates and improvement proposals for the owner.</p></li>
-        <li><strong>Update work</strong><p>Record the review result on the task and roadmap. Send open findings back for another pass.</p></li>
-        <li><strong>Review proposed changes</strong><p>Approve lessons you want a matching hook to surface later. Track improvements as follow-up work. Apply changes to project knowledge after reviewing the exact diff.</p></li>
-        <li><strong>Summarize or hand off</strong><p>Save what changed and what passed. For unfinished work, leave the next action and link the evidence the next session will need.</p></li>
-      </ol>
-    </details>
+    <div class="map-lane map-results">
+      <h2>What agents can do</h2>
+      <ul class="map-outcomes">
+        <li class="outcome-lane-label">Project context</li>
+        <li class="outcome-lead" data-action="rules"><strong>Read project rules</strong><span>Find the repo and scoped knowledge.</span></li>
+        <li data-action="skills"><strong>Follow custom skills</strong><span>Use procedures for the project and tool.</span></li>
+        <li class="outcome-lane-label">Work and continuity</li>
+        <li class="outcome-lead" data-action="work"><strong>Update work</strong><span>Track tasks, missions and roadmaps.</span></li>
+        <li data-action="handoff"><strong>Save a handoff</strong><span>Record checks and the next action.</span></li>
+        <li class="outcome-lane-label">Learning and review</li>
+        <li class="outcome-lead" data-action="lessons"><strong>Use approved lessons</strong><span>Recall guidance through matching hooks.</span></li>
+        <li data-action="proposals"><strong>Draft proposals</strong><span>Suggest improvements and knowledge edits.</span></li>
+      </ul>
+    </div>
   </section>
-</div>
+</section>
 <section class="band">
   <div class="bound chapter">
     <div class="copy">
       <span class="eyebrow"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10"/></svg> Across agents</span>
-      <h2>What a handoff contains</h2>
-      <p>A release handoff names what shipped, records the checks that passed and flags the decisions still open.</p>
-      <p>Connect Claude Code, Codex or Antigravity so a new session can read the handoff and find the linked tasks.</p>
-      <a class="link" href="/docs/#handoffs">See what to save →</a>
+      <h2>Pick up where work stopped</h2>
+      <p>A handoff gives the next agent the result, the checks behind it and the decision still open. Link it to the work so the next session can verify what changed.</p>
+      <a class="link link-text" href="/docs/#handoffs">See what to save</a>
     </div>
-    <figure class="panel handoff">
-      <figcaption class="bar"><strong>Example handoff</strong><span class="mono">Anonymized</span></figcaption>
-      <dl>
-        <div><dt>✓ Verified</dt><dd>Core and five add-ons passed their first hosted CI runs.</dd></div>
-        <div><dt>✓ Recorded</dt><dd>The release summary links the checks and the owner’s publication decision.</dd></div>
-        <div><dt>↳ Follow-up</dt><dd>Review access for the release automation app.</dd></div>
-      </dl>
-      <details><summary>Prompt for a new session</summary><blockquote>Read the release handoff. Check what still needs my decision and link the evidence.</blockquote></details>
-    </figure>
+    <article class="handoff-note" aria-labelledby="release-handoff-title">
+      <header><span class="mono">Session handoff</span><h3 id="release-handoff-title">Release verification</h3></header>
+      <ol>
+        <li><span class="handoff-dot"></span><div><strong>What passed</strong><p>Core and five packs passed their first hosted CI runs.</p></div></li>
+        <li><span class="handoff-dot"></span><div><strong>Where to verify it</strong><p>The release summary links the checks and the publication decision.</p></div></li>
+        <li><span class="handoff-dot pending"></span><div><strong>Next action</strong><p>Review access for the release automation app.</p></div></li>
+      </ol>
+    </article>
   </div>
 </section>
-<section class="bound chapter flip" id="lesson">
-  <div class="copy">
-    <span class="eyebrow"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4m3 2h9M3 17l2 2 4-4m3 2h9"/></svg> Across iterations</span>
-    <h2>Keep a reminder for the next review</h2>
-    <p>A release changed the database schema, but the PR description still said “No schema changes.” An agent recorded the miss. The owner approved a lesson, and the hook surfaced it on a later prompt about a schema change.</p>
-    <p>An improvement proposal can become a follow-up task. A change to project knowledge needs its own review before you apply it.</p>
-    <a class="link" href="/docs/#lessons">Read about lessons and proposals →</a>
+<section class="bound learning-paths" id="lesson" aria-labelledby="learning-title">
+  <h2 id="learning-title">Lessons, proposals and project knowledge</h2>
+  <p>Decide what a later session should remember, what deserves a task, and what belongs in the project’s guidance.</p>
+  <div class="learning-grid">
+    <article><h3>Lessons</h3><p>Turn a missed check into a reminder you approve. A matching hook can bring it back in a later session.</p><a class="link link-text" href="/docs/#lessons">How lessons work</a></article>
+    <article><h3>Improvement proposals</h3><p>Turn a recurring problem into a proposed change. Review it and create a follow-up task when it needs work.</p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/shipping.md#ideas-from-sessions" target="_blank" rel="noopener noreferrer">How proposals work</a></article>
+    <article><h3>Project knowledge</h3><p>Give agents the rules and source material for a project. Review the exact diff before applying a proposed knowledge edit.</p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/project-context.md#deliberate-knowledge-updates" target="_blank" rel="noopener noreferrer">How knowledge review works</a></article>
   </div>
-  <figure class="panel lesson">
-    <figcaption class="bar"><strong>From review to a later prompt</strong></figcaption>
-    <ol>
-      <li><span class="node-label">01</span><div><strong>Process review</strong><p>Record the stale PR description and the missing check.</p></div></li>
-      <li><span class="node-label pending">02</span><div><strong>Owner review</strong><p>Approve the wording and when the reminder should appear.</p></div></li>
-      <li><span class="node-label approved">03</span><div><strong>Matching hook</strong><p>A later prompt about a schema change brings back the approved reminder.</p></div></li>
-    </ol>
-  </figure>
 </section>
 <section class="bound workspace-views" id="workspace-views" aria-labelledby="workspace-views-title">
   <h2 id="workspace-views-title">See what needs your attention</h2>
@@ -120,24 +123,23 @@
     <figure class="product-shot">
       <figcaption><strong>Today dashboard</strong><span>Decisions, upcoming work and recent sessions.</span></figcaption>
       <picture>
-        <source media="(max-width: 600px)" type="image/avif" srcset="/img/questions-585.avif 585w, /img/questions-1170.avif 1170w" sizes="calc(100vw - 34px)" width="585" height="984">
-        <source media="(max-width: 600px)" srcset="/img/questions-585.webp 585w, /img/questions-1170.webp 1170w" sizes="calc(100vw - 34px)" width="585" height="984">
-        <source type="image/avif" srcset="/img/overview-1440.avif 1440w, /img/overview-2592.avif 2592w" sizes="(max-width: 1200px) 63vw, 720px">
-        <source srcset="/img/overview-1440.webp 1440w, /img/overview-2592.webp 2592w" sizes="(max-width: 1200px) 63vw, 720px">
-        <img src="/img/overview-1440.jpg" width="1440" height="644" loading="lazy" decoding="async" alt="Dōdd Today dashboard with the Needs you queue, the agenda and sessions.">
+        <source media="(max-width: 600px)" srcset="/img/dashboard-phone-780.webp 780w, /img/dashboard-phone-1560.webp 1560w" sizes="calc(100vw - 34px)" width="780" height="1312">
+        <img src="/img/dashboard-desktop-1440.webp" srcset="/img/dashboard-desktop-1440.webp 1440w, /img/dashboard-desktop-4320.webp 4320w" sizes="(max-width: 760px) 94vw, 720px" width="1440" height="670" loading="lazy" decoding="async" alt="Dōdd Today dashboard with the Needs you queue, the agenda and sessions." data-full-src="/img/dashboard-desktop-4320.webp" data-full-phone="/img/dashboard-phone-1560.webp">
       </picture>
     </figure>
     <figure class="product-shot">
       <figcaption><strong>Windows Health Widget</strong><span>Optional pack for a quick look at workspace health.</span></figcaption>
-      <img src="/img/widget-card-444.webp" srcset="/img/widget-card-444.webp 444w, /img/widget-card-888.webp 888w" sizes="(max-width: 760px) calc(100vw - 34px), (max-width: 1200px) 33vw, 390px" width="888" height="744" loading="lazy" decoding="async" alt="Expanded Windows Health Widget with pending questions, a failed job and a Quick capture action.">
+      <img src="/img/widget-detail-966.webp" srcset="/img/widget-detail-966.webp 966w, /img/widget-detail-1932.webp 1932w" sizes="(max-width: 760px) 94vw, 400px" width="1932" height="1632" loading="lazy" decoding="async" alt="Expanded Windows Health Widget with pending questions, a failed job and a Quick capture action." data-full-src="/img/widget-detail-1932.webp">
     </figure>
   </div>
-  <a class="link" href="/docs/#product-views">Explore these views in Docs →</a>
+  <a class="link link-text" href="/docs/#product-views">Explore these views in Docs</a>
 </section>
 <section class="band" id="install">
   <div class="bound closing">
-    <div><h2>Start with one project.</h2><p>Keep your existing checkouts and connect the coding tools you use.</p><p><code>npx @dodd-zone/dodd@latest setup</code></p></div>
-    <div class="actions"><a class="btn" href="/download/">See setup steps →</a><a class="link" href="/docs/">Read the docs ↗</a></div>
+    <div><h2>Start with one command</h2><p>Keep your existing checkouts and connect the coding tools you use.</p>
+      <div class="cmd" data-copy-label="setup command"><pre tabindex="0"><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
+    </div>
+    <div class="actions"><a class="btn link-button" href="/download/#setup">See setup steps</a><a class="link link-text" href="/docs/">Read the docs</a></div>
   </div>
 </section>
 </main>
@@ -147,11 +149,13 @@
     <nav aria-label="Footer">
       <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Download</a>
-      <a href="https://github.com/Dodd-Zone/dodd">GitHub ↗</a>
+      <a href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer" class="link-icon">GitHub</a>
     </nav>
   </div>
 </footer>
 </div>
-<script defer src="/workflow-graph.js"></script>
+<script type="module" src="/workspace-map.js"></script>
+<script defer src="/install.js"></script>
+<script defer src="/image-dialog.js"></script>
 </body>
 </html>

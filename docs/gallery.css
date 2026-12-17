@@ -41,6 +41,7 @@
 }
 
 #dodd .hero-collection-nav a + a { border-top: 1px solid var(--line); }
+#dodd .hero-collection-nav .link-icon::after { margin-inline-start: 0; }
 #dodd .hero-collection-nav strong { display: block; font: 600 16px/22px var(--font-display); }
 #dodd .hero-collection-nav small { color: var(--fg-2); font-size: 13px; }
 #dodd .hero-collection-nav .icon { color: var(--accent); }

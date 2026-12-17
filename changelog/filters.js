@@ -1,8 +1,8 @@
 const filters = document.querySelector('.release-filters');
 const entries = [...document.querySelectorAll('.release-entry')];
-const filterLinks = [...filters.querySelectorAll('[data-topic]')];
+const filterButtons = [...filters.querySelectorAll('[data-topic]')];
 const status = document.querySelector('.release-status');
-const allowed = new Set(filterLinks.map(link => link.dataset.topic));
+const allowed = new Set(filterButtons.map(button => button.dataset.topic));
 
 function applyFilter() {
   const requested = new URLSearchParams(location.search).get('topic');
@@ -12,18 +12,19 @@ function applyFilter() {
     entry.hidden = topic !== 'all' && !entry.dataset.topics.split(' ').includes(topic);
     if (!entry.hidden) visible += 1;
   }
-  for (const link of filterLinks) {
-    if (link.dataset.topic === topic) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
+  for (const button of filterButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.topic === topic));
   }
   status.textContent = `${visible} ${visible === 1 ? 'release' : 'releases'} shown.`;
 }
 
 filters.addEventListener('click', event => {
-  const link = event.target.closest('a[data-topic]');
-  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  if (link.href !== location.href) history.pushState(null, '', link.href);
+  const button = event.target.closest('button[data-topic]');
+  if (!button) return;
+  const url = new URL(location.href);
+  if (button.dataset.topic === 'all') url.searchParams.delete('topic');
+  else url.searchParams.set('topic', button.dataset.topic);
+  if (url.href !== location.href) history.pushState(null, '', url.href);
   applyFilter();
 });
 window.addEventListener('popstate', applyFilter);

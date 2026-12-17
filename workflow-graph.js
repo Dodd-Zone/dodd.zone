@@ -91,8 +91,8 @@ const narrowGraph = {
       + '" preserveAspectRatio="none" aria-hidden="true">'
       + '<defs><marker id="route-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 5 3 1 5"/></marker></defs>'
       + basePaths + traces + '</svg>'
-      + '<span class="mono wire-caption iterate">↺ Address review findings</span>'
-      + '<span class="mono wire-caption carry">↳ Save context for the next session</span>';
+      + '<span class="mono wire-caption iterate"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a6 6 0 1 1 1.75 4.25M4 5.75V10h4.25"/></svg>Address review findings</span>'
+      + '<span class="mono wire-caption carry"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5H12L15 6.5v9a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1ZM12 3.5V7h3M7.5 10.5h4.5M7.5 13h3"/></svg>Save context for the next session</span>';
     labels.forEach((label, index) => {
       const node = document.createElement('div');
       node.className = 'work-node';
@@ -109,7 +109,7 @@ const narrowGraph = {
   }
 
   section.querySelector('.replaybody').hidden = false;
-  section.querySelector('.outline').open = false;
+  section.classList.add('has-diagram');
   draw();
   new ResizeObserver(draw).observe(host);
   new IntersectionObserver(([entry]) => {

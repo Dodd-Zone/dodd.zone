@@ -32,7 +32,7 @@
 #dodd .release-stats > div { display: flex; flex-direction: column-reverse; }
 
 #dodd .release-filters, #dodd .topic-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-#dodd .release-filters a, #dodd .topic-chips li {
+#dodd .release-filters button, #dodd .topic-chips li {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -40,10 +40,10 @@
   border-radius: 5px;
   font: 500 13px/1.25 var(--font-mono);
 }
-#dodd .release-filters a { min-height: 44px; padding: 7px 13px; color: var(--fg-2); }
-#dodd .release-filters a:hover { color: var(--fg); }
-#dodd .release-filters a[aria-current="true"] { background: var(--fg); color: var(--surface-0); border-color: var(--fg); }
-#dodd .release-filters a[aria-current="true"]:focus-visible { outline-color: var(--surface-0); }
+#dodd .release-filters button { min-height: 44px; padding: 7px 13px; color: var(--fg-2); }
+#dodd .release-filters button:hover { color: var(--fg); }
+#dodd .release-filters button[aria-pressed="true"] { background: var(--fg); color: var(--surface-0); border-color: var(--fg); }
+#dodd .release-filters button[aria-pressed="true"]:focus-visible { outline-color: var(--surface-0); }
 #dodd .topic-chips { padding: 0; list-style: none; }
 #dodd .topic-chips li { padding: 5px 9px; background: var(--surface-1); }
 #dodd .topic-chips .version-chip { color: var(--accent); background: var(--ok-weak); border-color: var(--forest); }
