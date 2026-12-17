@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dōdd · Visual docs</title>
+<meta name="description" content="Eight visual examples of how Dōdd connects projects, tasks, reviews and coding agent sessions.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05090A">
+<link rel="canonical" href="https://dodd.zone/docs/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/docs/gallery.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dōdd · Visual docs">
+<meta property="og:description" content="Eight visual examples of how Dōdd connects projects, tasks, reviews and coding agent sessions.">
+<meta property="og:url" content="https://dodd.zone/docs/">
+<meta property="og:image" content="https://dodd.zone/og.png">
+<meta property="og:image:alt" content="Dōdd. Many projects. One starting point.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="dodd" class="variant-b">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bound top">
+    <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
+    <nav aria-label="Main">
+      <a href="/#workflow" class="wide">How it works</a>
+      <a href="/docs/" aria-current="page">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/download/">Setup</a>
+      <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="docs-gallery" id="main" tabindex="-1">
+
+<section class="gallery-hero bound">
+  <div class="headcopy">
+    <span class="eyebrow"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg> Visual guide</span>
+    <h1>Work across projects with Dōdd.</h1>
+    <p>See how a coding agent finds a project, how you review work, and what the next session picks up.</p>
+    <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/tree/main/docs" target="_blank" rel="noopener noreferrer">Browse the reference on GitHub</a>
+  </div>
+  <nav class="hero-collection-nav" aria-label="Example groups">
+    <a href="#group-0" class="link-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10"/></svg><span><strong>Plan the work</strong><small>Context, captured requests and parallel changes</small></span></a>
+    <a href="#group-1" class="link-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span><strong>Review and resume</strong><small>Handoffs, approvals and the dashboard</small></span></a>
+    <a href="#group-2" class="link-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span><strong>Run the workspace</strong><small>Optional packs, jobs and maintenance</small></span></a>
+  </nav>
+</section>
+<div class="bound gallery-groups">
+<section id="group-0" aria-labelledby="group-head-0">
+  <h2 class="group-head" id="group-head-0">Plan the work</h2>
+  <div class="card-grid">
+<article class="example-card" id="first">
+  <header class="example-head">
+    <span class="mono category">Project context</span>
+    <h3 id="context">Start with the right project</h3>
+    <p>Name a project from a new agent session. Dōdd can resolve registered context and approved sources. Your agent still checks the repository it will work in.</p>
+  </header>
+  <figure class="motion-figure" aria-label="Project context diagram">
+    <div class="graph" data-diagram="context"></div>
+    <p class="diagram-outline">The coding agent looks up a project by key, linked task or known path. The workspace ties that lookup to the checkout, project rules and linked work it is allowed to read.</p>
+    <figcaption>Example request: “Open the release project and show me the latest migration handoff.”</figcaption>
+  </figure>
+  <details class="example-details">
+    <summary>Related features and references</summary>
+    <ul class="features">
+      <li>Dōdd can look up a registered project using an explicit key or alias, linked work or a known local path. Ambiguous matches need clarification.</li>
+      <li>Harness integrations register MCP and supported hooks. Skills provide instructions in the tools where they are available.</li>
+      <li>Project use is scoped to granted sources. Workspace files and project checkouts stay separate.</li>
+    </ul>
+    <ul class="references" aria-label="GitHub references">
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/project-context.md" target="_blank" rel="noopener noreferrer" class="link-icon">Project context</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/agent-integration.md" target="_blank" rel="noopener noreferrer" class="link-icon">Agent integration</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/capability-catalog.md" target="_blank" rel="noopener noreferrer" class="link-icon">Capability catalog</a></li>
+    </ul>
+  </details>
+  <p class="reference"><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/project-context.md" target="_blank" rel="noopener noreferrer" class="link-icon">Project context on GitHub</a></p>
+ </article>
+<article class="example-card" id="roadmaps">
+  <header class="example-head">
+    <span class="mono category">Tasks and roadmaps</span>
+    <h3 id="plan">Turn an inbox note into work</h3>
+    <p>Capture a request, decide what needs action, and connect the resulting task to the project’s mission and roadmap. The next session can read the reason for the work alongside the task.</p>
+  </header>
+  <figure class="motion-figure" aria-label="Tasks and roadmaps diagram">
+    <div class="graph" data-diagram="plan"></div>
+    <p class="diagram-outline">Triage turns an inbox request into a task. The mission supplies the goal and the roadmap connects the task to dependencies and upcoming work.</p>
+    <figcaption>Example note: “Rehearse the workspace upgrade before the live migration.”</figcaption>
+  </figure>
+  <details class="example-details">
+    <summary>Related features and references</summary>
+    <ul class="features">
+      <li>Use tasks for specific work, missions for a larger outcome, and roadmap steps for dependencies and progress.</li>
+      <li>The task and roadmap records can reflect blocked, waiting and ready work. The agent updates the records as results are verified.</li>
+      <li>Capture and review are available through the workspace and configured agent tools.</li>
+    </ul>
+    <ul class="references" aria-label="GitHub references">
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/tasks-and-mcp.md" target="_blank" rel="noopener noreferrer" class="link-icon">Tasks, inbox and roadmaps</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer" class="link-icon">Workspace files</a></li>
+    </ul>
+  </details>
+  <p class="reference"><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/tasks-and-mcp.md" target="_blank" rel="noopener noreferrer" class="link-icon">Tasks, inbox and roadmaps on GitHub</a></p>
+ </article>
+<article class="example-card wide-example" id="parallel">
+  <header class="example-head">
+    <span class="mono category">Parallel Git work</span>
+    <h3>Review changes across worktrees</h3>
+    <p>Give each agent a scoped task and a separate worktree. Collect the checks on the linked work before deciding what to merge or verify next.</p>
+  </header>
+  <figure class="motion-figure" aria-label="Parallel Git work diagram">
+    <div class="graph" data-diagram="parallel"></div>
+    <p class="diagram-outline">The release task splits into migration and test worktrees. Their checked results feed the review. GitHub Inbound supplies review context and the owner can resolve the remaining question.</p>
+    <figcaption>The migration rehearsal and test work are based on a documented release. The branches here illustrate how separate worktrees can support that pattern.</figcaption>
+  </figure>
+  <details class="example-details">
+    <summary>Related features and references</summary>
+    <ul class="features">
+      <li>Worktrees is an optional pack for separate checkouts. Agents work in sessions the user or coordinator starts.</li>
+      <li>The optional GitHub pack can surface review requests, authored pull requests and assigned issues. Recheck live CI before merging.</li>
+      <li>Record reviewed findings, tests and remaining questions on the task and roadmap.</li>
+    </ul>
+    <ul class="references" aria-label="GitHub references">
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/worktrees.md" target="_blank" rel="noopener noreferrer" class="link-icon">Worktrees guide</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd-pack-github/tree/main" target="_blank" rel="noopener noreferrer" class="link-icon">GitHub pack</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/shipping.md" target="_blank" rel="noopener noreferrer" class="link-icon">Core review and release process</a></li>
+    </ul>
+  </details>
+  <p class="reference"><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/worktrees.md" target="_blank" rel="noopener noreferrer" class="link-icon">Worktrees guide on GitHub</a></p>
+ </article>
+  </div>
+</section><section id="group-1" aria-labelledby="group-head-1">
+  <h2 class="group-head" id="group-head-1">Review and resume</h2>
+  <div class="card-grid">
+<article class="example-card" id="handoffs">
+  <header class="example-head">
+    <span class="mono category">Session continuity</span>
+    <h3 id="handoff">Resume from a checked result</h3>
+    <p>Link the session to the task and save what changed, what passed and what remains open. A later session reads the handoff and verifies the current state before acting.</p>
+  </header>
+  <figure class="motion-figure" aria-label="Session continuity diagram">
+    <div class="graph" data-diagram="handoff"></div>
+    <p class="diagram-outline">A linked task and checked result feed the saved handoff. The next session reads it and checks what is still true before continuing.</p>
+    <figcaption>Recorded example: first hosted checks passed. The handoff still included a decision about release automation access.</figcaption>
+  </figure>
+  <details class="example-details">
+    <summary>Related features and references</summary>
+    <ul class="features">
+      <li>Session summaries and handoffs can be saved under a linked mission. A full interaction log is optional.</li>
+      <li>Session links and activity can help the owner find work. A saved handoff is a record the next session can read.</li>
+    </ul>
+    <ul class="references" aria-label="GitHub references">
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/tasks-and-mcp.md" target="_blank" rel="noopener noreferrer" class="link-icon">Session tracking and logs</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/state-outcomes.md" target="_blank" rel="noopener noreferrer" class="link-icon">Activity and outcomes</a></li>
+    </ul>
+  </details>
+  <p class="reference"><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/tasks-and-mcp.md" target="_blank" rel="noopener noreferrer" class="link-icon">Session tracking and logs on GitHub</a></p>
+ </article>
+<article class="example-card" id="lessons">
+  <header class="example-head">
+    <span class="mono category">Learning and approvals</span>
+    <h3 id="review">Review what carries forward</h3>
+    <p>Review lessons, proposed edits and improvements through their own paths. Keep an approved reminder for a matching prompt, apply a reviewed knowledge diff, or decide which improvement deserves its own task.</p>
+  </header>
+  <figure class="motion-figure" aria-label="Learning and approvals diagram">
+    <div class="graph" data-diagram="review"></div>
+    <p class="diagram-outline">Session friction can become a lesson that surfaces after approval and a matching hook. A knowledge edit needs a reviewed diff and explicit application. An improvement proposal can become a follow-up task.</p>
+    <figcaption>One release review recorded a stale PR description. A matching prompt later surfaced the approved reminder to check it.</figcaption>
+  </figure>
+  <details class="example-details">
+    <summary>Related features and references</summary>
+    <ul class="features">
+      <li>Lesson candidates and improvement proposals can reach their queues through intake when the scheduler runs.</li>
+      <li>Approved lessons may match a prompt or tool event in a configured harness. Some actions also have guards or separate activation approval.</li>
+      <li>Review and explicitly apply a proposed knowledge revision. Approving guidance does not itself complete a follow-up task.</li>
+    </ul>
+    <ul class="references" aria-label="GitHub references">
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/lessons.md" target="_blank" rel="noopener noreferrer" class="link-icon">Lessons, hooks and guards</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/project-context.md#deliberate-knowledge-updates" target="_blank" rel="noopener noreferrer" class="link-icon">Knowledge proposals</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/shipping.md#ideas-from-sessions" target="_blank" rel="noopener noreferrer" class="link-icon">Improvement proposals</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/activation.md" target="_blank" rel="noopener noreferrer" class="link-icon">Activation and approval</a></li>
+    </ul>
+  </details>
+  <p class="reference"><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/lessons.md" target="_blank" rel="noopener noreferrer" class="link-icon">Lessons, hooks and guards on GitHub</a></p>
+ </article>
+<article class="example-card wide-example" id="read">
+  <header class="example-head">
+    <span class="mono category">Dashboard and project reports</span>
+    <h3>Find work without asking for a recap</h3>
+    <p>Check Today for decisions and due work, search the Library for context, or use Activity and Sessions to trace what happened. A project can also have an HTML report that reads like a briefing.</p>
+  </header>
+  <figure class="motion-figure" aria-label="Dashboard and project reports diagram">
+    <div class="graph" data-diagram="read"></div>
+    <p class="diagram-outline">Workspace records feed Today, Library, Activity, and project reports. Use them to find decisions, look up context or check completed work.</p>
+    <figcaption>The dashboard and the session refer to the same local work records.</figcaption>
+  </figure>
+  <details class="example-details">
+    <summary>Related features and references</summary>
+    <ul class="features">
+      <li>Work shows projects, tasks, roadmaps and Inbound. Review collects decisions and approval work. System gives access to runtime and pack status.</li>
+      <li>The local dashboard has phone layouts. The optional Windows widget provides a compact health view.</li>
+      <li>A project can mount a local HTML report using View Kit. A trusted app has separate approval and capability grants.</li>
+    </ul>
+    <ul class="references" aria-label="GitHub references">
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/dashboard.md" target="_blank" rel="noopener noreferrer" class="link-icon">Dashboard guide</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/project-hub.md" target="_blank" rel="noopener noreferrer" class="link-icon">Reports, widgets and app grants</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/widget.md" target="_blank" rel="noopener noreferrer" class="link-icon">Windows health widget</a></li>
+    </ul>
+  </details>
+  <p class="reference"><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/dashboard.md" target="_blank" rel="noopener noreferrer" class="link-icon">Dashboard guide on GitHub</a></p>
+  <div class="product-shots" id="product-views">
+    <figure class="product-shot">
+      <figcaption><strong>Today dashboard</strong><span>Find items that need a decision and see which work is due.</span></figcaption>
+      <picture>
+        <source media="(max-width: 600px)" srcset="/img/dashboard-phone-780.webp 780w, /img/dashboard-phone-1560.webp 1560w" sizes="calc(100vw - 34px)" width="780" height="1312">
+        <img src="/img/dashboard-desktop-1440.webp" srcset="/img/dashboard-desktop-1440.webp 1440w, /img/dashboard-desktop-4320.webp 4320w" sizes="(max-width: 760px) 94vw, 720px" width="1440" height="670" loading="lazy" decoding="async" alt="Dōdd Today dashboard with the Needs you queue, the agenda and sessions." data-full-src="/img/dashboard-desktop-4320.webp" data-full-phone="/img/dashboard-phone-1560.webp">
+      </picture>
+    </figure>
+    <figure class="product-shot">
+      <figcaption><strong>Windows Health Widget</strong><span>With the optional pack, open an item in the dashboard or send a note to the Inbox.</span></figcaption>
+      <img src="/img/widget-detail-966.webp" srcset="/img/widget-detail-966.webp 966w, /img/widget-detail-1932.webp 1932w" sizes="(max-width: 760px) 94vw, 400px" width="1932" height="1632" loading="lazy" decoding="async" alt="Expanded Windows Health Widget with pending questions, a failed job and a Quick capture action." data-full-src="/img/widget-detail-1932.webp">
+    </figure>
+  </div>
+ </article>
+  </div>
+</section><section id="group-2" aria-labelledby="group-head-2">
+  <h2 class="group-head" id="group-head-2">Run the workspace</h2>
+  <div class="card-grid">
+<article class="example-card" id="packs">
+  <header class="example-head">
+    <span class="mono category">Optional packs</span>
+    <h3 id="extend">Add the integrations you need</h3>
+    <p>Pick compatible packs for the workspace. They contribute specific tools, views or jobs. Start with the host, then connect the systems you use.</p>
+  </header>
+  <figure class="motion-figure" aria-label="Optional packs diagram">
+    <div class="graph" data-diagram="extend"></div>
+    <p class="diagram-outline">The workspace can load compatible optional packs for agent integration, GitHub, worktrees, workspace automation or a Windows widget.</p>
+    <figcaption>Each connection represents an optional pack, rather than a required component.</figcaption>
+  </figure>
+  <details class="example-details">
+    <summary>Related features and references</summary>
+    <ul class="features">
+      <li>Pack availability depends on its compatibility, configuration and enabled state. The core is usable without optional packs.</li>
+      <li>Agent Integration sets up supported harnesses. Workspace Automation can schedule workspace content commits. The health widget is for Windows.</li>
+    </ul>
+    <ul class="references" aria-label="GitHub references">
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/modules-and-packs.md" target="_blank" rel="noopener noreferrer" class="link-icon">Pack host and configuration</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd-pack-agent-integration/tree/main" target="_blank" rel="noopener noreferrer" class="link-icon">Agent Integration pack</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd-pack-workspace-automation/tree/main" target="_blank" rel="noopener noreferrer" class="link-icon">Workspace Automation pack</a></li>
+    </ul>
+  </details>
+  <p class="reference"><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/modules-and-packs.md" target="_blank" rel="noopener noreferrer" class="link-icon">Pack host and configuration on GitHub</a></p>
+ </article>
+<article class="example-card" id="operate">
+  <header class="example-head">
+    <span class="mono category">Runtime and maintenance</span>
+    <h3>Check jobs and keep the workspace current</h3>
+    <p>Inspect enabled jobs and their run results. Use Doctor to check the install. Keep backups, and verify the release before changing versions on an artifact-based installation.</p>
+  </header>
+  <figure class="motion-figure" aria-label="Runtime and maintenance diagram">
+    <div class="graph" data-diagram="operate"></div>
+    <p class="diagram-outline">The scheduler runs enabled jobs and records their outcomes. Doctor checks the install. The maintenance path covers backups and verified release updates or rollback.</p>
+    <figcaption>The artifact update path applies to artifact installs. Follow current setup and maintenance instructions for your installation.</figcaption>
+  </figure>
+  <details class="example-details">
+    <summary>Related features and references</summary>
+    <ul class="features">
+      <li>Configure what runs and inspect its status. Core jobs include maintenance and intake. Claude jobs require opt-in.</li>
+      <li>Release installs use verified artifacts and support updates and rollback. See Setup for the install paths.</li>
+      <li>Use the maintenance guide for Doctor, backup and restore, content moves, configuration and workspace migrations.</li>
+    </ul>
+    <ul class="references" aria-label="GitHub references">
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/jobs.md" target="_blank" rel="noopener noreferrer" class="link-icon">Jobs and scheduler</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/maintenance.md" target="_blank" rel="noopener noreferrer" class="link-icon">Doctor, updates and backups</a></li>
+      <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/setup.md" target="_blank" rel="noopener noreferrer" class="link-icon">Setup and platform support</a></li>
+    </ul>
+  </details>
+  <p class="reference"><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/jobs.md" target="_blank" rel="noopener noreferrer" class="link-icon">Jobs and scheduler on GitHub</a></p>
+ </article>
+  </div>
+</section>
+</div>
+</main>
+<footer>
+  <div class="bound top">
+    <span class="mono">Dōdd · MIT</span>
+    <nav aria-label="Footer">
+      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/download/">Setup</a>
+      <a href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer" class="link-icon">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+<script defer src="/docs/diagrams.js"></script>
+<script defer src="/image-dialog.js"></script>
+</body>
+</html>
