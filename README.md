@@ -11,6 +11,12 @@ Static site for [Dōdd](https://github.com/Dodd-Zone/dodd), an open-source local
 | `404.html` | Missing-page response |
 | `workspace-map.js` | Workspace map |
 | `install.js` | Copy buttons for installation commands |
+| `image-dialog.js` | Full-size image dialog |
+| `components/` | Reusable workspace file tree (MIT, see its header) |
+| `landing.css` | Home page styles |
+| `docs/diagrams.js`, `docs/gallery.css` | Docs diagrams and gallery |
+| `changelog/filters.js` | Changelog topic filters |
+| `img/`, `img/marks/` | Product captures and tool marks (marks belong to their owners and appear only to name supported tools) |
 | `styles.css`, `fonts/` | Carbon styles and self-hosted fonts |
 | `favicon.svg`, `og.png` | Icon and share card |
 

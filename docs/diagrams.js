@@ -215,6 +215,16 @@ function nodePath(from, to, boxes, size, height) {
   return roundRoute(best.filter((point,i)=>!i||point[0]!==best[i-1][0]||point[1]!==best[i-1][1]));
 }
 
+function nodeLayout(entry, width) {
+  const small = width < 130;
+  const titleLines = lineWrap(entry.title,small?width-18:width-52,'600 14px "Space Grotesk"');
+  const detailLines = lineWrap(entry.detail,width-22,"500 11px Inter");
+  const titleTop = small?41:26;
+  const detailTop = titleTop+(titleLines.length-1)*15+19;
+  const height = Math.max(91, Math.ceil(detailTop+(detailLines.length-1)*13+14));
+  return {titleLines,detailLines,titleTop,detailTop,height};
+}
+
 function nodeBox(entry, bounds) {
   const {left,top,width,height} = bounds;
   const small = width < 130;
@@ -225,15 +235,14 @@ function nodeBox(entry, bounds) {
   const icon = svgElement("svg",{x:small?12:15,y:small?10:14,width:small?12:16,height:small?12:16,viewBox:"0 0 24 24",class:"node-icon"});
   icon.innerHTML=icons[entry.icon] || icons.file;
   group.append(icon);
-  const titleLines = lineWrap(entry.title,small?width-18:width-52,'600 14px "Space Grotesk"');
-  titleLines.forEach((txt,i)=>{
-    const line=svgElement("text",{x:small?9:42,y:(small?41:26)+i*15,class:"node-title"});
+  const layout = nodeLayout(entry, width);
+  layout.titleLines.forEach((txt,i)=>{
+    const line=svgElement("text",{x:small?9:42,y:layout.titleTop+i*15,class:"node-title"});
     line.textContent=txt;
     group.append(line);
   });
-  const detailLines = lineWrap(entry.detail,width-22,"500 11px Inter");
-  detailLines.forEach((txt,i)=>{
-    const line=svgElement("text",{x:11,y:height-12-(detailLines.length-i-1)*13,class:"node-detail"});
+  layout.detailLines.forEach((txt,i)=>{
+    const line=svgElement("text",{x:11,y:layout.detailTop+i*13,class:"node-detail"});
     line.textContent=txt;
     group.append(line);
   });
@@ -244,17 +253,19 @@ function draw(host, item, size) {
   const compact=size<610, grid=compact?item.phone:item.wide;
   const cols=Math.max(...grid.map(row=>row.length));
   const pad=compact?8:14, gap=compact?24:32;
-  const column=(size-pad*2)/cols, row=118;
+  const column=(size-pad*2)/cols;
+  const bounds=new Map();
+  const boxWidth = Math.min(compact ? 180 : 186,column-gap);
+  const boxHeight = Math.max(91, ...item.nodes.map(node=>nodeLayout(node,boxWidth).height));
+  const row = boxHeight+27;
   const height=grid.length*row+16;
   const svg=svgElement("svg",{viewBox:"0 0 "+size+" "+height, class:"graph-plot", "aria-hidden":"true", focusable:"false"});
-  const bounds=new Map();
   const defs=svgElement("defs");
   const markerName=item.id+"-arrow";
   const marker=svgElement("marker",{id:markerName,viewBox:"0 0 8 8",refX:6,refY:4,markerWidth:6,markerHeight:6,orient:"auto"});
   marker.append(svgElement("path",{d:"M1 1 6 4 1 7",class:"graph-arrow"}));
   defs.append(marker);
   svg.append(defs);
-  const boxWidth = Math.min(compact ? 180 : 186,column-gap), boxHeight=91;
   grid.forEach((slots,r)=>{
     slots.forEach((id,c)=>{
       if(!id)return;

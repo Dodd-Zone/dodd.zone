@@ -22,7 +22,8 @@ const workspaceItems = [
     {id: 'missions', label: 'missions', detail: 'Project outcomes and linked sessions.', actions: ['work', 'handoff'], children: [
       {id: 'mission-record', label: 'README.md', detail: 'Each mission keeps its goal and status in its README.', actions: ['work']},
       {id: 'mission-sessions', label: 'sessions', detail: 'Saved sessions linked to the mission.', actions: ['handoff'], children: [
-        {id: 'mission-summary', label: 'summary.md', detail: 'A session summary records outcomes, checks and open work.', actions: ['handoff']}
+        {id: 'mission-summary', label: 'summary.md', detail: 'A session summary records outcomes, checks and open work.', actions: ['handoff']},
+        {id: 'session-handoff', label: 'handoff.md', detail: 'Save the next action and relevant links for a new session.', actions: ['handoff']}
       ]}
     ]},
     {id: 'roadmaps', label: 'roadmaps', detail: 'Workstreams, dependency links and progress.', actions: ['work'], children: [
@@ -30,11 +31,6 @@ const workspaceItems = [
     ]},
     {id: 'tasks', label: 'tasks', detail: 'Task status, scope and linked work.', actions: ['work'], children: [
       {id: 'task-settings', label: 'settings.yaml', detail: 'Workspace task settings and project references.', actions: ['work']}
-    ]},
-    {id: 'meta', label: 'meta', detail: 'Workspace operations and standalone sessions.', actions: ['handoff'], children: [
-      {id: 'sessions', label: 'sessions', detail: 'Summaries and handoffs outside a linked mission or initiative.', actions: ['handoff'], children: [
-        {id: 'session-handoff', label: 'handoff.md', detail: 'Save the next action and relevant links for a new session.', actions: ['handoff']}
-      ]}
     ]},
     {id: 'vault', label: 'vault', detail: 'Saved knowledge and lessons.', actions: ['rules', 'lessons'], children: [
       {id: 'lessons', label: 'lessons', detail: 'Approved guidance surfaced by matching hooks.', actions: ['lessons', 'proposals'], children: [
