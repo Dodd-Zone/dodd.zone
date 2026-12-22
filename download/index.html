@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#05090A">
 <link rel="canonical" href="https://dodd.zone/download/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/download/setup.css">
 <meta property="og:type" content="website">
@@ -116,7 +117,7 @@ node ops/scripts/dodd.mjs setup</code></pre></div>
   </div>
 </footer>
 </div>
-<script type="module">
+<script type="module" onerror="document.documentElement.classList.remove('js')">
 import {sequence} from '/components/sequence.js';
 const [terminal, steps] = document.querySelectorAll('[data-sequence]');
 sequence(terminal, {unit: 260, loop: false});

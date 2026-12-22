@@ -376,3 +376,11 @@ html {scroll-behavior: smooth; scroll-padding-top: 84px}
 @container (max-width: 370px) {
   #dodd .cmd[data-copy-label="setup command"] pre {white-space: pre-wrap}
 }
+/* Scenes (components/sequence.js): no transition while the page loads or a scene goes back to its start,
+   and no finished picture before the script runs */
+:is([data-sequence]:not(.live), .cut), :is([data-sequence]:not(.live), .cut) *,
+:is([data-sequence]:not(.live), .cut)::before, :is([data-sequence]:not(.live), .cut)::after,
+:is([data-sequence]:not(.live), .cut) *::before, :is([data-sequence]:not(.live), .cut) *::after {transition: none !important}
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-sequence]:not(.live) [data-at] {visibility: hidden}
+}

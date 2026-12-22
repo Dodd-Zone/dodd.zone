@@ -62,9 +62,12 @@ export function sequence(host, {unit = 450, hold = 8, loop = true} = {}) {
 
   function begin() {
     step = 0;
-    host.classList.add('seq');
+    // The finished picture goes at once. Fading it out would look like a fault.
+    host.classList.add('cut', 'live', 'seq');
     for (const node of typed.keys()) type(node, 0);
     show();
+    host.getBoundingClientRect();
+    host.classList.remove('cut');
   }
   // Paused motion shows the finished picture, never a half-drawn one.
   function finish() {
