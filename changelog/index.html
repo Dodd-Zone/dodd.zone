@@ -46,23 +46,82 @@
       <div class="release-totals">
         <h2 class="changelog-kicker" id="totals-title">Public core releases</h2>
         <dl class="release-stats" aria-labelledby="totals-title">
-          <div><dt>Releases</dt><dd>4</dd></div>
-          <div><dt>Changes</dt><dd>45</dd></div>
+          <div><dt>Releases</dt><dd>9</dd></div>
+          <div><dt>Changes</dt><dd>109</dd></div>
         </dl>
       </div>
       <div class="release-filters" role="group" aria-label="Filter releases by topic" hidden>
-        <button type="button" data-topic="all" aria-pressed="true">All releases (4)</button>
-        <button type="button" data-topic="core" data-topic-chip="core" aria-pressed="false">Core (4)</button>
-        <button type="button" data-topic="install" data-topic-chip="install" aria-pressed="false">Installation (2)</button>
+        <button type="button" data-topic="all" aria-pressed="true">All releases (9)</button>
+        <button type="button" data-topic="core" data-topic-chip="core" aria-pressed="false">Core (9)</button>
+        <button type="button" data-topic="install" data-topic-chip="install" aria-pressed="false">Installation (4)</button>
         <button type="button" data-topic="dashboard" data-topic-chip="dashboard" aria-pressed="false">Dashboard (1)</button>
-        <button type="button" data-topic="packs" data-topic-chip="packs" aria-pressed="false">Packs (1)</button>
+        <button type="button" data-topic="packs" data-topic-chip="packs" aria-pressed="false">Packs (3)</button>
       </div>
       <p class="release-status" role="status"></p>
     </section>
     <section class="release-feed" aria-labelledby="december">
       <h2 class="release-month" id="december">December 2026</h2>
       <ol class="release-rail" role="list">
-        <li class="release-entry latest" id="v0-61-2" data-topics="core">
+        <li class="release-entry latest" id="v0-64-1" data-topics="core">
+          <p class="post-date"><time datetime="2026-12-22">22 Dec 2026</time><span>v0.64.1</span></p>
+          <article class="release-post" aria-labelledby="v64-1-title">
+            <h3 id="v64-1-title"><a href="/changelog/v0.64.1/">Spot an outdated plugin and keep session logs in place</a></h3>
+            <p>Doctor spots an outdated dodd plugin, session logs stay in their intended mission, and the scheduled content commit skips unfinished files.</p>
+            <ul class="topic-chips" aria-label="Topics" role="list">
+              <li data-topic-chip="core">Core</li>
+            </ul>
+            <p class="release-count"><strong>22</strong> changes</p>
+          </article>
+        </li>
+        <li class="release-entry" id="v0-64-0" data-topics="core install packs">
+          <p class="post-date"><time datetime="2026-12-19">19 Dec 2026</time><span>v0.64.0</span></p>
+          <article class="release-post" aria-labelledby="v64-0-title">
+            <h3 id="v64-0-title"><a href="/changelog/v0.64.0/">Source installs move to pnpm 10</a></h3>
+            <p>Source installs now use pnpm 10.33.2, official pack compatibility can be previewed, and updater recovery and scratch cleanup are fixed.</p>
+            <ul class="topic-chips" aria-label="Topics" role="list">
+              <li data-topic-chip="core">Core</li>
+              <li data-topic-chip="install">Installation</li>
+              <li data-topic-chip="packs">Packs</li>
+            </ul>
+            <p class="release-count"><strong>19</strong> changes</p>
+          </article>
+        </li>
+        <li class="release-entry" id="v0-63-0" data-topics="core">
+          <p class="post-date"><time datetime="2026-12-18">18 Dec 2026</time><span>v0.63.0</span></p>
+          <article class="release-post" aria-labelledby="v63-0-title">
+            <h3 id="v63-0-title"><a href="/changelog/v0.63.0/">Safer content moves and tidier temp files</a></h3>
+            <p>Moving content no longer follows links out of the workspace, temporary files get one scratch folder, and typecheck and build run fewer processes.</p>
+            <ul class="topic-chips" aria-label="Topics" role="list">
+              <li data-topic-chip="core">Core</li>
+            </ul>
+            <p class="release-count"><strong>12</strong> changes</p>
+          </article>
+        </li>
+        <li class="release-entry" id="v0-62-1" data-topics="core install">
+          <p class="post-date"><time datetime="2026-12-17">17 Dec 2026</time><span>v0.62.1</span></p>
+          <article class="release-post" aria-labelledby="v62-1-title">
+            <h3 id="v62-1-title"><a href="/changelog/v0.62.1/">Releases publish even if the macOS build fails</a></h3>
+            <p>Release files publish without macOS when its build fails or gets no GitHub runner.</p>
+            <ul class="topic-chips" aria-label="Topics" role="list">
+              <li data-topic-chip="core">Core</li>
+              <li data-topic-chip="install">Installation</li>
+            </ul>
+            <p class="release-count"><strong>1</strong> change</p>
+          </article>
+        </li>
+        <li class="release-entry" id="v0-62-0" data-topics="core packs">
+          <p class="post-date"><time datetime="2026-12-17">17 Dec 2026</time><span>v0.62.0</span></p>
+          <article class="release-post" aria-labelledby="v62-0-title">
+            <h3 id="v62-0-title"><a href="/changelog/v0.62.0/">Faster content rebuilds and a hook fix</a></h3>
+            <p>Cold content-index rebuilds are faster and Claude hooks are restored after plugin installation. Dōdd no longer recognizes Jarvis settings and filenames.</p>
+            <ul class="topic-chips" aria-label="Topics" role="list">
+              <li data-topic-chip="core">Core</li>
+              <li data-topic-chip="packs">Packs</li>
+            </ul>
+            <p class="release-count"><strong>10</strong> changes</p>
+          </article>
+        </li>
+        <li class="release-entry" id="v0-61-2" data-topics="core">
           <p class="post-date"><time datetime="2026-12-17">17 Dec 2026</time><span>v0.61.2</span></p>
           <article class="release-post" aria-labelledby="v62-title">
             <h3 id="v62-title"><a href="/changelog/v0.61.2/">A simpler workspace layout</a></h3>
