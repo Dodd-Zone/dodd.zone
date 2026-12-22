@@ -80,13 +80,16 @@
 #dodd .release-jump a:hover {color: var(--fg)}
 #dodd .release-section {margin-top: 52px}
 #dodd .release-section h2 {font-size: 34px; line-height: 40px; letter-spacing: -.035em}
-#dodd .release-section code:not(.cmd code) {padding: 1px 5px; border-radius: 4px; background: var(--surface-2); color: var(--fg); font-size: .85em; line-height: inherit}
+/* File names and commands in a sentence: a square, outlined label that stays in one piece while it fits */
+#dodd .release-section code:not(.cmd code) {display: inline-block; max-width: 100%; padding: 2px 6px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface-1); color: var(--fg); font-size: .8em; line-height: 1.35}
 
 /* Steps stand apart from the changes, so you see at once what is yours to do */
-#dodd .todo-section {padding: 26px 28px 12px; border: 1px solid var(--forest); border-radius: 10px; background: var(--ok-weak)}
+#dodd .todo-section {padding: 26px 28px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-rail)}
+#dodd .todo-section code:not(.cmd code) {border-color: #46535a; background: var(--surface-0)}
+#dodd .steps-note {margin-top: 6px}
 #dodd .todo-section h2 {font-size: 26px; line-height: 32px}
 #dodd .release-steps {margin-top: 14px; padding: 0; list-style: none}
-#dodd .release-steps li {display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding-block: 14px; border-top: 1px solid var(--forest)}
+#dodd .release-steps li {display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding-block: 14px; border-top: 1px solid var(--line)}
 #dodd .when {color: var(--accent); font-weight: 600}
 #dodd .release-steps p {color: var(--fg)}
 #dodd .release-steps .cmd {margin: 10px 0 2px}

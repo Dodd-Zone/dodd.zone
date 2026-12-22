@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dōdd v0.65.0 · Run Dōdd in the background and see what is running</title>
-<meta name="description" content="Dōdd keeps running after you close the terminal, a status command shows every running part, and jobs can follow your own time zone. One broken task file no longer hides the others.">
+<meta name="description" content="Dōdd can keep running after you close the terminal, a status command shows every running part, and jobs can follow your own time zone. One broken task file no longer hides the others.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05090A">
 <link rel="canonical" href="https://dodd.zone/changelog/v0.65.0/">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/changelog/changelog.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dōdd v0.65.0 · Run Dōdd in the background and see what is running">
-<meta property="og:description" content="Dōdd keeps running after you close the terminal, a status command shows every running part, and jobs can follow your own time zone. One broken task file no longer hides the others.">
+<meta property="og:description" content="Dōdd can keep running after you close the terminal, a status command shows every running part, and jobs can follow your own time zone. One broken task file no longer hides the others.">
 <meta property="og:url" content="https://dodd.zone/changelog/v0.65.0/">
 <meta property="og:image" content="https://dodd.zone/og.png">
 <meta property="og:image:alt" content="Dōdd. Many projects. One starting point.">
@@ -38,7 +38,7 @@
       <nav class="release-crumbs" aria-label="Breadcrumb"><a href="/changelog/">Changelog</a><span aria-hidden="true">/</span><span aria-current="page">v0.65.0</span></nav>
       <p class="version-line">v0.65.0 · <time datetime="2026-12-22">22 Dec 2026</time></p>
       <h1 id="release-title">Run Dōdd in the background and see what is running</h1>
-      <p class="release-summary">Dōdd keeps running after you close the terminal, a status command shows every running part, and jobs can follow your own time zone. One broken task file no longer hides the others.</p>
+      <p class="release-summary">Dōdd can keep running after you close the terminal, a status command shows every running part, and jobs can follow your own time zone. One broken task file no longer hides the others.</p>
       <ul class="topic-chips" aria-label="Topics" role="list">
         <li data-topic-chip="core">Core</li>
         <li data-topic-chip="install">Installation</li>
@@ -59,11 +59,12 @@
       </aside>
       <section class="release-section todo-section" aria-labelledby="steps">
         <h2 id="steps">What you need to do</h2>
+        <p class="steps-note">Skipping versions? Read their steps too.</p>
         <ol class="release-steps">
           <li>
             <span class="when">Before you update</span>
             <div>
-              <p>Check that your packs support version 0.65. If one does not, the update names it, stops and changes nothing. Update once that pack has a new release, or turn it off with <code>packOverrides.&lt;pack id&gt;.enabled: false</code> in <code>.dodd/machine.yaml</code>. Never turn off a pack that starts Dōdd.</p>
+              <p>Check that your packs support version 0.65. If one does not, the update names it, stops and changes nothing. <code>dodd update --check</code> shows this. Update once that pack has a new release, or turn it off with <code>packOverrides.&lt;pack id&gt;.enabled: false</code> in <code>.dodd/machine.yaml</code>. Never turn off a pack that starts Dōdd.</p>
             </div>
           </li>
           <li>
@@ -76,7 +77,7 @@
           <li>
             <span class="when">After you update</span>
             <div>
-              <p>Update the plugin in Claude Code, then restart your Claude Code sessions.</p>
+              <p>Update the plugin in Claude Code, then restart your Claude Code sessions. If Doctor prints another command, use that.</p>
               <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>claude plugin update dodd@dodd</code></pre></div>
             </div>
           </li>
@@ -90,7 +91,7 @@
           <li>
             <span class="when">After you update</span>
             <div>
-              <p>Restart every agent session that was open during the update, in Codex and Antigravity too. An old session keeps the old Git guard, and its <code>roadmap_sync</code> can mark a dropped step as done. This includes sessions that start their own MCP server (<code>dodd-mcp --stdio</code>).</p>
+              <p>Restart every agent session that was open during the update, in Codex and Antigravity too. An old session keeps the old Git guard, and its <code>roadmap_sync</code> can mark a dropped step as done. This includes sessions that start their own MCP server with <code>dodd-mcp --stdio</code>.</p>
             </div>
           </li>
           <li>
@@ -103,7 +104,13 @@
           <li>
             <span class="when">After you update</span>
             <div>
-              <p>Only if you use a staging copy: refresh it once, or delete it if you no longer need it. Also delete a folder beside it whose name ends in <code>.old</code>.</p>
+              <p>If you go back to 0.64.0 or older, a later update can stop with “no longer matches its release”. Dōdd then stays on the older version. Close every coding agent session you opened while 0.65.0 was installed. Then delete only the folder named in the message (its name ends in <code>@0.65.0</code>) and run the update again.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>Only if you use a staging copy: refresh it once, or delete it if you no longer need it. Also delete a folder beside it whose name ends in <code>.old</code>. Run the command in the core folder.</p>
               <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>node ops/scripts/staging.mjs refresh</code></pre></div>
             </div>
           </li>
@@ -130,6 +137,13 @@
             <span class="when">If you want</span>
             <div>
               <p>If hooks did not run because a folder name has a dollar sign, a backtick or a percent sign, run <code>dodd sync &lt;host&gt;</code> once. Codex then asks you to trust the changed hooks in <code>/hooks</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">If you want</span>
+            <div>
+              <p>If your status line stayed empty, run this command, then the same command without <code>--undo</code>.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd sync claude-code --only statusline --undo</code></pre></div>
             </div>
           </li>
           <li>
