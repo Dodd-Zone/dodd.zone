@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dōdd v0.64.1 · Spot an outdated plugin and keep session logs in place</title>
+<meta name="description" content="Doctor spots an outdated dodd plugin, session logs stay in their intended mission, and the scheduled content commit skips unfinished files.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05090A">
+<link rel="canonical" href="https://dodd.zone/changelog/v0.64.1/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/changelog/changelog.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dōdd v0.64.1 · Spot an outdated plugin and keep session logs in place">
+<meta property="og:description" content="Doctor spots an outdated dodd plugin, session logs stay in their intended mission, and the scheduled content commit skips unfinished files.">
+<meta property="og:url" content="https://dodd.zone/changelog/v0.64.1/">
+<meta property="og:image" content="https://dodd.zone/og.png">
+<meta property="og:image:alt" content="Dōdd. Many projects. One starting point.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="dodd" class="variant-b">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bound top">
+    <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
+    <nav aria-label="Main">
+      <a href="/#workflow" class="wide">How it works</a>
+      <a href="/docs/">Docs</a><a href="/changelog/" aria-current="page">Changelog</a>
+      <a href="/download/">Setup</a>
+      <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="bound release-page">
+    <article class="release-detail" aria-labelledby="release-title">
+      <nav class="release-crumbs" aria-label="Breadcrumb"><a href="/changelog/">Changelog</a><span aria-hidden="true">/</span><span aria-current="page">v0.64.1</span></nav>
+      <p class="version-line">v0.64.1 · <time datetime="2026-12-22">22 Dec 2026</time></p>
+      <h1 id="release-title">Spot an outdated plugin and keep session logs in place</h1>
+      <p class="release-summary">Doctor spots an outdated dodd plugin, session logs stay in their intended mission, and the scheduled content commit skips unfinished files.</p>
+      <ul class="topic-chips" aria-label="Topics" role="list">
+        <li data-topic-chip="core">Core</li>
+        <li class="version-chip">v0.64.0 to v0.64.1</li>
+      </ul>
+      <dl class="release-stats" aria-label="Changes in v0.64.1">
+        <div><dt>Added</dt><dd>2</dd></div>
+        <div><dt>Changed</dt><dd>3</dd></div>
+        <div><dt>Fixed</dt><dd>17</dd></div>
+      </dl>
+      <section class="release-section core" aria-labelledby="core-changes">
+        <h2 id="core-changes">Core</h2>
+        <p><strong>Doctor spots an outdated plugin.</strong> The <code>dodd</code> plugin is now 0.17.2. Run <code>claude plugin update dodd@dodd</code>, or the command Doctor prints, then restart your Claude Code sessions.</p>
+        <p><strong>Unfinished files wait.</strong> From its next run, the scheduled <code>content-commit</code> job waits until a file has been unchanged for 10 minutes. Set <code>COMMIT_CONTENT_QUIET_MINUTES</code> in the job’s environment to change that.</p>
+        <p><strong>Session logs and ideas.</strong> Session logs stay in the mission they are meant for. Editing an idea’s text no longer proposes it twice.</p>
+        <p><strong>No false integrity alarm.</strong> Running the dashboard no longer raises a false integrity alarm.</p>
+        <p><strong>Updating restarts the MCP server.</strong> <code>dodd update</code> restarts the dashboard and the Dōdd MCP server that sessions share. Also restart any other session that starts its own MCP server (<code>--stdio</code>).</p>
+        <p><strong>Known issue on Linux.</strong> A refused rollback can hang.</p>
+      </section>
+      <section class="release-section" aria-labelledby="input-changes">
+        <h2 id="input-changes">Links, paths and text</h2>
+        <p><strong>Requests stay in their folders.</strong> Inbox, lesson and path-picker requests stay in their own folders.</p>
+        <p><strong>Less slowdown on large input.</strong> Crafted links, notes and comments slow Dōdd down less. Long paths and links, more text and session lookups are handled in linear time.</p>
+        <p><strong>Pinned actions.</strong> GitHub Actions are pinned to reviewed versions.</p>
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.64.1" target="_blank" rel="noopener noreferrer">Full v0.64.1 release on GitHub</a>
+      </section>
+      <nav class="release-pagination" aria-label="More releases">
+        <a class="btn link-button" href="/changelog/">All releases</a>
+        <a class="btn link-button" href="/changelog/v0.64.0/">Previous · v0.64.0</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="bound top">
+    <span class="mono">Dōdd · MIT</span>
+    <nav aria-label="Footer">
+      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/download/">Setup</a>
+      <a href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer" class="link-icon">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+</body>
+</html>
