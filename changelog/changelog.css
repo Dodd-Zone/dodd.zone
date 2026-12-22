@@ -10,7 +10,7 @@
 #dodd .security {--kind: var(--warn)}
 #dodd .removed {--kind: var(--fg-3)}
 #dodd .known {--kind: var(--failed)}
-#dodd .release-chart ol {display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; padding: 0; border-bottom: 1px solid var(--line-strong); list-style: none}
+#dodd .release-chart ol {display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; padding: 0; border-bottom: 1px solid var(--line-strong); list-style: none}
 #dodd .release-chart a {--tall: 150px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; height: calc(var(--tall) + 60px); color: var(--fg-2); font: 500 13px/20px var(--font-mono)}
 #dodd .release-chart a:hover {color: var(--fg); text-decoration: none}
 #dodd .chart-stack {display: flex; flex-direction: column-reverse; gap: 2px; width: 100%; max-width: 44px; height: calc(var(--share) * var(--tall)); transform-origin: 50% 100%}
@@ -80,13 +80,16 @@
 #dodd .release-jump a:hover {color: var(--fg)}
 #dodd .release-section {margin-top: 52px}
 #dodd .release-section h2 {font-size: 34px; line-height: 40px; letter-spacing: -.035em}
-#dodd .release-section code:not(.cmd code) {padding: 1px 5px; border-radius: 4px; background: var(--surface-2); color: var(--fg); font-size: .85em; line-height: inherit}
+/* File names and commands in a sentence: a square, outlined label that stays in one piece while it fits */
+#dodd .release-section code:not(.cmd code) {display: inline-block; max-width: 100%; padding: 2px 6px; border: 1px solid var(--line); border-radius: 2px; background: var(--surface-1); color: var(--fg); font-size: .8em; line-height: 1.35}
 
 /* Steps stand apart from the changes, so you see at once what is yours to do */
-#dodd .todo-section {padding: 26px 28px 12px; border: 1px solid var(--forest); border-radius: 10px; background: var(--ok-weak)}
+#dodd .todo-section {padding: 26px 28px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-rail)}
+#dodd .todo-section code:not(.cmd code) {border-color: #46535a; background: var(--surface-0)}
+#dodd .steps-note {margin-top: 6px}
 #dodd .todo-section h2 {font-size: 26px; line-height: 32px}
 #dodd .release-steps {margin-top: 14px; padding: 0; list-style: none}
-#dodd .release-steps li {display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding-block: 14px; border-top: 1px solid var(--forest)}
+#dodd .release-steps li {display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding-block: 14px; border-top: 1px solid var(--line)}
 #dodd .when {color: var(--accent); font-weight: 600}
 #dodd .release-steps p {color: var(--fg)}
 #dodd .release-steps .cmd {margin: 10px 0 2px}
@@ -137,4 +140,8 @@
   #dodd .todo-section {margin-inline: -16px; padding-inline: 16px; border-inline: 0; border-radius: 0; max-width: none}
   #dodd :is(.release-steps li, .change) {grid-template-columns: 1fr; gap: 6px}
   #dodd .changes.small .change {gap: 2px}
+}
+/* Beside the title the chart is too narrow for every version number */
+@container (min-width: 641px) and (max-width: 1240px) {
+  #dodd .release-chart li:not(:first-child, :last-child) .chart-version {visibility: hidden}
 }

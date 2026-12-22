@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dōdd v0.65.0 · Run Dōdd in the background and see what is running</title>
+<meta name="description" content="Dōdd can keep running after you close the terminal, a status command shows every running part, and jobs can follow your own time zone. One broken task file no longer hides the others.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05090A">
+<link rel="canonical" href="https://dodd.zone/changelog/v0.65.0/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/changelog/changelog.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dōdd v0.65.0 · Run Dōdd in the background and see what is running">
+<meta property="og:description" content="Dōdd can keep running after you close the terminal, a status command shows every running part, and jobs can follow your own time zone. One broken task file no longer hides the others.">
+<meta property="og:url" content="https://dodd.zone/changelog/v0.65.0/">
+<meta property="og:image" content="https://dodd.zone/og.png">
+<meta property="og:image:alt" content="Dōdd. Many projects. One starting point.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="dodd" class="variant-b">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bound top">
+    <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
+    <nav aria-label="Main">
+      <a href="/docs/">Docs</a><a href="/changelog/" aria-current="page">Changelog</a>
+      <a href="/download/">Setup</a>
+      <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="bound release-page">
+    <article class="release-detail" aria-labelledby="release-title">
+      <nav class="release-crumbs" aria-label="Breadcrumb"><a href="/changelog/">Changelog</a><span aria-hidden="true">/</span><span aria-current="page">v0.65.0</span></nav>
+      <p class="version-line">v0.65.0 · <time datetime="2026-12-22">22 Dec 2026</time></p>
+      <h1 id="release-title">Run Dōdd in the background and see what is running</h1>
+      <p class="release-summary">Dōdd can keep running after you close the terminal, a status command shows every running part, and jobs can follow your own time zone. One broken task file no longer hides the others.</p>
+      <ul class="topic-chips" aria-label="Topics" role="list">
+        <li data-topic-chip="core">Core</li>
+        <li data-topic-chip="install">Installation</li>
+        <li data-topic-chip="dashboard">Dashboard</li>
+      </ul>
+      <aside class="release-facts">
+        <dl class="release-stats" aria-label="Changes in v0.65.0">
+          <div class="added"><dt>Added</dt><dd>13</dd></div>
+          <div class="changed"><dt>Changed</dt><dd>7</dd></div>
+          <div class="fixed"><dt>Fixed</dt><dd>26</dd></div>
+          <div class="security"><dt>Security</dt><dd>2</dd></div>
+        </dl>
+        <nav class="release-jump" aria-label="On this page">
+          <a href="#steps">What you need to do</a>
+          <a href="#changes">What changed</a>
+          <a href="#also">Also in this release</a>
+        </nav>
+      </aside>
+      <section class="release-section todo-section" aria-labelledby="steps">
+        <h2 id="steps">What you need to do</h2>
+        <p class="steps-note">Skipping versions? Read their steps too.</p>
+        <ol class="release-steps">
+          <li>
+            <span class="when">Before you update</span>
+            <div>
+              <p>Check that your packs support version 0.65. If one does not, the update names it, stops and changes nothing. <code>dodd update --check</code> shows this. Update once that pack has a new release, or turn it off with <code>packOverrides.&lt;pack id&gt;.enabled: false</code> in <code>.dodd/machine.yaml</code>. Never turn off a pack that starts Dōdd.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Before you update</span>
+            <div>
+              <p>On Windows, Update now may ask you to close programs that Dōdd’s own launcher started. If so, update from a terminal instead.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd update</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>Update the plugin in Claude Code, then restart your Claude Code sessions. If Doctor prints another command, use that.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>claude plugin update dodd@dodd</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>If you use Antigravity, sync it.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd sync antigravity</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>Restart every agent session that was open during the update, in Codex and Antigravity too. An old session keeps the old Git guard, and its <code>roadmap_sync</code> can mark a dropped step as done. This includes sessions that start their own MCP server with <code>dodd-mcp --stdio</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>If you or a script restart Dōdd with <code>start.bat</code> or <code>dodd start</code>, use this command from now on. Version 0.64 does not know it, so change the script back if you go back.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd start --restart</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>If you go back to 0.64.0 or older, a later update can stop with “no longer matches its release”. Dōdd then stays on the older version. Close every coding agent session you opened while 0.65.0 was installed. Then delete only the folder named in the message (its name ends in <code>@0.65.0</code>) and run the update again.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>Only if you use a staging copy: refresh it once, or delete it if you no longer need it. Also delete a folder beside it whose name ends in <code>.old</code>. Run the command in the core folder.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>node ops/scripts/staging.mjs refresh</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">If you want</span>
+            <div>
+              <p>Move a running dashboard into the background.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd start --background --restart</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">If you want</span>
+            <div>
+              <p>To run a job at your local hour, set <code>jobs.&lt;name&gt;.cron</code> and <code>jobs.&lt;name&gt;.timezone</code> together. An older version ignores the zone, so check these schedules if you go back.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">If you want</span>
+            <div>
+              <p>Run <code>roadmap_sync</code> on an active roadmap to correct steps whose task was dropped.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">If you want</span>
+            <div>
+              <p>If hooks did not run because a folder name has a dollar sign, a backtick or a percent sign, run <code>dodd sync &lt;host&gt;</code> once. Codex then asks you to trust the changed hooks in <code>/hooks</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">If you want</span>
+            <div>
+              <p>If your status line stayed empty, run this command, then the same command without <code>--undo</code>. With the Agent integration pack on Windows, this does not yet help if your status line command contains <code>$</code> or a backtick.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd sync claude-code --only statusline --undo</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">Check the result</span>
+            <div>
+              <p>If you moved Dōdd into the background, close the terminal and read the log in a new one.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd logs</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">Check the result</span>
+            <div>
+              <p>Doctor shows the plugin version and says that its hooks match this core.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd doctor</code></pre></div>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="release-section" aria-labelledby="changes">
+        <h2 id="changes">What changed</h2>
+        <ul class="changes">
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>Run Dōdd without a terminal</h3>
+              <p><code>dodd start --background</code> returns as soon as the dashboard answers. <code>dodd logs</code> shows the log, and <code>dodd stop</code> ends it. On Windows, a program that ends everything it started, such as an agent session, still ends Dōdd too.</p>
+              <dl class="was"><div><dt>Before</dt><dd>Dōdd needed a terminal window that stayed open.</dd></div><div class="now"><dt>Now</dt><dd>You can close the terminal and Dōdd keeps running.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3><code>dodd start</code> no longer restarts a running dashboard</h3>
+              <p>Use <code>dodd start --restart</code> when you want a restart.</p>
+              <dl class="was"><div><dt>Before</dt><dd>It stopped the dashboard and started it again.</dd></div><div class="now"><dt>Now</dt><dd>It says that Dōdd is running, shows the address and changes nothing.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>See what is running</h3>
+              <p><code>dodd status</code> lists each running part with its process id, port, uptime and health. It reports only what answers now. Add <code>--json</code> for scripts.</p>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>Jobs can follow your time zone</h3>
+              <p>Name a place, such as <code>Europe/London</code>. A job set to 09:00 stays at 09:00 when the clocks change. The schedule editor on System &gt; Jobs saves the zone too. Schedules you already have keep their times.</p>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>The brief names stalled roadmaps</h3>
+              <p>It lists active roadmaps where nothing has moved for 14 days. Roadmaps that are on hold or finished are left out.</p>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>See when your limits reset</h3>
+              <p>Dōdd’s short status line shows the time left on the 5-hour and 7-day limits, for example <code>5h:42% (1h 20m)</code>.</p>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>One broken task file no longer hides the others</h3>
+              <p>Dōdd does not change the broken file until you repair it. Two comments written at the same moment are now both kept.</p>
+              <dl class="was"><div><dt>Before</dt><dd>A formatting error in one file made the whole task list fail.</dd></div><div class="now"><dt>Now</dt><dd>That file shows as a broken task with the reason, and all other tasks load.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Dropped steps are not counted as done</h3>
+              <p>Roadmaps show them with their own count.</p>
+              <dl class="was"><div><dt>Before</dt><dd>A step whose task was dropped read as done and raised the percentage.</dd></div><div class="now"><dt>Now</dt><dd>It is marked as dropped and left out of the total.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Done asks for proof</h3>
+              <p>An agent can mark a step done only when its note says <code>Proof:</code> and what was checked. Steps that are done without it still count and are marked “No proof”.</p>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Closing a record takes you back</h3>
+              <p>A task you opened from a mission closes onto that mission. Filters and searches you changed in the meantime are kept.</p>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Opening a page only reads</h3>
+              <p>Roadmap and project pages show saved values with their age. A Refresh button gets new ones.</p>
+              <dl class="was"><div><dt>Before</dt><dd>Opening one of these pages asked GitHub and other sources for new data.</dd></div><div class="now"><dt>Now</dt><dd>They ask only when you press Refresh.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Dates written at night use your day</h3>
+              <p>This covers new missions, roadmaps and notes, and the dates on several pages. Existing folders keep their names.</p>
+              <dl class="was"><div><dt>Before</dt><dd>Work started just after midnight could carry yesterday’s date.</dd></div><div class="now"><dt>Now</dt><dd>It gets the local date of the computer that runs Dōdd.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Folder names with special characters work</h3>
+              <p>Hooks and the status line now run if a folder name has a dollar sign, a backtick or a percent sign.</p>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Update now ignores Dōdd’s own programs</h3>
+              <p>This works from the next update on, because the installed version runs the update.</p>
+              <dl class="was"><div><dt>Before</dt><dd>On Windows, it could ask you to close programs that Dōdd itself had started.</dd></div><div class="now"><dt>Now</dt><dd>Those programs no longer block the update.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change security">
+            <span class="kind">Security</span>
+            <div>
+              <h3>Secrets in GitHub’s current token format are hidden</h3>
+              <p>Logs, session checkpoints, the dashboard and the leak scan now share one check that knows the current format of GitHub app tokens.</p>
+            </div>
+          </li>
+          <li class="change security">
+            <span class="kind">Security</span>
+            <div>
+              <h3>Doctor checks the dashboard’s page cache</h3>
+              <p>A file there passes only if it is a copy of a file from the release. Updates and rollbacks use the same rule.</p>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>The plugin is now version 0.17.3</h3>
+              <p>Its hooks and its admin agent changed, so installed copies need the update above.</p>
+            </div>
+          </li>
+          <li class="change known">
+            <span class="kind">Known issue</span>
+            <div>
+              <h3>A refused rollback can hang on Linux</h3>
+              <p><code>dodd rollback</code> says why it refuses and that nothing was changed, and then sometimes does not end. You can press Ctrl+C safely. Version 0.64 has the same problem.</p>
+            </div>
+          </li>
+          <li class="change known">
+            <span class="kind">Known issue</span>
+            <div>
+              <h3><code>--allow-stopped</code> fails for a pinned pack</h3>
+              <p>If a pinned pack does not support the new version, the update suggests this option, but it can fail too. Nothing is changed. Install a release of the pack that supports 0.65, or turn the pack off. Version 0.64 has the same problem.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="release-section" aria-labelledby="also">
+        <h2 id="also">Also in this release</h2>
+        <ul class="changes small">
+          <li class="change fixed"><span class="kind">Fixed</span><p>A task file with blank lines before its frontmatter shows as broken, and no tool writes over it.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A background start that you end early leaves no dashboard running on macOS and Linux.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A dashboard that runs in the background stays there after an update or a restart.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A job with a time zone Dōdd does not know is left out, and the other jobs keep running.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Such a job no longer keeps the scheduler from starting, and its details say why it does not run.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A second click on a task on the board always opens it. A roadmap no longer shows a merged pull request as open.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Refresh on a roadmap page says how many pull requests are left.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Owner actions for closed tasks, and agent work planned for later, no longer count as waiting or ready.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>If two roadmap steps share a number, an update is refused and names both, so the wrong one is not changed.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A shared summary or handoff cannot be replaced by a text that leaves out one of its sessions.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Three rare gaps in the same rule for session logs are closed.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>The Git guard recognises a GitHub repository in every usual form of its address.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A repository is read only from an address on GitHub’s own host.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>The menu and the tab icon show the current logo. A browser can keep the old tab icon until its cache is cleared.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>The staging copy leaves out this computer’s remote access folder and its records of running programs.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>The STAGING badge no longer covers text.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Session logs, repository addresses and Related lists are read in linear time, also with Windows line endings.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Release notes list a repeated step once, and Doctor says what a plugin update really brings.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>The review reporter reads large answers from GitHub, so the merge queue no longer stands still.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Timing tests stay steady on a busy machine.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>An approved pull request stays approved when only the stage branch is merged into it. The job that does this needs Git 2.38 or newer.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Checks refuse new dashboard code with raw colours, raw controls or old classes.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Those checks can only get stricter, and they refuse new coloured left edges.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>The shared UI package for the coming dashboard redesign gets buttons, text links and tooltips. Your install does not change yet, here and in the next eight lines.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>UI package: copy button, file path, menu and a question before risky actions.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>UI package: text fields, search, checkboxes, choices and switches.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>UI package: status signs, labels, count badges and times.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>UI package: numbers with their change, small line charts, progress bars and steps.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>UI package: rows for tasks, agenda entries, projects and missions, and groups that fold.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>UI package: job runs, source health and a chart of opened and closed work.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>UI package: colours for hover, outlines and tints, and one focus style.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>UI package: charts say when data is missing or old.</p></li>
+        </ul>
+      </section>
+      <div class="release-links">
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/v0.65.0/changelog/0.65.0.md" target="_blank" rel="noopener noreferrer">Full technical notes</a>
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.65.0" target="_blank" rel="noopener noreferrer">Release files on GitHub</a>
+      </div>
+      <nav class="release-pagination" aria-label="More releases">
+        <a class="btn link-button" href="/changelog/">All releases</a>
+        <a class="btn link-button" href="/changelog/v0.64.1/">Previous · v0.64.1</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="bound top">
+    <span class="mono">Dōdd · MIT</span>
+    <nav aria-label="Footer">
+      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/download/">Setup</a>
+      <a href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer" class="link-icon">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+<script defer src="/install.js"></script>
+</body>
+</html>
