@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dōdd v0.62.0 · Faster content rebuilds and a hook fix</title>
+<meta name="description" content="Cold content-index rebuilds are faster and Claude hooks are restored after plugin installation. Dōdd no longer recognizes Jarvis settings and filenames.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05090A">
+<link rel="canonical" href="https://dodd.zone/changelog/v0.62.0/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/changelog/changelog.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dōdd v0.62.0 · Faster content rebuilds and a hook fix">
+<meta property="og:description" content="Cold content-index rebuilds are faster and Claude hooks are restored after plugin installation. Dōdd no longer recognizes Jarvis settings and filenames.">
+<meta property="og:url" content="https://dodd.zone/changelog/v0.62.0/">
+<meta property="og:image" content="https://dodd.zone/og.png">
+<meta property="og:image:alt" content="Dōdd. Many projects. One starting point.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="dodd" class="variant-b">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bound top">
+    <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
+    <nav aria-label="Main">
+      <a href="/#workflow" class="wide">How it works</a>
+      <a href="/docs/">Docs</a><a href="/changelog/" aria-current="page">Changelog</a>
+      <a href="/download/">Setup</a>
+      <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="bound release-page">
+    <article class="release-detail" aria-labelledby="release-title">
+      <nav class="release-crumbs" aria-label="Breadcrumb"><a href="/changelog/">Changelog</a><span aria-hidden="true">/</span><span aria-current="page">v0.62.0</span></nav>
+      <p class="version-line">v0.62.0 · <time datetime="2026-12-17">17 Dec 2026</time></p>
+      <h1 id="release-title">Faster content rebuilds and a hook fix</h1>
+      <p class="release-summary">Cold content-index rebuilds are faster and Claude hooks are restored after plugin installation. Dōdd no longer recognizes Jarvis settings and filenames.</p>
+      <ul class="topic-chips" aria-label="Topics" role="list">
+        <li data-topic-chip="core">Core</li>
+        <li data-topic-chip="packs">Packs</li>
+        <li class="version-chip">v0.61.2 to v0.62.0</li>
+      </ul>
+      <dl class="release-stats" aria-label="Changes in v0.62.0">
+        <div><dt>Added</dt><dd>2</dd></div>
+        <div><dt>Changed</dt><dd>4</dd></div>
+        <div><dt>Fixed</dt><dd>4</dd></div>
+      </dl>
+      <section class="release-section core" aria-labelledby="core-changes">
+        <h2 id="core-changes">Core</h2>
+        <p><strong>Rename old Jarvis names by hand.</strong> A workspace that still uses them needs its dashboard stopped, then <code>jarvis.config.yaml</code> renamed to <code>dodd.config.yaml</code>, <code>.jarvis/</code> to <code>.dodd/</code>, <code>jarvis.module.yaml</code> to <code>dodd.module.yaml</code>, and any <code>JARVIS_*</code> setting to its <code>DODD_*</code> name.</p>
+        <p><strong>Claude hooks are restored.</strong> This fixes hooks after plugin installation. With the local marketplace pointing to the upgraded core, run <code>claude plugin update dodd@dodd</code> at the installed scope in each Claude profile, then restart Claude Code.</p>
+        <p><strong>Faster content indexing.</strong> Cold content-index rebuilds are faster, and content search gains a read-only freshness cache.</p>
+        <p><strong>Dependency updates.</strong> This release includes dependency security updates, Drizzle ORM 0.45.4 and Zod 4.</p>
+      </section>
+      <section class="release-section" aria-labelledby="pack-changes">
+        <h2 id="pack-changes">Packs</h2>
+        <p><strong>Build pack release archives.</strong> Pack maintainers can build and verify platform-neutral release archives from tagged Git objects.</p>
+        <p><strong>Check compatibility before a tag.</strong> Release preparation previews whether enabled packs are compatible with the proposed core before a tag exists.</p>
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.62.0" target="_blank" rel="noopener noreferrer">Full v0.62.0 release on GitHub</a>
+      </section>
+      <nav class="release-pagination" aria-label="More releases">
+        <a class="btn link-button" href="/changelog/">All releases</a>
+        <a class="btn link-button" href="/changelog/v0.61.2/">Previous · v0.61.2</a>
+        <a class="btn link-button" href="/changelog/v0.62.1/">Next · v0.62.1</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="bound top">
+    <span class="mono">Dōdd · MIT</span>
+    <nav aria-label="Footer">
+      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/download/">Setup</a>
+      <a href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer" class="link-icon">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+</body>
+</html>
