@@ -26,7 +26,6 @@
   <div class="bound top">
     <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/#workflow" class="wide">How it works</a>
       <a href="/docs/">Docs</a><a href="/changelog/" aria-current="page">Changelog</a>
       <a href="/download/">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -43,24 +42,109 @@
       <ul class="topic-chips" aria-label="Topics" role="list">
         <li data-topic-chip="core">Core</li>
         <li data-topic-chip="packs">Packs</li>
-        <li class="version-chip">v0.60.0</li>
       </ul>
-      <dl class="release-stats" aria-label="Changes in v0.60.0">
-        <div><dt>Changed</dt><dd>4</dd></div>
-        <div><dt>Fixed</dt><dd>1</dd></div>
-        <div><dt>Security</dt><dd>1</dd></div>
-        <div><dt>Removed</dt><dd>1</dd></div>
-      </dl>
-      <section class="release-section core" aria-labelledby="core-changes">
-        <h2 id="core-changes">Core</h2>
-        <p><strong>Public source and release notes.</strong> The public core repository starts at v0.60.0 and includes the notes for earlier versions.</p>
-        <p><strong>Consistent job times and bounded checks.</strong> Core jobs use UTC. Each parallel self-test suite has a 15-minute default timeout and reports its name if it hangs.</p>
+      <aside class="release-facts">
+        <dl class="release-stats" aria-label="Changes in v0.60.0">
+          <div class="changed"><dt>Changed</dt><dd>4</dd></div>
+          <div class="fixed"><dt>Fixed</dt><dd>1</dd></div>
+          <div class="security"><dt>Security</dt><dd>1</dd></div>
+          <div class="removed"><dt>Removed</dt><dd>1</dd></div>
+        </dl>
+        <nav class="release-jump" aria-label="On this page">
+          <a href="#steps">What you need to do</a>
+          <a href="#changes">What changed</a>
+          <a href="#also">Also in this release</a>
+        </nav>
+      </aside>
+      <section class="release-section todo-section" aria-labelledby="steps">
+        <h2 id="steps">What you need to do</h2>
+        <ol class="release-steps">
+          <li>
+            <span class="when">Before you update</span>
+            <div>
+              <p>An install older than 0.60.0 cannot update by itself. Move it by hand with the chapter “Workspaces from before 0.60” in <code>docs/shipping.md</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Before you update</span>
+            <div>
+              <p>Apply every migration of the old version first. <code>migrate.mjs</code> must say “Up to date”.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>Lock your packs again. Only packs from Dodd-Zone or your own computer are accepted.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd packs lock</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">If you want</span>
+            <div>
+              <p>The core’s jobs now run in UTC. To keep a local time, set <code>jobs.&lt;name&gt;.cron</code> in <code>dodd.config.yaml</code> to that time in UTC.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Check the result</span>
+            <div>
+              <p>Doctor should report no failure.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd doctor</code></pre></div>
+            </div>
+          </li>
+        </ol>
       </section>
-      <section class="release-section" aria-labelledby="pack-changes">
-        <h2 id="pack-changes">Packs</h2>
-        <p><strong>Five packs moved with the core.</strong> Worktrees, Windows Widget, Workspace Automation, GitHub, and Agent Integration are available from Dodd-Zone.</p>
-        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/v0.60.0/changelog/0.60.0.md" target="_blank" rel="noopener noreferrer">Full v0.60.0 notes and upgrade steps</a>
+      <section class="release-section" aria-labelledby="changes">
+        <h2 id="changes"><span id="core-changes"></span><span id="pack-changes"></span>What changed</h2>
+        <ul class="changes">
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Dōdd is public</h3>
+              <p>The source starts at version 0.60.0 on GitHub, together with five optional packs: Worktrees, Windows Widget, Workspace Automation, GitHub and Agent Integration. The notes of all earlier versions are included.</p>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Jobs run in UTC</h3>
+              <dl class="was"><div><dt>Before</dt><dd>The times of the core’s own jobs were set for one fixed local time zone.</dd></div><div class="now"><dt>Now</dt><dd>They are the same for everyone, in UTC.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change security">
+            <span class="kind">Security</span>
+            <div>
+              <h3>Only you can open a GitHub issue</h3>
+              <p>This is for issues made from a proposal.</p>
+              <dl class="was"><div><dt>Before</dt><dd>Any program on your computer could open one through the dashboard.</dd></div><div class="now"><dt>Now</dt><dd>It takes your click in the browser.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>An empty check stays settled</h3>
+              <dl class="was"><div><dt>Before</dt><dd>A check without a command came back as new after each approval.</dd></div><div class="now"><dt>Now</dt><dd>There is nothing to approve, so it no longer appears.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change removed">
+            <span class="kind">Removed</span>
+            <div>
+              <h3>Old migrations are gone</h3>
+              <p>A workspace made with 0.60.0 needs none of the migrations 0001 to 0020. The tool that runs migrations stays for later ones.</p>
+            </div>
+          </li>
+        </ul>
       </section>
+      <section class="release-section" aria-labelledby="also">
+        <h2 id="also">Also in this release</h2>
+        <ul class="changes small">
+          <li class="change changed"><span class="kind">Changed</span><p>Our checks run only on GitHub’s own machines.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A test that hangs is stopped after 15 minutes and named.</p></li>
+        </ul>
+      </section>
+      <div class="release-links">
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/v0.60.0/changelog/0.60.0.md" target="_blank" rel="noopener noreferrer">Full technical notes</a>
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.60.0" target="_blank" rel="noopener noreferrer">Release files on GitHub</a>
+      </div>
       <nav class="release-pagination" aria-label="More releases">
         <a class="btn link-button" href="/changelog/">All releases</a>
         <a class="btn link-button" href="/changelog/v0.61.0/">Next · v0.61.0</a>
@@ -80,5 +164,6 @@
 </footer>
 </div>
 
+<script defer src="/install.js"></script>
 </body>
 </html>

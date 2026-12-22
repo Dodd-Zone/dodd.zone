@@ -23,7 +23,7 @@ body{margin:0}
 #dodd :is(code,pre,.mono,.tag){font:500 12px/16px var(--font-mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 #dodd .mono{color:var(--fg-3)}
 #dodd .icon{width:18px;height:18px;flex:none}
-#dodd .bound{width:min(1152px,100% - 96px);margin-inline:auto}
+#dodd .bound{width:min(1240px,100% - 96px);margin-inline:auto}
 #dodd .skip{position:absolute;transform:translateY(-130%);background:var(--surface-1);padding:12px;z-index:2}
 #dodd .skip:focus{transform:translateY(0)}
 #dodd header{border-bottom:1px solid var(--line)}
@@ -343,4 +343,47 @@ html:has(.image-viewer[open]) {overflow: hidden}
 }
 @container(max-width:350px){
   #dodd .top nav { gap:9px; }
+}
+
+/* Header stays on screen, on every page */
+html {scroll-behavior: smooth; scroll-padding-top: 84px}
+#dodd {--top: 60px; --running: #80afff; --failed: #ff7887}
+#dodd > header {position: sticky; z-index: 10; top: 0; background: var(--surface-0)}
+#dodd > header .top {height: calc(var(--top) - 1px)}
+#dodd .top nav {font-size: 15px}
+#dodd > header nav a {color: var(--fg-2)}
+#dodd > header nav a:is(:hover, [aria-current="page"]) {color: var(--fg)}
+#dodd > header nav a[aria-current="page"] {box-shadow: inset 0 -2px var(--accent)}
+#dodd :is(.btn, .link, .textbtn) {font-size: 15px; line-height: 20px}
+#dodd .link-text {text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 5px}
+#dodd .link-text:hover {text-decoration-color: currentColor}
+#dodd .page-title {font-size: clamp(44px, 7cqw, 92px); line-height: 1; letter-spacing: -.05em}
+#dodd .page-lede {max-width: 36em; margin-top: 20px; font-size: 19px; line-height: 1.5}
+@container (max-width: 680px) {
+  #dodd .page-lede {margin-top: 14px; font-size: 17px}
+}
+@media (prefers-reduced-motion: reduce) {
+  html {scroll-behavior: auto}
+}
+#dodd .not-found {display: grid; align-content: center; justify-items: start; min-height: 64svh; padding-block: 48px}
+#dodd .not-found svg {max-width: 100%; height: auto; margin-bottom: 36px}
+#dodd .not-found .support-links {display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px}
+/* narrow phones */
+@container (max-width: 350px) {
+  #dodd .top nav {gap: 9px; font-size: 14px}
+}
+/* One command: the copy button sits in the middle of the box, whatever the size of the text */
+#dodd .cmd[data-copy-label="setup command"] {align-items: center}
+#dodd .cmd[data-copy-label="setup command"] pre {padding-block: 5px}
+/* The setup command stays readable in full; it breaks before "setup" */
+@container (max-width: 370px) {
+  #dodd .cmd[data-copy-label="setup command"] pre {white-space: pre-wrap}
+}
+/* Scenes (components/sequence.js): no transition while the page loads or a scene goes back to its start,
+   and no finished picture before the script runs */
+:is([data-sequence]:not(.live), .cut), :is([data-sequence]:not(.live), .cut) *,
+:is([data-sequence]:not(.live), .cut)::before, :is([data-sequence]:not(.live), .cut)::after,
+:is([data-sequence]:not(.live), .cut) *::before, :is([data-sequence]:not(.live), .cut) *::after {transition: none !important}
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-sequence]:not(.live) [data-at] {visibility: hidden}
 }

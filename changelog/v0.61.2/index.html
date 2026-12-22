@@ -26,7 +26,6 @@
   <div class="bound top">
     <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/#workflow" class="wide">How it works</a>
       <a href="/docs/">Docs</a><a href="/changelog/" aria-current="page">Changelog</a>
       <a href="/download/">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -42,19 +41,74 @@
       <p class="release-summary">The meta area, initiatives, labs, intel and investigations are gone. Rollback also recovers from an unrecorded database repair.</p>
       <ul class="topic-chips" aria-label="Topics" role="list">
         <li data-topic-chip="core">Core</li>
-        <li class="version-chip">v0.61.1 to v0.61.2</li>
       </ul>
-      <dl class="release-stats" aria-label="Changes in v0.61.2">
-        <div><dt>Added</dt><dd>0</dd></div>
-        <div><dt>Changed</dt><dd>2</dd></div>
-        <div><dt>Fixed</dt><dd>2</dd></div>
-      </dl>
-      <section class="release-section core" aria-labelledby="sec-0">
-        <h2 id="sec-0">Workspace layout</h2>
-        <p><strong>Work lives in missions.</strong> The meta area, initiatives, labs, intel and investigations are removed. Move anything you keep into a mission with <code>move-content.mjs</code>. <code>doctor.mjs</code> lists leftover folders.</p>
-        <p><strong>Rollback recovers a database repair.</strong> A rollback now recovers an unrecorded SQLite repair. Staging reports missing pack directories through linked paths.</p>
-        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.61.2" target="_blank" rel="noopener noreferrer">Full v0.61.2 release on GitHub</a>
+      <aside class="release-facts">
+        <dl class="release-stats" aria-label="Changes in v0.61.2">
+          <div class="changed"><dt>Changed</dt><dd>1</dd></div>
+          <div class="fixed"><dt>Fixed</dt><dd>2</dd></div>
+          <div class="removed"><dt>Removed</dt><dd>1</dd></div>
+        </dl>
+        <nav class="release-jump" aria-label="On this page">
+          <a href="#steps">What you need to do</a>
+          <a href="#changes">What changed</a>
+          <a href="#also">Also in this release</a>
+        </nav>
+      </aside>
+      <section class="release-section todo-section" aria-labelledby="steps">
+        <h2 id="steps">What you need to do</h2>
+        <ol class="release-steps">
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>Move what you want to keep from <code>content/meta/</code>, <code>content/labs/</code>, <code>content/intel/</code> and <code>content/vault/investigations/</code> into a mission with <code>move-content.mjs</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Check the result</span>
+            <div>
+              <p>Doctor lists folders that are left over as “not in the Library”.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd doctor</code></pre></div>
+            </div>
+          </li>
+        </ol>
       </section>
+      <section class="release-section" aria-labelledby="changes">
+        <h2 id="changes"><span id="sec-0"></span>What changed</h2>
+        <ul class="changes">
+          <li class="change removed">
+            <span class="kind">Removed</span>
+            <div>
+              <h3>A simpler workspace</h3>
+              <p>All work lives in missions now. A session log without a mission goes to <code>content/missions/general/sessions/</code>. The dashboard no longer has pages for investigations, labs and intel.</p>
+              <dl class="was"><div><dt>Before</dt><dd>Work was spread over the meta area, initiatives, labs, intel and investigations.</dd></div><div class="now"><dt>Now</dt><dd>There is one place for it: missions.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Rollback repairs the database part</h3>
+              <p>If an older version had replaced only the SQLite file for another Node.js version, rollback now restores it from the checked download and records the repair.</p>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Staging names the folder it misses</h3>
+              <p>If a pack folder is missing in the selected worktree, staging tells you which one and keeps the current dashboard running.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="release-section" aria-labelledby="also">
+        <h2 id="also">Also in this release</h2>
+        <ul class="changes small">
+          <li class="change changed"><span class="kind">Changed</span><p>Our macOS check now also starts the dashboard and tests its pages.</p></li>
+        </ul>
+      </section>
+      <div class="release-links">
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/v0.61.2/changelog/0.61.2.md" target="_blank" rel="noopener noreferrer">Full technical notes</a>
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.61.2" target="_blank" rel="noopener noreferrer">Release files on GitHub</a>
+      </div>
       <nav class="release-pagination" aria-label="More releases">
         <a class="btn link-button" href="/changelog/">All releases</a>
         <a class="btn link-button" href="/changelog/v0.61.1/">Previous · v0.61.1</a>
@@ -75,5 +129,6 @@
 </footer>
 </div>
 
+<script defer src="/install.js"></script>
 </body>
 </html>

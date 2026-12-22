@@ -217,33 +217,34 @@ function nodePath(from, to, boxes, size, height) {
 }
 
 function nodeLayout(entry, width) {
-  const small = width < 130;
-  const titleLines = lineWrap(entry.title,small?width-18:width-52,'600 14px "Space Grotesk"');
-  const detailLines = lineWrap(entry.detail,width-22,"500 11px Inter");
-  const titleTop = small?41:26;
-  const detailTop = titleTop+(titleLines.length-1)*15+19;
-  const height = Math.max(91, Math.ceil(detailTop+(detailLines.length-1)*13+14));
-  return {titleLines,detailLines,titleTop,detailTop,height};
+  const small = width < 130, large = width > 190;
+  const titleStep = large?19:15, detailStep = large?18:15;
+  const titleLines = lineWrap(entry.title,small?width-18:width-(large?62:52),`600 ${large?17:14}px "Space Grotesk"`);
+  const detailLines = lineWrap(entry.detail,width-(large?30:22),`500 ${large?13.5:12}px Inter`);
+  const titleTop = small?41:large?32:26;
+  const detailTop = titleTop+(titleLines.length-1)*titleStep+(large?28:20);
+  const height = Math.max(large?98:91, Math.ceil(detailTop+(detailLines.length-1)*detailStep+(large?18:14)));
+  return {titleLines,detailLines,titleTop,detailTop,titleStep,detailStep,height};
 }
 
 function nodeBox(entry, bounds) {
   const {left,top,width,height} = bounds;
-  const small = width < 130;
-  const group = svgElement("g", {class:"graph-node " + entry.state, transform:"translate(" + left + " " + top + ")"});
+  const small = width < 130, large = width > 190;
+  const group = svgElement("g", {class:"graph-node " + entry.state + (large?" large":""), transform:"translate(" + left + " " + top + ")"});
   group.append(svgElement("rect", {width,height,rx:6,class:"node-body"}));
-  const key = svgElement("rect",{x:small?9:11,y:small?7:10,width:small?18:24,height:small?18:24,rx:4,class:"node-mark"});
+  const key = svgElement("rect",{x:small?9:large?14:11,y:small?7:large?13:10,width:small?18:large?28:24,height:small?18:large?28:24,rx:5,class:"node-mark"});
   group.append(key);
-  const icon = svgElement("svg",{x:small?12:15,y:small?10:14,width:small?12:16,height:small?12:16,viewBox:"0 0 24 24",class:"node-icon"});
+  const icon = svgElement("svg",{x:small?12:large?19:15,y:small?10:large?18:14,width:small?12:large?18:16,height:small?12:large?18:16,viewBox:"0 0 24 24",class:"node-icon"});
   icon.innerHTML=icons[entry.icon] || icons.file;
   group.append(icon);
   const layout = nodeLayout(entry, width);
   layout.titleLines.forEach((txt,i)=>{
-    const line=svgElement("text",{x:small?9:42,y:layout.titleTop+i*15,class:"node-title"});
+    const line=svgElement("text",{x:small?9:large?52:42,y:layout.titleTop+i*layout.titleStep,class:"node-title"});
     line.textContent=txt;
     group.append(line);
   });
   layout.detailLines.forEach((txt,i)=>{
-    const line=svgElement("text",{x:11,y:layout.detailTop+i*13,class:"node-detail"});
+    const line=svgElement("text",{x:large?15:11,y:layout.detailTop+i*layout.detailStep,class:"node-detail"});
     line.textContent=txt;
     group.append(line);
   });
@@ -256,9 +257,9 @@ function draw(host, item, size) {
   const pad=compact?8:14, gap=compact?24:32;
   const column=(size-pad*2)/cols;
   const bounds=new Map();
-  const boxWidth = Math.min(compact ? 180 : 186,column-gap);
+  const boxWidth = Math.min(compact ? 180 : 236,column-gap);
   const boxHeight = Math.max(91, ...item.nodes.map(node=>nodeLayout(node,boxWidth).height));
-  const row = boxHeight+27;
+  const row = boxHeight+(compact?27:40);
   const height=grid.length*row+16;
   const svg=svgElement("svg",{viewBox:"0 0 "+size+" "+height, class:"graph-plot", "aria-hidden":"true", focusable:"false"});
   const defs=svgElement("defs");
@@ -276,6 +277,7 @@ function draw(host, item, size) {
   });
   const wires=svgElement("g", {class:"graph-wires"});
   const animated=[];
+  const lit=[];
   const ranks=flowRanks(item.edges);
   const period=2400+Math.max(...ranks.values())*680;
   item.edges.forEach(([start,end])=>{
@@ -287,19 +289,25 @@ function draw(host, item, size) {
     animated.push({signal,period,rank:ranks.get(start)||0});
   });
   svg.append(wires);
-  for(const node of item.nodes)svg.append(nodeBox(node,bounds.get(node.id)));
+  for(const node of item.nodes){
+    const box=nodeBox(node,bounds.get(node.id));
+    svg.append(box);
+    lit.push({body:box.firstElementChild,period,rank:ranks.get(node.id)||0});
+  }
   host.replaceChildren(svg);
-  return animated;
+  return {animated,lit};
 }
 
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const updates = [];
+let still = false;
 for(const host of document.querySelectorAll(".motion-figure .graph")) {
   const item = galleryChapters.find(chapter=>chapter.id===host.dataset.diagram);
-  let size=0, wires=[], running=[], inView=false;
+  let size=0, wires=[], nodes=[], running=[], inView=false;
   function update(){
     running.forEach(animation=>animation.cancel());
     running=[];
-    if(motion.matches||!inView||document.hidden)return;
+    if(still||motion.matches||!inView||document.hidden)return;
     for(const {signal,period,rank} of wires){
       const length=signal.getTotalLength(), dash=Math.min(25,length*.35);
       signal.style.strokeDasharray=dash+" "+(length+dash*2);
@@ -313,18 +321,55 @@ for(const host of document.querySelectorAll(".motion-figure .graph")) {
         {strokeDashoffset:-length-dash,opacity:0,offset:1}
       ],{duration:period,iterations:Infinity}));
     }
+    // Each box lights up when the signal reaches it.
+    for(const {body,period,rank} of nodes){
+      const rest=getComputedStyle(body).stroke, at=Math.max(.001,rank*680/period), step=340/period;
+      running.push(body.animate([
+        {stroke:rest,strokeWidth:1.4,offset:0},
+        {stroke:rest,strokeWidth:1.4,offset:at},
+        {stroke:"#42dda0",strokeWidth:2.6,offset:at+step*.5},
+        {stroke:"#42dda0",strokeWidth:2.6,offset:at+step*2},
+        {stroke:rest,strokeWidth:1.4,offset:Math.min(.999,at+step*4)},
+        {stroke:rest,strokeWidth:1.4,offset:1}
+      ],{duration:period,iterations:Infinity}));
+    }
   }
   function resize(){
     const width=host.clientWidth;
     if(!width||width===size)return;
     size=width;
-    wires=draw(host,item,width);
+    ({animated:wires,lit:nodes}=draw(host,item,width));
     update();
   }
   resize();
   new ResizeObserver(resize).observe(host);
-  new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;update()},{threshold:.05}).observe(host);
+  new IntersectionObserver(entries=>{inView=entries.at(-1).isIntersecting;update()},{threshold:.05}).observe(host);
+  updates.push(update);
   motion.addEventListener("change",update);
   document.addEventListener("visibilitychange",update);
   document.fonts.ready.then(()=>{size=0;resize()});
 }
+
+const stillButton=document.querySelector(".docs-still");
+stillButton.hidden=motion.matches;
+stillButton.addEventListener("click",()=>{
+  still=!still;
+  stillButton.textContent=still?"Play motion":"Pause motion";
+  updates.forEach(update=>update());
+});
+
+// The list marks the example you are reading.
+const links=new Map([...document.querySelectorAll(".docs-nav li li a")].map(link=>[link.hash.slice(1),link]));
+const cards=[...links.keys()].map(id=>document.getElementById(id));
+function mark(){
+  const line=innerHeight*.4;
+  const current=cards.findLast(card=>card.getBoundingClientRect().top<line)||cards[0];
+  for(const [id,link] of links){
+    link.classList.toggle("here",id===current.id);
+    if(id===current.id)link.setAttribute("aria-current","true");
+    else link.removeAttribute("aria-current");
+  }
+}
+addEventListener("scroll",mark,{passive:true});
+addEventListener("resize",mark);
+mark();
