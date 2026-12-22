@@ -15,10 +15,10 @@ const macron = tracks.querySelector('.mark path');
 const states = [
   [['done', 'Handoff saved'], ['running', 'Agent at work'], ['running', 'Tests running'], ['done', 'Tests pass']],
   [['running', 'Agent at work'], ['done', 'Tests pass'], ['done', 'Handoff saved'], ['running', 'Next task']],
-  [['waiting', 'Waits for you'], ['running', 'Answered, goes on'], ['done', 'Fix is merged'], ['running', 'Agent at work']],
+  [['waiting', 'Waits for you'], ['running', 'Back at work'], ['done', 'Fix is merged'], ['running', 'Agent at work']],
   [['done', 'Release checked'], ['running', 'Writes the notes'], ['waiting', 'Notes to approve'], ['done', 'Notes approved']],
   [['todo', 'Not started'], ['running', 'Reads the rules'], ['running', 'Agent at work'], ['done', 'First task done']],
-  [['running', 'Tests running'], ['waiting', 'Has a question'], ['running', 'Answered, goes on'], ['done', 'Tests pass']],
+  [['running', 'Tests running'], ['waiting', 'Has a question'], ['running', 'Back at work'], ['done', 'Tests pass']],
   [['done', 'Docs updated'], ['todo', 'Next task ready'], ['running', 'Agent at work'], ['done', 'Handoff saved']]
 ];
 const at = states.map(() => 0);

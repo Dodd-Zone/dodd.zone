@@ -2,6 +2,7 @@
    Nothing runs with reduced motion, in a hidden tab, out of view, or while motion is paused. */
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const players = new Set();
+const scenes = new Set();
 let still = false;
 
 export const moving = () => !still && !calm.matches && !document.hidden;
@@ -39,7 +40,7 @@ export function sequence(host, {unit = 450, hold = 8, loop = true} = {}) {
     rest.style.opacity = 0;
     rest.textContent = text.slice(shown);
     node.replaceChildren(text.slice(0, shown), rest);
-    if (shown < text.length && shown > 0) setTimeout(() => node.classList.contains('on') && type(node, shown + 1), 26);
+    if (shown < text.length && shown > 0) setTimeout(() => !still && node.classList.contains('on') && type(node, shown + 1), 26);
   }
   function show() {
     for (const {node, at} of parts) {
@@ -59,9 +60,21 @@ export function sequence(host, {unit = 450, hold = 8, loop = true} = {}) {
     timer = setTimeout(next, unit);
   }
 
-  host.classList.add('seq');
-  for (const node of typed.keys()) type(node, 0);
-  show();
+  function begin() {
+    step = 0;
+    host.classList.add('seq');
+    for (const node of typed.keys()) type(node, 0);
+    show();
+  }
+  // Paused motion shows the finished picture, never a half-drawn one.
+  function finish() {
+    clearTimeout(timer);
+    host.classList.remove('seq');
+    for (const [node, text] of typed) node.textContent = text;
+  }
+
+  begin();
+  scenes.add({begin, finish});
   whileVisible(host, () => { timer = setTimeout(next, unit); }, () => clearTimeout(timer));
 }
 
@@ -77,6 +90,8 @@ export function motionToggle(button) {
   button.addEventListener('click', () => {
     still = !still;
     button.textContent = still ? 'Play motion' : 'Pause motion';
+    if (!still) scenes.forEach(scene => scene.begin());
     update();
+    if (still) scenes.forEach(scene => scene.finish());
   });
 }

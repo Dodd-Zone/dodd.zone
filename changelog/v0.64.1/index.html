@@ -74,7 +74,7 @@
           <li>
             <span class="when">After you update</span>
             <div>
-              <p>If you go back from 0.64.1 to 0.64.0, a later update can stop with “no longer matches its release”. Remove the 0.64.1 version folder it names and run the update again.</p>
+              <p>If you go back from 0.64.1 to 0.64.0, a later update can stop with “no longer matches its release”. Nothing was switched. Only while 0.64.0 is running, remove the 0.64.1 version folder it names, then run the update again.</p>
             </div>
           </li>
           <li>
@@ -93,7 +93,7 @@
         </ol>
       </section>
       <section class="release-section" aria-labelledby="changes">
-        <h2 id="changes">What changed</h2>
+        <h2 id="changes"><span id="core-changes"></span><span id="input-changes"></span>What changed</h2>
         <ul class="changes">
           <li class="change added">
             <span class="kind">Added</span>
@@ -146,14 +146,14 @@
             <span class="kind">Security</span>
             <div>
               <h3>Crafted text slows Dōdd down less</h3>
-              <p>Links, task comments and inbox notes are read in one pass, so very long or crafted text takes no extra time.</p>
+              <p>For links, task comments, inbox notes and improvement ideas, the reading time now grows only in step with the length of the text.</p>
             </div>
           </li>
           <li class="change changed">
             <span class="kind">Changed</span>
             <div>
               <h3>The plugin is now version 0.17.2</h3>
-              <p>Its Git guard changed, so installed copies need the update above.</p>
+              <p>Its session-summary skill changed, so installed copies need the update above.</p>
             </div>
           </li>
           <li class="change known">

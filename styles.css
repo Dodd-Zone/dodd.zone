@@ -372,3 +372,7 @@ html {scroll-behavior: smooth; scroll-padding-top: 84px}
 @container (max-width: 350px) {
   #dodd .top nav {gap: 9px; font-size: 14px}
 }
+/* The setup command stays readable in full; it breaks before "setup" */
+@container (max-width: 370px) {
+  #dodd .cmd[data-copy-label="setup command"] pre {white-space: pre-wrap}
+}

@@ -35,7 +35,7 @@
     transition: border-color .5s;
   }
   .slip.flash {border-color: var(--status)}
-  .slip b {font-weight: 600}
+  .slip b {flex: none; font-weight: 600}
   .slip span {overflow: hidden; color: var(--fg-2); white-space: nowrap; text-overflow: ellipsis}
   .slip svg {margin-left: auto; color: var(--status)}
   .slip.running svg {animation: home-breathe 1.6s ease-in-out infinite}
@@ -46,6 +46,7 @@
   .tools img {border-radius: 5px}
   .cue {display: grid; justify-items: center; gap: 6px; padding: 6px 14px; color: var(--fg); font-size: 15px; font-weight: 500}
   .cue:hover {text-decoration: none}
+  .cue-small {display: none}
   .cue svg {width: 30px; height: 42px; stroke: var(--accent); stroke-width: 2.6}
   .cue path {animation: home-cue 1.7s ease-in-out infinite}
   .cue path:nth-child(2) {animation-delay: .17s}
@@ -220,7 +221,7 @@
 @media (prefers-reduced-motion: reduce) {
   #dodd.home :is(.cue path, .slip svg, .preview code span) {animation: none}
 }
-.still #dodd.home :is(.cue path, .slip svg, .before path, .preview code span) {animation-play-state: paused}
+.still #dodd.home :is(.cue path, .slip svg, .before path.running, .preview code span, .queue li) {animation: none}
 
 @keyframes home-flow {to {stroke-dashoffset: -23}}
 @keyframes home-rise {from {opacity: 0; transform: translateY(14px)}}
@@ -240,12 +241,13 @@
 }
 @media (max-width: 960px) {
   #dodd.home {
-    .first {position: relative; min-height: 0}
+    .first {min-height: 0}
     .first-stage {grid-template-columns: 1fr; gap: 44px; padding-top: 48px}
     .tracks {width: min(100%, 600px); min-width: 0; margin-left: 0}
     .first-foot {grid-template-columns: 1fr auto; padding-top: 28px}
-    /* A round button in the empty corner beside the tracks, at the bottom of the first screen */
-    .cue {position: absolute; z-index: 4; top: min(100svh - var(--top) - 72px, 100% - 170px); left: 14px; place-items: center; width: 48px; height: 48px; padding: 0; border: 1.5px solid var(--accent); border-radius: 50%; background: var(--surface-1)}
+    /* A round button in the empty corner above the start of the tracks */
+    .first-foot .cue {display: none}
+    .cue-small {display: grid; position: absolute; z-index: 4; top: calc(100% + 40px); left: 0; place-items: center; width: 48px; height: 48px; padding: 0; border: 1.5px solid var(--accent); border-radius: 50%; background: var(--surface-1)}
     .cue span {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)}
     .cue svg {width: 22px; height: 30px}
     main > section:not(.first, .start) {padding-top: 80px}
@@ -289,5 +291,10 @@
     .preview code span {min-height: 23px}
     .packs a {grid-template-columns: 24px 1fr; gap: 2px 14px; padding-block: 12px}
     .packs span {grid-column: 2}
+  }
+}
+@media (max-width: 370px) {
+  #dodd.home {
+    .slip {left: 30cqw; width: 70cqw; gap: 7px; padding-inline: 10px 9px; font-size: 12.5px}
   }
 }
