@@ -372,6 +372,9 @@ html {scroll-behavior: smooth; scroll-padding-top: 84px}
 @container (max-width: 350px) {
   #dodd .top nav {gap: 9px; font-size: 14px}
 }
+/* One command: the copy button sits in the middle of the box, whatever the size of the text */
+#dodd .cmd[data-copy-label="setup command"] {align-items: center}
+#dodd .cmd[data-copy-label="setup command"] pre {padding-block: 5px}
 /* The setup command stays readable in full; it breaks before "setup" */
 @container (max-width: 370px) {
   #dodd .cmd[data-copy-label="setup command"] pre {white-space: pre-wrap}
