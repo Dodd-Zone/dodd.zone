@@ -5,7 +5,8 @@ const players = new Set();
 const scenes = new Set();
 let still = false;
 
-export const moving = () => !still && !calm.matches && !document.hidden;
+const resting = () => still || calm.matches;
+export const moving = () => !resting() && !document.hidden;
 
 /** Calls start() and stop() as the host comes into view and motion is allowed. */
 export function whileVisible(host, start, stop, threshold = .3) {
@@ -27,7 +28,6 @@ export function whileVisible(host, start, stop, threshold = .3) {
 }
 
 export function sequence(host, {unit = 450, hold = 8, loop = true} = {}) {
-  if (calm.matches) return;
   const parts = [...host.querySelectorAll('[data-at]')].map(node => ({node, at: Number(node.dataset.at)}));
   const last = Math.max(...parts.map(part => part.at));
   const typed = new Map([...host.querySelectorAll('[data-type]')].map(node => [node, node.textContent]));
@@ -40,7 +40,7 @@ export function sequence(host, {unit = 450, hold = 8, loop = true} = {}) {
     rest.style.opacity = 0;
     rest.textContent = text.slice(shown);
     node.replaceChildren(text.slice(0, shown), rest);
-    if (shown < text.length && shown > 0) setTimeout(() => !still && node.classList.contains('on') && type(node, shown + 1), 26);
+    if (shown < text.length && shown > 0) setTimeout(() => !resting() && node.classList.contains('on') && type(node, shown + 1), 26);
   }
   function show() {
     for (const {node, at} of parts) {
@@ -69,14 +69,15 @@ export function sequence(host, {unit = 450, hold = 8, loop = true} = {}) {
     host.getBoundingClientRect();
     host.classList.remove('cut');
   }
-  // Paused motion shows the finished picture, never a half-drawn one.
+  // Paused or reduced motion shows the finished picture, never a half-drawn one.
   function finish() {
     clearTimeout(timer);
+    host.classList.add('live');
     host.classList.remove('seq');
     for (const [node, text] of typed) node.textContent = text;
   }
 
-  begin();
+  if (resting()) finish(); else begin();
   scenes.add({begin, finish});
   whileVisible(host, () => { timer = setTimeout(next, unit); }, () => clearTimeout(timer));
 }
@@ -87,14 +88,21 @@ function update() {
 }
 document.addEventListener('visibilitychange', update);
 
+// Motion was paused, resumed, or changed in the system settings while the page is open.
+function change() {
+  if (!resting()) scenes.forEach(scene => scene.begin());
+  update();
+  if (resting()) scenes.forEach(scene => scene.finish());
+}
+calm.addEventListener('change', change);
+
 export function motionToggle(button) {
-  if (calm.matches) return;
-  button.hidden = false;
+  const offer = () => { button.hidden = calm.matches; };
+  offer();
+  calm.addEventListener('change', offer);
   button.addEventListener('click', () => {
     still = !still;
     button.textContent = still ? 'Play motion' : 'Pause motion';
-    if (!still) scenes.forEach(scene => scene.begin());
-    update();
-    if (still) scenes.forEach(scene => scene.finish());
+    change();
   });
 }
