@@ -1,141 +1,74 @@
-#dodd .gallery-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-  align-items: center;
-  gap: 40px;
-  min-height: 340px;
-  padding-block: 74px 60px;
-}
+/* Docs: a list of examples that stays on screen, and one wide picture per example */
+#dodd .gallery-hero {display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; gap: 20px 72px; padding-block: 72px 56px}
+#dodd .gallery-hero .page-lede {margin: 0}
+#dodd .docs-layout {display: grid; grid-template-columns: 216px minmax(0, 1fr); align-items: start; gap: 72px; padding-bottom: 40px; border-top: 1px solid var(--line)}
 
-#dodd .gallery-hero h1 {
-  font-size: clamp(43px, 5.15cqw, 76px);
-  line-height: .99;
-  letter-spacing: -.054em;
-  max-width: 750px;
-}
+#dodd .docs-nav {position: sticky; top: var(--top); max-height: calc(100svh - var(--top)); padding-block: 32px; overflow-y: auto; scrollbar-width: none; font-size: 15px}
+#dodd .docs-nav ul {padding: 0; list-style: none}
+#dodd .docs-nav > ul > li + li {margin-top: 18px}
+#dodd .docs-nav li a {display: block; padding: 5px 0 5px 16px; border-left: 2px solid var(--line); color: var(--fg-2)}
+#dodd .docs-nav li a.docs-group {padding: 0 0 6px; border: 0; color: var(--fg); font: 600 16px/24px var(--font-display)}
+#dodd .docs-nav li a:hover {color: var(--fg); text-decoration: none}
+#dodd .docs-nav li a.docs-group:hover {text-decoration: underline}
+#dodd .docs-nav li a.here {border-color: var(--accent); color: var(--fg); font-weight: 500}
+#dodd .docs-nav p {margin-top: 20px}
+#dodd .docs-nav .textbtn {color: var(--fg-2)}
 
-#dodd .gallery-hero p { max-width: 53ch; font-size: 18px; margin: 22px 0 15px; }
-#dodd .gallery-hero .eyebrow { margin-bottom: 15px; font-size: 14px; }
-#dodd .gallery-hero .link, #dodd .reference a, #dodd .references a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font-size: 14px;
-}
+#dodd .gallery-groups > section {padding-top: 40px}
+#dodd .gallery-groups > section + section {margin-top: 72px; border-top: 1px solid var(--line)}
+#dodd .group-head {margin-bottom: 36px; font-size: clamp(34px, 4.4cqw, 60px); line-height: 1.02}
+#dodd .card-grid {display: grid; gap: 72px}
+#dodd .example-card {scroll-margin-top: 8px}
+#dodd .example-head {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; gap: 12px 40px; margin-bottom: 22px; border: 0}
+#dodd .example-head h3 {font: 600 clamp(23px, 2.2cqw, 30px)/1.12 var(--font-display); letter-spacing: -.03em}
+#dodd .example-head p {max-width: 38em; font-size: 16px}
 
-#dodd .hero-collection-nav {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface-rail);
-}
+#dodd .motion-figure {overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-rail)}
+#dodd .graph {width: 100%}
+#dodd .graph:not(:empty) {padding-block: 14px 10px}
+#dodd .graph-plot {display: block; width: 100%; overflow: hidden}
+#dodd .graph-wire {fill: none; stroke: #4a585b; stroke-width: 2}
+#dodd .graph-arrow {fill: none; stroke: #7d8d8f; stroke-width: 1.4}
+#dodd .graph-signal {fill: none; stroke: var(--accent); stroke-width: 3; opacity: 0; stroke-linecap: round}
+#dodd .node-body {fill: #121a1c; stroke: #3a474a; stroke-width: 1.4}
+#dodd .node-mark {fill: var(--surface-0); stroke: var(--line)}
+#dodd .node-icon {fill: none; stroke: var(--fg-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round}
+#dodd .node-title {fill: var(--fg); font: 600 14px var(--font-display)}
+#dodd .node-detail {fill: var(--fg-2); font: 500 12px var(--font-sans)}
+#dodd .graph-node.large .node-title {font-size: 17px}
+#dodd .graph-node.large .node-detail {font-size: 13.5px}
+#dodd .graph-node.key .node-body {fill: var(--ok-weak); stroke: var(--accent)}
+#dodd .graph-node.key .node-icon {stroke: var(--accent)}
+#dodd .graph-node.decision .node-body {fill: var(--warn-weak); stroke: var(--warn)}
+#dodd .graph-node.decision .node-icon {stroke: var(--warn)}
+#dodd .motion-figure :is(figcaption, .diagram-outline) {padding: 14px 20px; color: var(--fg-2); font-size: 15px}
+#dodd .motion-figure figcaption {border-top: 1px solid var(--line)}
+#dodd .graph:not(:empty) + .diagram-outline {position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
 
-#dodd .hero-collection-nav a {
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  min-height: 69px;
-  padding: 10px 14px;
-}
-
-#dodd .hero-collection-nav a + a { border-top: 1px solid var(--line); }
-#dodd .hero-collection-nav .link-icon::after { margin-inline-start: 0; }
-#dodd .hero-collection-nav strong { display: block; font: 600 16px/22px var(--font-display); }
-#dodd .hero-collection-nav small { color: var(--fg-2); font-size: 13px; }
-#dodd .hero-collection-nav .icon { color: var(--accent); }
-#dodd .hero-collection-nav a:hover { background: var(--surface-2); text-decoration: none; }
-
-#dodd .gallery-groups { padding-bottom: 65px; }
-#dodd .gallery-groups section, #dodd .example-card, #dodd .example-head h3 { scroll-margin-top: 20px; }
-#dodd .group-head { margin: 34px 0 18px; font-size: clamp(25px, 2.9cqw, 39px); }
-#dodd .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-#dodd .example-card {
-  display: flex;
-  flex-direction: column;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-}
-
-#dodd .example-card.wide-example {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: .7fr 1.3fr;
-  align-items: center;
-  column-gap: 23px;
-}
-
-#dodd .wide-example .motion-figure { grid-column: 2; grid-row: 1/4; }
-#dodd .wide-example .product-shots { grid-column: 1/-1; margin-top: 16px; scroll-margin-top: 20px; }
-#dodd .example-head .category { display: block; color: var(--fg-2); margin-bottom: 10px; }
-#dodd .example-head h3 { font: 600 clamp(19px, 2.1cqw, 30px)/1.13 var(--font-display); letter-spacing: -.025em; }
-#dodd .example-head p { margin: 12px 0 17px; max-width: 70ch; font-size: 14px; }
-
-#dodd .motion-figure {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface-rail);
-  overflow: hidden;
-}
-
-#dodd .graph {
-  width: 100%;
-  background-image: radial-gradient(var(--line) .75px, transparent .75px);
-  background-size: 14px 14px;
-}
-
-#dodd .graph:not(:empty) { padding-bottom: 4px; }
-#dodd .graph-plot { width: 100%; display: block; overflow: hidden; }
-#dodd .graph-wire { fill: none; stroke: var(--line-strong); stroke-width: 1.25; stroke-dasharray: 4 5; }
-#dodd .graph-arrow { fill: none; stroke: var(--line-strong); stroke-width: 1.25; }
-#dodd .graph-signal { fill: none; stroke: var(--accent); stroke-width: 2.5; opacity: 0; stroke-linecap: round; }
-#dodd .node-body { fill: var(--surface-1); stroke: var(--line-strong); }
-#dodd .node-mark { fill: var(--surface-0); stroke: var(--line); }
-#dodd .node-icon { fill: none; stroke: var(--fg-2); stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
-#dodd .node-title { fill: var(--fg); font: 600 14px var(--font-display); }
-#dodd .node-detail { fill: var(--fg-2); font: 500 11px var(--font-sans); }
-#dodd .graph-node.key .node-body { fill: var(--ok-weak); stroke: var(--forest); }
-#dodd .graph-node.key .node-icon { stroke: var(--accent); }
-#dodd .graph-node.decision .node-body { fill: var(--warn-weak); stroke: var(--warn); }
-#dodd .graph-node.decision .node-icon { stroke: var(--warn); }
-
-#dodd .motion-figure :is(figcaption, .diagram-outline) { padding: 13px 16px; color: var(--fg-2); font-size: 13px; }
-#dodd .motion-figure figcaption { border-top: 1px solid var(--line); }
-#dodd .graph:not(:empty) + .diagram-outline {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-#dodd .example-details { border-bottom: 1px solid var(--line); margin-top: 8px; }
-#dodd .example-details summary { padding: 13px 0; min-height: 44px; color: var(--fg-2); font: 500 14px/20px var(--font-sans); }
-#dodd .example-details summary:hover { color: var(--fg); }
-#dodd .features { display: grid; gap: 8px; padding: 0 8px 12px 18px; color: var(--fg-2); font-size: 14px; }
-#dodd .references { display: flex; flex-wrap: wrap; gap: 0 18px; padding: 0 0 8px; list-style: none; }
-#dodd .references a { font-size: 13px; }
-#dodd .reference { margin-top: 4px; }
+#dodd .example-details summary {min-height: 44px; padding: 12px 0; color: var(--fg); font: 500 15px/20px var(--font-sans)}
+#dodd .features {display: grid; gap: 8px; max-width: 46em; padding: 2px 0 12px 20px; color: var(--fg-2)}
+#dodd .references {display: flex; flex-wrap: wrap; gap: 0 24px; padding: 0 0 6px; list-style: none}
+#dodd :is(.reference, .references) a {display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 5px}
+#dodd :is(.reference, .references) a:hover {text-decoration-color: currentColor}
+#dodd .example-details:has(+ .reference) {margin-top: 6px}
+#dodd .product-shots {margin-top: 28px}
 
 @media (prefers-reduced-motion: reduce) {
-  #dodd .graph-signal { display: none; }
+  #dodd .graph-signal {display: none}
 }
-
-@container (max-width: 950px) {
-  #dodd .docs-gallery .bound { width: calc(100% - 52px); }
+@container (max-width: 960px) {
+  #dodd .docs-layout {grid-template-columns: 1fr; gap: 0}
+  #dodd .docs-nav {position: static; max-height: none; padding-block: 24px 8px}
+  #dodd .docs-nav > ul {display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px 24px}
+  #dodd .docs-nav > ul > li + li {margin-top: 0}
+  #dodd .docs-nav li li a {padding-block: 9px}
+  #dodd .docs-nav p {margin-top: 10px}
+  #dodd .gallery-hero {padding-block: 48px 32px}
 }
-
 @container (max-width: 700px) {
-  #dodd .docs-gallery .bound { width: calc(100% - 32px); }
-  #dodd .gallery-hero { grid-template-columns: minmax(0, 1fr); gap: 12px; min-height: auto; padding-block: 42px 28px; }
-  #dodd .gallery-hero p { font-size: 16px; margin: 14px 0 8px; }
-  #dodd .card-grid { grid-template-columns: 1fr; }
-  #dodd .example-card { padding: 12px; }
-  #dodd .example-card.wide-example { display: flex; align-items: stretch; }
-  #dodd .motion-figure :is(figcaption, .diagram-outline) { padding-inline: 12px; }
-  #dodd .graph:not(:empty) + .diagram-outline { padding: 0; }
+  #dodd :is(.gallery-hero, .example-head) {grid-template-columns: 1fr}
+  #dodd .card-grid {gap: 52px}
+  #dodd .gallery-groups > section + section {margin-top: 52px}
+  #dodd .motion-figure :is(figcaption, .diagram-outline) {padding-inline: 14px}
+  #dodd .graph:not(:empty) + .diagram-outline {padding: 0}
 }

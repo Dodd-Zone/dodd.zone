@@ -26,7 +26,6 @@
   <div class="bound top">
     <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/#workflow" class="wide">How it works</a>
       <a href="/docs/">Docs</a><a href="/changelog/" aria-current="page">Changelog</a>
       <a href="/download/">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -43,18 +42,37 @@
       <ul class="topic-chips" aria-label="Topics" role="list">
         <li data-topic-chip="core">Core</li>
         <li data-topic-chip="install">Installation</li>
-        <li class="version-chip">v0.62.0 to v0.62.1</li>
       </ul>
-      <dl class="release-stats" aria-label="Changes in v0.62.1">
-        <div><dt>Added</dt><dd>0</dd></div>
-        <div><dt>Changed</dt><dd>1</dd></div>
-        <div><dt>Fixed</dt><dd>0</dd></div>
-      </dl>
-      <section class="release-section install" aria-labelledby="install-changes">
-        <h2 id="install-changes">Installation</h2>
-        <p><strong>Other release files still publish.</strong> When the macOS build fails or gets no GitHub runner, the release files are published without it. There are no upgrade steps.</p>
-        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.62.1" target="_blank" rel="noopener noreferrer">Full v0.62.1 release on GitHub</a>
+      <aside class="release-facts">
+        <dl class="release-stats" aria-label="Changes in v0.62.1">
+          <div class="changed"><dt>Changed</dt><dd>1</dd></div>
+        </dl>
+        <nav class="release-jump" aria-label="On this page">
+          <a href="#steps">What you need to do</a>
+          <a href="#changes">What changed</a>
+        </nav>
+      </aside>
+      <section class="release-section todo-section" aria-labelledby="steps">
+        <h2 id="steps">What you need to do</h2>
+        <p class="nothing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Nothing. This release needs no extra steps.</p>
       </section>
+      <section class="release-section" aria-labelledby="changes">
+        <h2 id="changes">What changed</h2>
+        <ul class="changes">
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>A missing macOS build no longer stops a release</h3>
+              <p>The macOS files can be added to the release later. Until then, a Mac finds no download for that version.</p>
+              <dl class="was"><div><dt>Before</dt><dd>Version 0.62.0 got no files at all, because GitHub had no free Mac to build on.</dd></div><div class="now"><dt>Now</dt><dd>Windows and Linux files are published in any case.</dd></div></dl>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <div class="release-links">
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/v0.62.1/changelog/0.62.1.md" target="_blank" rel="noopener noreferrer">Full technical notes</a>
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.62.1" target="_blank" rel="noopener noreferrer">Release files on GitHub</a>
+      </div>
       <nav class="release-pagination" aria-label="More releases">
         <a class="btn link-button" href="/changelog/">All releases</a>
         <a class="btn link-button" href="/changelog/v0.62.0/">Previous · v0.62.0</a>
@@ -75,5 +93,6 @@
 </footer>
 </div>
 
+<script defer src="/install.js"></script>
 </body>
 </html>

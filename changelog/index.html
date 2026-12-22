@@ -26,7 +26,6 @@
   <div class="bound top">
     <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/#workflow" class="wide">How it works</a>
       <a href="/docs/">Docs</a><a href="/changelog/" aria-current="page">Changelog</a>
       <a href="/download/">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -36,20 +35,28 @@
 <main id="main" tabindex="-1">
   <div class="bound changelog-layout">
     <section class="changelog-lead" aria-labelledby="changelog-title">
-      <p class="changelog-kicker">Dōdd releases</p>
-      <h1 id="changelog-title">Changelog</h1>
-      <p>See what changed in each release and find the full notes and upgrade instructions.</p>
-      <div class="changelog-links">
-        <a class="btn link-button" href="https://github.com/Dodd-Zone/dodd/releases.atom" target="_blank" rel="noopener noreferrer">Release feed</a>
-        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases" target="_blank" rel="noopener noreferrer">GitHub releases</a>
+      <div class="changelog-copy">
+        <h1 class="page-title" id="changelog-title">Changelog</h1>
+        <p class="page-lede">9 releases with 109 changes since the first public version. Open one for its notes and upgrade steps.</p>
+        <div class="changelog-links">
+          <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases" target="_blank" rel="noopener noreferrer">GitHub releases</a>
+          <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases.atom" target="_blank" rel="noopener noreferrer">Release feed</a>
+        </div>
       </div>
-      <div class="release-totals">
-        <h2 class="changelog-kicker" id="totals-title">Public core releases</h2>
-        <dl class="release-stats" aria-labelledby="totals-title">
-          <div><dt>Releases</dt><dd>9</dd></div>
-          <div><dt>Changes</dt><dd>109</dd></div>
-        </dl>
-      </div>
+      <figure class="release-chart">
+        <ol aria-label="Changes in each release">
+        <li><a href="#v0-60-0" style="--i:0" aria-label="v0.60.0, 7 changes"><span class="chart-count">7</span><span class="chart-stack" style="--share:0.226"><i class="changed" style="--n:4"></i><i class="fixed" style="--n:1"></i><i class="security" style="--n:1"></i><i class="removed" style="--n:1"></i></span><span class="chart-version">0.60.0</span></a></li>
+        <li><a href="#v0-61-0" style="--i:1" aria-label="v0.61.0, 31 changes"><span class="chart-count">31</span><span class="chart-stack" style="--share:1.000"><i class="added" style="--n:6"></i><i class="changed" style="--n:4"></i><i class="fixed" style="--n:21"></i></span><span class="chart-version">0.61.0</span></a></li>
+        <li><a href="#v0-61-1" style="--i:2" aria-label="v0.61.1, 3 changes"><span class="chart-count">3</span><span class="chart-stack" style="--share:0.097"><i class="added" style="--n:1"></i><i class="changed" style="--n:1"></i><i class="fixed" style="--n:1"></i></span><span class="chart-version">0.61.1</span></a></li>
+        <li><a href="#v0-61-2" style="--i:3" aria-label="v0.61.2, 4 changes"><span class="chart-count">4</span><span class="chart-stack" style="--share:0.129"><i class="changed" style="--n:2"></i><i class="fixed" style="--n:2"></i></span><span class="chart-version">0.61.2</span></a></li>
+        <li><a href="#v0-62-0" style="--i:4" aria-label="v0.62.0, 10 changes"><span class="chart-count">10</span><span class="chart-stack" style="--share:0.323"><i class="added" style="--n:2"></i><i class="changed" style="--n:4"></i><i class="fixed" style="--n:4"></i></span><span class="chart-version">0.62.0</span></a></li>
+        <li><a href="#v0-62-1" style="--i:5" aria-label="v0.62.1, 1 change"><span class="chart-count">1</span><span class="chart-stack" style="--share:0.032"><i class="changed" style="--n:1"></i></span><span class="chart-version">0.62.1</span></a></li>
+        <li><a href="#v0-63-0" style="--i:6" aria-label="v0.63.0, 12 changes"><span class="chart-count">12</span><span class="chart-stack" style="--share:0.387"><i class="added" style="--n:5"></i><i class="changed" style="--n:4"></i><i class="fixed" style="--n:3"></i></span><span class="chart-version">0.63.0</span></a></li>
+        <li><a href="#v0-64-0" style="--i:7" aria-label="v0.64.0, 19 changes"><span class="chart-count">19</span><span class="chart-stack" style="--share:0.613"><i class="added" style="--n:5"></i><i class="changed" style="--n:9"></i><i class="fixed" style="--n:5"></i></span><span class="chart-version">0.64.0</span></a></li>
+        <li><a href="#v0-64-1" style="--i:8" aria-label="v0.64.1, 22 changes"><span class="chart-count">22</span><span class="chart-stack" style="--share:0.710"><i class="added" style="--n:2"></i><i class="changed" style="--n:3"></i><i class="fixed" style="--n:10"></i><i class="security" style="--n:7"></i></span><span class="chart-version">0.64.1</span></a></li>
+        </ol>
+        <figcaption><span class="added">Added</span><span class="changed">Changed</span><span class="fixed">Fixed</span><span class="security">Security</span><span class="removed">Removed</span></figcaption>
+      </figure>
       <div class="release-filters" role="group" aria-label="Filter releases by topic" hidden>
         <button type="button" data-topic="all" aria-pressed="true">All releases (9)</button>
         <button type="button" data-topic="core" data-topic-chip="core" aria-pressed="false">Core (9)</button>
@@ -70,7 +77,8 @@
             <ul class="topic-chips" aria-label="Topics" role="list">
               <li data-topic-chip="core">Core</li>
             </ul>
-            <p class="release-count"><strong>22</strong> changes</p>
+            <div class="release-bar" aria-hidden="true"><i class="added" style="--n:2"></i><i class="changed" style="--n:3"></i><i class="fixed" style="--n:10"></i><i class="security" style="--n:7"></i></div>
+            <p class="release-count"><strong>22</strong> changes <span>2 added, 3 changed, 10 fixed, 7 security</span></p>
           </article>
         </li>
         <li class="release-entry" id="v0-64-0" data-topics="core install packs">
@@ -83,7 +91,8 @@
               <li data-topic-chip="install">Installation</li>
               <li data-topic-chip="packs">Packs</li>
             </ul>
-            <p class="release-count"><strong>19</strong> changes</p>
+            <div class="release-bar" aria-hidden="true"><i class="added" style="--n:5"></i><i class="changed" style="--n:9"></i><i class="fixed" style="--n:5"></i></div>
+            <p class="release-count"><strong>19</strong> changes <span>5 added, 9 changed, 5 fixed</span></p>
           </article>
         </li>
         <li class="release-entry" id="v0-63-0" data-topics="core">
@@ -94,7 +103,8 @@
             <ul class="topic-chips" aria-label="Topics" role="list">
               <li data-topic-chip="core">Core</li>
             </ul>
-            <p class="release-count"><strong>12</strong> changes</p>
+            <div class="release-bar" aria-hidden="true"><i class="added" style="--n:5"></i><i class="changed" style="--n:4"></i><i class="fixed" style="--n:3"></i></div>
+            <p class="release-count"><strong>12</strong> changes <span>5 added, 4 changed, 3 fixed</span></p>
           </article>
         </li>
         <li class="release-entry" id="v0-62-1" data-topics="core install">
@@ -106,7 +116,8 @@
               <li data-topic-chip="core">Core</li>
               <li data-topic-chip="install">Installation</li>
             </ul>
-            <p class="release-count"><strong>1</strong> change</p>
+            <div class="release-bar" aria-hidden="true"><i class="changed" style="--n:1"></i></div>
+            <p class="release-count"><strong>1</strong> change <span>1 changed</span></p>
           </article>
         </li>
         <li class="release-entry" id="v0-62-0" data-topics="core packs">
@@ -118,7 +129,8 @@
               <li data-topic-chip="core">Core</li>
               <li data-topic-chip="packs">Packs</li>
             </ul>
-            <p class="release-count"><strong>10</strong> changes</p>
+            <div class="release-bar" aria-hidden="true"><i class="added" style="--n:2"></i><i class="changed" style="--n:4"></i><i class="fixed" style="--n:4"></i></div>
+            <p class="release-count"><strong>10</strong> changes <span>2 added, 4 changed, 4 fixed</span></p>
           </article>
         </li>
         <li class="release-entry" id="v0-61-2" data-topics="core">
@@ -129,7 +141,8 @@
             <ul class="topic-chips" aria-label="Topics" role="list">
               <li data-topic-chip="core">Core</li>
             </ul>
-            <p class="release-count"><strong>4</strong> changes</p>
+            <div class="release-bar" aria-hidden="true"><i class="changed" style="--n:2"></i><i class="fixed" style="--n:2"></i></div>
+            <p class="release-count"><strong>4</strong> changes <span>2 changed, 2 fixed</span></p>
           </article>
         </li>
         <li class="release-entry" id="v0-61-1" data-topics="core install">
@@ -141,7 +154,8 @@
               <li data-topic-chip="core">Core</li>
               <li data-topic-chip="install">Installation</li>
             </ul>
-            <p class="release-count"><strong>3</strong> changes</p>
+            <div class="release-bar" aria-hidden="true"><i class="added" style="--n:1"></i><i class="changed" style="--n:1"></i><i class="fixed" style="--n:1"></i></div>
+            <p class="release-count"><strong>3</strong> changes <span>1 added, 1 changed, 1 fixed</span></p>
           </article>
         </li>
         <li class="release-entry" id="v0-61-0" data-topics="core install dashboard">
@@ -154,7 +168,8 @@
               <li data-topic-chip="install">Installation</li>
               <li data-topic-chip="dashboard">Dashboard</li>
             </ul>
-            <p class="release-count"><strong>31</strong> changes · <strong>3</strong> platform builds</p>
+            <div class="release-bar" aria-hidden="true"><i class="added" style="--n:6"></i><i class="changed" style="--n:4"></i><i class="fixed" style="--n:21"></i></div>
+            <p class="release-count"><strong>31</strong> changes · <strong>3</strong> platform builds <span>6 added, 4 changed, 21 fixed</span></p>
           </article>
         </li>
         <li class="release-entry" id="v0-60-0" data-topics="core packs">
@@ -166,7 +181,8 @@
               <li data-topic-chip="core">Core</li>
               <li data-topic-chip="packs">Packs</li>
             </ul>
-            <p class="release-count"><strong>7</strong> changes · <strong>5</strong> public packs</p>
+            <div class="release-bar" aria-hidden="true"><i class="changed" style="--n:4"></i><i class="fixed" style="--n:1"></i><i class="security" style="--n:1"></i><i class="removed" style="--n:1"></i></div>
+            <p class="release-count"><strong>7</strong> changes · <strong>5</strong> public packs <span>4 changed, 1 fixed, 1 security, 1 removed</span></p>
           </article>
         </li>
       </ol>

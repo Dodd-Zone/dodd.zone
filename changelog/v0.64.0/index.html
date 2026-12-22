@@ -26,7 +26,6 @@
   <div class="bound top">
     <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/#workflow" class="wide">How it works</a>
       <a href="/docs/">Docs</a><a href="/changelog/" aria-current="page">Changelog</a>
       <a href="/download/">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -44,31 +43,102 @@
         <li data-topic-chip="core">Core</li>
         <li data-topic-chip="install">Installation</li>
         <li data-topic-chip="packs">Packs</li>
-        <li class="version-chip">v0.63.0 to v0.64.0</li>
       </ul>
-      <dl class="release-stats" aria-label="Changes in v0.64.0">
-        <div><dt>Added</dt><dd>5</dd></div>
-        <div><dt>Changed</dt><dd>9</dd></div>
-        <div><dt>Fixed</dt><dd>5</dd></div>
-      </dl>
-      <section class="release-section install" aria-labelledby="install-changes">
-        <h2 id="install-changes">Installation</h2>
-        <p><strong>Source installs use pnpm 10.</strong> They use pnpm 10.33.2 and share the pnpm 10 store across worktrees. Before upgrading, stop processes using the source checkout and check that <code>pnpm --version</code> reports <code>10.33.2</code> in the updated checkout.</p>
-        <p><strong>Verify the upgrade.</strong> Run <code>pnpm install --frozen-lockfile</code> and <code>node ops/scripts/ensure-native.mjs</code>. Keep the previous store for checkouts that still use pnpm 9.</p>
+      <aside class="release-facts">
+        <dl class="release-stats" aria-label="Changes in v0.64.0">
+          <div class="added"><dt>Added</dt><dd>5</dd></div>
+          <div class="changed"><dt>Changed</dt><dd>9</dd></div>
+          <div class="fixed"><dt>Fixed</dt><dd>5</dd></div>
+        </dl>
+        <nav class="release-jump" aria-label="On this page">
+          <a href="#steps">What you need to do</a>
+          <a href="#changes">What changed</a>
+          <a href="#also">Also in this release</a>
+        </nav>
+      </aside>
+      <section class="release-section todo-section" aria-labelledby="steps">
+        <h2 id="steps">What you need to do</h2>
+        <ol class="release-steps">
+          <li>
+            <span class="when">Before you update</span>
+            <div>
+              <p>Only for installs from source: stop everything that uses the checkout, then check that pnpm reports 10.33.2 there.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>pnpm --version</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">Check the result</span>
+            <div>
+              <p>Only for installs from source: install the packages and the native parts.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>pnpm install --frozen-lockfile
+node ops/scripts/ensure-native.mjs</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">If you want</span>
+            <div>
+              <p>Keep the old pnpm store if another checkout still uses pnpm 9.</p>
+            </div>
+          </li>
+        </ol>
       </section>
-      <section class="release-section core" aria-labelledby="core-changes">
-        <h2 id="core-changes">Core</h2>
-        <p><strong>Recovery and cleanup.</strong> Recovery now recognizes an exited updater, and scratch cleanup is safer on mounted volumes. Selected paths are checked for links and junctions.</p>
+      <section class="release-section" aria-labelledby="changes">
+        <h2 id="changes">What changed</h2>
+        <ul class="changes">
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Source installs move to pnpm 10</h3>
+              <p>They use pnpm 10.33.2, and all worktrees share one package store. An update checks the pnpm version before it changes anything. Installs made with <code>npx</code> need no pnpm.</p>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Content commits check for links</h3>
+              <p>The scheduled commit works on a private copy of the selected files and checks their paths for links again before it commits. It never undoes a commit that was made in the meantime.</p>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Recovery notices that an updater has ended</h3>
+              <p>After an interrupted update, recovery checks that the recorded updater really still exists, even if a list of running programs names it.</p>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Scratch cleanup is safer on mounted drives</h3>
+              <p>It leaves system folders and folders it cannot fully read alone, says why, and goes on with the rest.</p>
+            </div>
+          </li>
+        </ul>
       </section>
-      <section class="release-section" aria-labelledby="pack-changes">
-        <h2 id="pack-changes">Packs</h2>
-        <p><strong>Official pack releases.</strong> Preview official pack compatibility, prepare compatibility pull requests and publish reviewed official packs.</p>
+      <section class="release-section" aria-labelledby="also">
+        <h2 id="also">Also in this release</h2>
+        <ul class="changes small">
+          <li class="change added"><span class="kind">Added</span><p>Pack maintainers can preview which core versions the official packs support.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>A tool prepares the pull requests that update those version ranges.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>Reviewed official packs can be published with an annotated Git tag.</p></li>
+          <li class="change added"><span class="kind">Added</span><p><code>ci-local --changed</code> runs only the checks that fit your changed files.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>The tool that checks the evidence in a pull request is now part of the core.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Our checks run on Node.js 26. The oldest supported version is still 24.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The list that maps files to checks is now a data file.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A change to that list, or to the tools that read it, runs every check.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The rules for how strict a review must be are in the same file.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A new link, submodule or file mode runs every check.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p><code>ci-local --changed</code> reads the file list from the base branch, so a change cannot narrow its own checks.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A review pass now works out the review level by itself and needs checked evidence.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The merge queue confirms the heavy checks when every group was required.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A protected file is recognised even if its path is written in another way.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A stalled release test now fails with the name of the command.</p></li>
+        </ul>
       </section>
-      <section class="release-section" aria-labelledby="contributor-changes">
-        <h2 id="contributor-changes">Contributing</h2>
-        <p><strong>Local and hosted checks.</strong> <code>ci-local --changed</code> runs checks selected by the changed paths, and CI uses Node 26 by default.</p>
-        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.64.0" target="_blank" rel="noopener noreferrer">Full v0.64.0 release on GitHub</a>
-      </section>
+      <div class="release-links">
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/v0.64.0/changelog/0.64.0.md" target="_blank" rel="noopener noreferrer">Full technical notes</a>
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.64.0" target="_blank" rel="noopener noreferrer">Release files on GitHub</a>
+      </div>
       <nav class="release-pagination" aria-label="More releases">
         <a class="btn link-button" href="/changelog/">All releases</a>
         <a class="btn link-button" href="/changelog/v0.63.0/">Previous · v0.63.0</a>
@@ -89,5 +159,6 @@
 </footer>
 </div>
 
+<script defer src="/install.js"></script>
 </body>
 </html>
