@@ -113,7 +113,8 @@ const galleryChapters = [
 
 const ns = "http://www.w3.org/2000/svg";
 const icons = {
-  mark: '<path d="M7 3h10"/><circle cx="12" cy="14" r="7"/>',
+  // The primary logo on its 96 grid, in its own colours: a platinum ring with a green bar.
+  mark: '<g transform="translate(-2.4 -2.1) scale(.3)" stroke-linecap="square"><circle cx="48" cy="54" r="25" stroke="#DFEAE8" stroke-width="10"/><path d="M35.5 14H60.5" stroke="#42DDA0" stroke-width="8"/></g>',
   terminal: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 8 3 3-3 3m6 0h4"/>',
   search: '<circle cx="10" cy="10" r="5"/><path d="m14 14 5 5"/>',
   branch: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10m0-3c0-4 12-1 12-5"/>',
