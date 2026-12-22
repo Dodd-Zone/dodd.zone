@@ -26,7 +26,6 @@
   <div class="bound top">
     <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/#workflow" class="wide">How it works</a>
       <a href="/docs/" aria-current="page">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -36,25 +35,28 @@
 <main class="docs-gallery" id="main" tabindex="-1">
 
 <section class="gallery-hero bound">
-  <div class="headcopy">
-    <span class="eyebrow"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg> Visual guide</span>
-    <h1>Work across projects with Dōdd.</h1>
-    <p>See how a coding agent finds a project, how you review work, and what the next session picks up.</p>
-    <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/tree/main/docs" target="_blank" rel="noopener noreferrer">Browse the reference on GitHub</a>
-  </div>
-  <nav class="hero-collection-nav" aria-label="Example groups">
-    <a href="#group-0" class="link-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10"/></svg><span><strong>Plan the work</strong><small>Context, captured requests and parallel changes</small></span></a>
-    <a href="#group-1" class="link-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span><strong>Review and resume</strong><small>Handoffs, approvals and the dashboard</small></span></a>
-    <a href="#group-2" class="link-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span><strong>Run the workspace</strong><small>Optional packs, jobs and maintenance</small></span></a>
-  </nav>
+  <h1 class="page-title">See how Dōdd works.</h1>
+  <p class="page-lede">Eight examples from normal work: how an agent finds a project, how you review what it did, and what the next session picks up.</p>
 </section>
-<div class="bound gallery-groups">
+<div class="bound docs-layout">
+<nav class="docs-nav" aria-label="Examples">
+  <ul>
+    <li><a class="docs-group" href="#group-0">Plan the work</a>
+      <ul><li><a href="#first">Project context</a></li><li><a href="#roadmaps">Tasks and roadmaps</a></li><li><a href="#parallel">Parallel Git work</a></li></ul></li>
+    <li><a class="docs-group" href="#group-1">Review and resume</a>
+      <ul><li><a href="#handoffs">Handoffs</a></li><li><a href="#lessons">Lessons and approvals</a></li><li><a href="#read">Dashboard and reports</a></li></ul></li>
+    <li><a class="docs-group" href="#group-2">Run the workspace</a>
+      <ul><li><a href="#packs">Optional packs</a></li><li><a href="#operate">Jobs and updates</a></li></ul></li>
+  </ul>
+  <p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/tree/main/docs" target="_blank" rel="noopener noreferrer">Reference on GitHub</a></p>
+  <button type="button" class="textbtn docs-still" hidden>Pause motion</button>
+</nav>
+<div class="gallery-groups">
 <section id="group-0" aria-labelledby="group-head-0">
   <h2 class="group-head" id="group-head-0">Plan the work</h2>
   <div class="card-grid">
 <article class="example-card" id="first">
   <header class="example-head">
-    <span class="mono category">Project context</span>
     <h3 id="context">Start with the right project</h3>
     <p>Name a project from a new agent session. Dōdd can resolve registered context and approved sources. Your agent still checks the repository it will work in.</p>
   </header>
@@ -80,7 +82,6 @@
  </article>
 <article class="example-card" id="roadmaps">
   <header class="example-head">
-    <span class="mono category">Tasks and roadmaps</span>
     <h3 id="plan">Turn an inbox note into work</h3>
     <p>Capture a request, decide what needs action, and connect the resulting task to the project’s mission and roadmap. The next session can read the reason for the work alongside the task.</p>
   </header>
@@ -105,7 +106,6 @@
  </article>
 <article class="example-card wide-example" id="parallel">
   <header class="example-head">
-    <span class="mono category">Parallel Git work</span>
     <h3>Review changes across worktrees</h3>
     <p>Give each agent a scoped task and a separate worktree. Collect the checks on the linked work before deciding what to merge or verify next.</p>
   </header>
@@ -135,7 +135,6 @@
   <div class="card-grid">
 <article class="example-card" id="handoffs">
   <header class="example-head">
-    <span class="mono category">Session continuity</span>
     <h3 id="handoff">Resume from a checked result</h3>
     <p>Link the session to the task and save what changed, what passed and what remains open. A later session reads the handoff and verifies the current state before acting.</p>
   </header>
@@ -159,7 +158,6 @@
  </article>
 <article class="example-card" id="lessons">
   <header class="example-head">
-    <span class="mono category">Learning and approvals</span>
     <h3 id="review">Review what carries forward</h3>
     <p>Review lessons, proposed edits and improvements through their own paths. Keep an approved reminder for a matching prompt, apply a reviewed knowledge diff, or decide which improvement deserves its own task.</p>
   </header>
@@ -186,7 +184,6 @@
  </article>
 <article class="example-card wide-example" id="read">
   <header class="example-head">
-    <span class="mono category">Dashboard and project reports</span>
     <h3>Find work without asking for a recap</h3>
     <p>Check Today for decisions and due work, search the Library for context, or use Activity and Sessions to trace what happened. A project can also have an HTML report that reads like a briefing.</p>
   </header>
@@ -229,7 +226,6 @@
   <div class="card-grid">
 <article class="example-card" id="packs">
   <header class="example-head">
-    <span class="mono category">Optional packs</span>
     <h3 id="extend">Add the integrations you need</h3>
     <p>Pick compatible packs for the workspace. They contribute specific tools, views or jobs. Start with the host, then connect the systems you use.</p>
   </header>
@@ -254,7 +250,6 @@
  </article>
 <article class="example-card" id="operate">
   <header class="example-head">
-    <span class="mono category">Runtime and maintenance</span>
     <h3>Check jobs and keep the workspace current</h3>
     <p>Inspect enabled jobs and their run results. Use Doctor to check the install. Keep backups, and verify the release before changing versions on an artifact-based installation.</p>
   </header>
@@ -280,6 +275,7 @@
  </article>
   </div>
 </section>
+</div>
 </div>
 </main>
 <footer>

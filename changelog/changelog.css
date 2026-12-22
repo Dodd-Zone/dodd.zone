@@ -1,137 +1,140 @@
-#dodd .changelog-layout {
-  display: grid;
-  gap: 48px;
-  padding-block: clamp(48px, 7vw, 88px) 80px;
-}
+/* Changelog list and release pages */
+#dodd .changelog-layout {padding-block: 72px 48px}
+#dodd .changelog-lead {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 40px 72px; border-bottom: 1px solid var(--line); padding-bottom: 24px}
+#dodd .changelog-links {display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 14px}
 
-#dodd .changelog-lead, #dodd .release-detail { display: grid; gap: 20px; align-content: start; }
-#dodd .changelog-kicker, #dodd .release-month, #dodd .post-date, #dodd .release-detail .version-line {
-  color: var(--fg-3);
-  font: 500 12px/1.4 var(--font-mono);
-  letter-spacing: .1em;
-  text-transform: uppercase;
+/* One bar per release: a small picture of how much changed */
+#dodd :is(.added, .changed, .fixed, .removed, .security, .known) {--kind: var(--accent)}
+#dodd .changed {--kind: #dfeae8}
+#dodd .fixed {--kind: var(--running)}
+#dodd .security {--kind: var(--warn)}
+#dodd .removed {--kind: var(--fg-3)}
+#dodd .known {--kind: var(--failed)}
+#dodd .release-chart ol {display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; padding: 0; border-bottom: 1px solid var(--line-strong); list-style: none}
+#dodd .release-chart a {--tall: 150px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; height: calc(var(--tall) + 60px); color: var(--fg-2); font: 500 13px/20px var(--font-mono)}
+#dodd .release-chart a:hover {color: var(--fg); text-decoration: none}
+#dodd .chart-stack {display: flex; flex-direction: column-reverse; gap: 2px; width: 100%; max-width: 44px; height: calc(var(--share) * var(--tall)); transform-origin: 50% 100%}
+#dodd .chart-stack i {flex: var(--n) 0 0; min-height: 3px; background: var(--kind)}
+#dodd .release-chart a:hover i {filter: brightness(1.15)}
+#dodd .release-chart figcaption {display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; color: var(--fg-2); font-size: 14px}
+#dodd .release-chart figcaption span::before {content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px; background: var(--kind)}
+@media (prefers-reduced-motion: no-preference) {
+  #dodd .chart-stack {animation: chart-grow .7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--delay, 0) * 1ms)}
+  #dodd .release-chart li a {--delay: calc(var(--i) * 70)}
 }
-#dodd .changelog-lead h1, #dodd .release-detail h1 {
-  font-size: clamp(36px, 5vw, 52px);
-  line-height: 1.08;
-  text-wrap: initial;
-}
-#dodd .changelog-lead > p:not(.changelog-kicker), #dodd .release-summary {
-  max-width: 62ch;
-  font-size: clamp(16px, 1.65vw, 20px);
-  line-height: 1.55;
-}
-#dodd .changelog-links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
-#dodd .changelog-links .link, #dodd .release-detail .link { text-decoration: underline; text-underline-offset: 4px; }
+@keyframes chart-grow {from {transform: scaleY(0)}}
 
-#dodd .release-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-#dodd .release-totals .release-stats { margin-top: 10px; }
-#dodd .release-stats > div { padding: 12px 15px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-1); }
-#dodd .release-stats dd { color: var(--fg); font: 600 24px/1.25 var(--font-display); }
-#dodd .release-stats dt { color: var(--fg-2); font-size: 13px; margin-top: 4px; }
-#dodd .release-stats > div { display: flex; flex-direction: column-reverse; }
+#dodd .release-filters {display: flex; flex-wrap: wrap; gap: 4px 24px; grid-column: 1/-1}
+#dodd .release-filters button {min-height: 44px; border-bottom: 2px solid transparent; color: var(--fg-2); font-size: 15px}
+#dodd .release-filters button:hover {color: var(--fg)}
+#dodd .release-filters button[aria-pressed="true"] {border-color: var(--accent); color: var(--fg)}
+#dodd .release-status {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
 
-#dodd .release-filters, #dodd .topic-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-#dodd .release-filters button, #dodd .topic-chips li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  font: 500 13px/1.25 var(--font-mono);
+#dodd .release-month {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)}
+#dodd .release-feed {position: relative; padding-top: 48px}
+#dodd .release-rail {--col: 250px; padding: 0; list-style: none}
+#dodd .release-entry {position: relative; display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 72px; padding-bottom: 56px}
+#dodd .release-entry::before {content: ""; position: absolute; top: 24px; bottom: -24px; left: calc(var(--col) + 28px); width: 2.6px; background: var(--forest)}
+#dodd .release-entry:last-child::before {bottom: 0}
+#dodd .release-entry::after {content: ""; position: absolute; top: 15px; left: calc(var(--col) + 20px); box-sizing: border-box; width: 18px; height: 18px; border: 3px solid var(--accent); border-radius: 50%; background: var(--surface-0); pointer-events: none}
+#dodd .release-entry.latest::after {background: var(--accent)}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The line turns green as you read down it. */
+    #dodd .release-entry::before {background: linear-gradient(var(--accent), var(--accent)) no-repeat var(--line); background-size: 100% 100%; animation: rail-fill linear both; animation-timeline: view(); animation-range: entry 60% exit 20%}
+  }
 }
-#dodd .release-filters button { min-height: 44px; padding: 7px 13px; color: var(--fg-2); }
-#dodd .release-filters button:hover { color: var(--fg); }
-#dodd .release-filters button[aria-pressed="true"] { background: var(--fg); color: var(--surface-0); border-color: var(--fg); }
-#dodd .release-filters button[aria-pressed="true"]:focus-visible { outline-color: var(--surface-0); }
-#dodd .topic-chips { padding: 0; list-style: none; }
-#dodd .topic-chips li { padding: 5px 9px; background: var(--surface-1); }
-#dodd .topic-chips .version-chip { color: var(--accent); background: var(--ok-weak); border-color: var(--forest); }
-#dodd [data-topic-chip]::before, #dodd .release-section h2::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  flex: 0 0 8px;
-  border-radius: 50%;
-  background: var(--fg-3);
-}
-#dodd [data-topic-chip="core"]::before, #dodd .release-section.core h2::before { background: var(--accent); }
-#dodd [data-topic-chip="install"]::before, #dodd .release-section.install h2::before { background: var(--fg); }
-#dodd .release-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes rail-fill {from {background-size: 100% 0} to {background-size: 100% 100%}}
+#dodd .post-date {display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: flex-end; gap: 4px; color: var(--fg-3); font-size: 15px}
+#dodd .post-date span {color: var(--fg); font: 600 44px/48px var(--font-display); letter-spacing: -.045em}
+#dodd .release-post {display: grid; gap: 12px; align-content: start; max-width: 740px; padding-top: 7px}
+#dodd .release-post h3 {font-size: clamp(23px, 2.5cqw, 32px); line-height: 1.12; letter-spacing: -.03em}
+#dodd .release-post h3 a::after {content: ""; position: absolute; inset: -14px 0 30px 0; border-radius: 8px}
+#dodd .release-post h3 a:focus-visible {outline: none}
+#dodd .release-post h3 a:focus-visible::after {outline: 2px solid var(--accent); outline-offset: 2px}
+#dodd .release-post > p:first-of-type {font-size: 17px}
+#dodd .release-post .topic-chips {display: none}
+#dodd .release-bar {display: flex; gap: 3px; height: 8px; margin-top: 6px}
+#dodd .release-bar i {width: calc(var(--n) * 2.7%); background: var(--kind)}
+#dodd .release-post .release-count {color: var(--fg-2); font-size: 15px}
+#dodd .release-count strong {color: var(--fg)}
+#dodd .release-count span {margin-left: 10px; color: var(--fg-3)}
 
-#dodd .release-month { padding: 0 0 20px 28px; }
-#dodd .release-rail { list-style: none; padding: 0; }
-#dodd .release-entry {
-  position: relative;
-  display: grid;
-  padding: 0 0 40px 28px;
-  scroll-margin-top: 20px;
-}
-#dodd .release-entry::before {
-  content: "";
-  position: absolute;
-  left: 4px;
-  top: 10px;
-  bottom: 0;
-  width: 1px;
-  background: var(--line-strong);
-}
-#dodd .release-entry::after {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 0;
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  background: var(--surface-0);
-  box-shadow: 0 0 0 5px var(--surface-0);
-  pointer-events: none;
-}
-#dodd .release-entry.latest::after { background: var(--accent); }
-#dodd .release-entry .post-date { margin-bottom: 14px; }
-#dodd .post-date span::before { content: " · "; }
-#dodd .release-post { display: grid; gap: 10px; align-content: start; }
-#dodd .release-post h3 { font-size: clamp(20px, 2.4vw, 30px); line-height: 1.15; text-wrap: initial; }
-#dodd .release-post h3 a::after {
-  content: "";
-  position: absolute;
-  inset: -8px -5px 24px 20px;
-  border-radius: 8px;
-}
-#dodd .release-post h3 a:focus-visible { outline: none; }
-#dodd .release-post h3 a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
-#dodd .release-post > p:not(.release-count) { color: var(--fg-2); font-size: 15.5px; line-height: 1.6; max-width: 62ch; }
-#dodd .release-post .release-count { color: var(--fg-2); font: 400 13px/1.6 var(--font-mono); }
-#dodd .release-count strong { color: var(--fg); font-weight: 600; }
+/* One release: the notes, with the facts beside them */
+#dodd .release-page {padding-block: 40px 48px}
+#dodd .release-detail {display: grid; grid-template-columns: minmax(0, 1fr) 250px; column-gap: 88px; align-items: start}
+#dodd .release-detail > * {grid-column: 1; max-width: 740px}
+#dodd .release-crumbs {display: flex; align-items: center; gap: 8px; color: var(--fg-2); font-size: 15px}
+#dodd .release-crumbs a {display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 5px}
+#dodd .release-detail .version-line {margin-top: 22px; color: var(--accent); font: 600 22px/30px var(--font-display); letter-spacing: -.02em}
+#dodd .release-detail h1 {margin-top: 8px; font-size: clamp(36px, 5cqw, 64px); line-height: 1.03}
+#dodd .release-summary {margin-top: 22px; font-size: 19px; line-height: 1.5}
+#dodd .topic-chips {display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 18px; padding: 0; color: var(--fg-2); font-size: 15px; list-style: none}
+#dodd .release-facts {position: sticky; top: calc(var(--top) + 32px); grid-column: 2; grid-row: 1 / span 12; margin-top: 66px}
+#dodd .release-stats > div {display: flex; justify-content: space-between; align-items: baseline; padding-block: 10px; border-top: 1px solid var(--line)}
+#dodd .release-stats dt {color: var(--fg-2)}
+#dodd .release-stats dt::before {content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; background: var(--kind)}
+#dodd .release-stats dd {font: 600 30px/36px var(--font-display); letter-spacing: -.03em}
+#dodd .release-jump {display: grid; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line)}
+#dodd .release-jump a {padding-block: 7px; color: var(--fg-2)}
+#dodd .release-jump a:hover {color: var(--fg)}
+#dodd .release-section {margin-top: 52px}
+#dodd .release-section h2 {font-size: 34px; line-height: 40px; letter-spacing: -.035em}
+#dodd .release-section code:not(.cmd code) {padding: 1px 5px; border-radius: 4px; background: var(--surface-2); color: var(--fg); font-size: .85em; line-height: inherit}
 
-#dodd .release-page { padding-block: clamp(24px, 5vw, 64px) 80px; }
-#dodd .release-detail { max-width: 760px; }
-#dodd .release-detail .version-line { color: var(--accent); }
-#dodd .release-crumbs { display: flex; align-items: center; gap: 8px; color: var(--fg-2); font-size: 13px; }
-#dodd .release-crumbs a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
-#dodd .release-section { display: grid; gap: 15px; margin-top: 16px; max-width: 65ch; }
-#dodd .release-section h2 { display: flex; align-items: center; gap: 12px; font-size: 22px; letter-spacing: -.025em; }
-#dodd .release-section p strong { color: var(--fg); }
-#dodd .release-pagination { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 16px; }
+/* Steps stand apart from the changes, so you see at once what is yours to do */
+#dodd .todo-section {padding: 26px 28px 12px; border: 1px solid var(--forest); border-radius: 10px; background: var(--ok-weak)}
+#dodd .todo-section h2 {font-size: 26px; line-height: 32px}
+#dodd .release-steps {margin-top: 14px; padding: 0; list-style: none}
+#dodd .release-steps li {display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding-block: 14px; border-top: 1px solid var(--forest)}
+#dodd .when {color: var(--accent); font-weight: 600}
+#dodd .release-steps p {color: var(--fg)}
+#dodd .release-steps .cmd {margin: 10px 0 2px}
+#dodd .nothing {display: flex; align-items: center; gap: 12px; margin: 10px 0 14px; color: var(--fg); font-size: 17px}
+#dodd .nothing svg {width: 20px; height: 20px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2.6}
 
-@container (min-width: 640px) {
-  #dodd .changelog-lead { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); column-gap: 32px; }
-  #dodd .changelog-lead > :not(.release-totals) { grid-column: 1; }
-  #dodd .changelog-lead > .release-totals { grid-column: 2; grid-row: 1 / span 4; }
-  #dodd .changelog-lead > .release-filters { grid-column: 1/-1; }
-  #dodd .release-entry { grid-template-columns: 108px minmax(0, 1fr); column-gap: 24px; }
-  #dodd .post-date span { display: block; margin-top: 5px; }
-  #dodd .post-date span::before { content: none; }
-  #dodd .release-post h3 a::after { left: 150px; }
-  #dodd .release-detail .release-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#dodd .changes {margin-top: 20px; padding: 0; list-style: none}
+#dodd .change {display: grid; grid-template-columns: 122px minmax(0, 1fr); gap: 20px; padding-block: 22px; border-top: 1px solid var(--line)}
+#dodd .kind {color: var(--kind); font-weight: 600; white-space: nowrap}
+#dodd .kind::before {content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 9px; background: var(--kind)}
+#dodd .change h3 {font-size: 21px; line-height: 27px; letter-spacing: -.02em}
+#dodd .change div > p {margin-top: 6px; font-size: 16.5px}
+#dodd .was {display: grid; gap: 6px; margin-top: 12px; font-size: 16px}
+#dodd .was div {display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 12px}
+#dodd .was dt {color: var(--fg-3)}
+#dodd .was dd {color: var(--fg-2)}
+#dodd .was .now dt {color: var(--accent)}
+#dodd .was .now dd {color: var(--fg)}
+#dodd .changes.small .change {padding-block: 10px}
+#dodd .changes.small .kind {font-weight: 500}
+#dodd .release-links {display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 28px}
+#dodd .release-pagination {display: flex; flex-wrap: wrap; gap: 8px; margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line)}
+
+@container (max-width: 960px) {
+  #dodd .changelog-layout {padding-top: 48px}
+  #dodd .changelog-lead {grid-template-columns: 1fr; gap: 28px}
+  #dodd .release-rail {--col: 150px}
+  #dodd .release-detail {grid-template-columns: 1fr}
+  #dodd .release-facts {position: static; grid-column: 1; grid-row: auto; width: 100%; max-width: none; margin-top: 26px}
+  #dodd .release-stats {display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 16px}
+  #dodd .release-jump {display: none}
+  #dodd .release-stats > div {flex-direction: column-reverse; justify-content: flex-end}
 }
-
-@container (min-width: 1024px) {
-  #dodd .changelog-layout { grid-template-columns: 280px minmax(0, 1fr); gap: 52px; }
-  #dodd .changelog-lead { display: flex; flex-direction: column; }
-  #dodd .release-filters { flex-direction: column; align-items: flex-start; }
-  #dodd .release-entry { grid-template-columns: 138px minmax(0, 1fr); }
-  #dodd .release-post h3 a::after { left: 180px; }
+@container (max-width: 640px) {
+  #dodd .release-chart ol {gap: 5px}
+  #dodd .release-chart a {--tall: 110px; font-size: 12px}
+  #dodd .release-chart li:not(:first-child, :last-child) .chart-version {visibility: hidden}
+  #dodd .release-rail {--col: 0px}
+  #dodd .release-entry {grid-template-columns: 1fr; gap: 4px; padding: 0 0 44px 34px}
+  #dodd .release-entry::before {left: 8px}
+  #dodd .release-entry::after {left: 0}
+  #dodd .post-date {flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 12px}
+  #dodd .post-date span {font-size: 34px; line-height: 44px}
+  #dodd .release-post {padding-top: 0}
+  #dodd .release-count span {display: block; margin-left: 0}
+}
+@container (max-width: 640px) {
+  #dodd .todo-section {margin-inline: -16px; padding-inline: 16px; border-inline: 0; border-radius: 0; max-width: none}
+  #dodd :is(.release-steps li, .change) {grid-template-columns: 1fr; gap: 6px}
+  #dodd .changes.small .change {gap: 2px}
 }

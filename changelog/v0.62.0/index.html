@@ -26,7 +26,6 @@
   <div class="bound top">
     <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/#workflow" class="wide">How it works</a>
       <a href="/docs/">Docs</a><a href="/changelog/" aria-current="page">Changelog</a>
       <a href="/download/">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -43,26 +42,121 @@
       <ul class="topic-chips" aria-label="Topics" role="list">
         <li data-topic-chip="core">Core</li>
         <li data-topic-chip="packs">Packs</li>
-        <li class="version-chip">v0.61.2 to v0.62.0</li>
       </ul>
-      <dl class="release-stats" aria-label="Changes in v0.62.0">
-        <div><dt>Added</dt><dd>2</dd></div>
-        <div><dt>Changed</dt><dd>4</dd></div>
-        <div><dt>Fixed</dt><dd>4</dd></div>
-      </dl>
-      <section class="release-section core" aria-labelledby="core-changes">
-        <h2 id="core-changes">Core</h2>
-        <p><strong>Rename old Jarvis names by hand.</strong> A workspace that still uses them needs its dashboard stopped, then <code>jarvis.config.yaml</code> renamed to <code>dodd.config.yaml</code>, <code>.jarvis/</code> to <code>.dodd/</code>, <code>jarvis.module.yaml</code> to <code>dodd.module.yaml</code>, and any <code>JARVIS_*</code> setting to its <code>DODD_*</code> name.</p>
-        <p><strong>Claude hooks are restored.</strong> This fixes hooks after plugin installation. With the local marketplace pointing to the upgraded core, run <code>claude plugin update dodd@dodd</code> at the installed scope in each Claude profile, then restart Claude Code.</p>
-        <p><strong>Faster content indexing.</strong> Cold content-index rebuilds are faster, and content search gains a read-only freshness cache.</p>
-        <p><strong>Dependency updates.</strong> This release includes dependency security updates, Drizzle ORM 0.45.4 and Zod 4.</p>
+      <aside class="release-facts">
+        <dl class="release-stats" aria-label="Changes in v0.62.0">
+          <div class="added"><dt>Added</dt><dd>2</dd></div>
+          <div class="changed"><dt>Changed</dt><dd>3</dd></div>
+          <div class="fixed"><dt>Fixed</dt><dd>1</dd></div>
+          <div class="security"><dt>Security</dt><dd>3</dd></div>
+          <div class="removed"><dt>Removed</dt><dd>1</dd></div>
+        </dl>
+        <nav class="release-jump" aria-label="On this page">
+          <a href="#steps">What you need to do</a>
+          <a href="#changes">What changed</a>
+          <a href="#also">Also in this release</a>
+        </nav>
+      </aside>
+      <section class="release-section todo-section" aria-labelledby="steps">
+        <h2 id="steps">What you need to do</h2>
+        <ol class="release-steps">
+          <li>
+            <span class="when">Before you update</span>
+            <div>
+              <p>Only if your workspace still uses the old name Jarvis: stop the dashboard and rename <code>jarvis.config.yaml</code> to <code>dodd.config.yaml</code>, <code>.jarvis/</code> to <code>.dodd/</code>, <code>jarvis.module.yaml</code> to <code>dodd.module.yaml</code>, and every <code>JARVIS_*</code> setting to <code>DODD_*</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>Update the plugin in each Claude profile, then restart Claude Code.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>claude plugin update dodd@dodd</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">Check the result</span>
+            <div>
+              <p>Start a new session. A lesson that is always on should appear at the start.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Check the result</span>
+            <div>
+              <p>Let Doctor look at the install.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd doctor</code></pre></div>
+            </div>
+          </li>
+        </ol>
       </section>
-      <section class="release-section" aria-labelledby="pack-changes">
-        <h2 id="pack-changes">Packs</h2>
-        <p><strong>Build pack release archives.</strong> Pack maintainers can build and verify platform-neutral release archives from tagged Git objects.</p>
-        <p><strong>Check compatibility before a tag.</strong> Release preparation previews whether enabled packs are compatible with the proposed core before a tag exists.</p>
-        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.62.0" target="_blank" rel="noopener noreferrer">Full v0.62.0 release on GitHub</a>
+      <section class="release-section" aria-labelledby="changes">
+        <h2 id="changes"><span id="core-changes"></span><span id="pack-changes"></span>What changed</h2>
+        <ul class="changes">
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Claude Code hooks work again</h3>
+              <p>Lessons, guards, checkpoints and checks run after you install the plugin.</p>
+              <dl class="was"><div><dt>Before</dt><dd>After you installed the plugin, its hooks no longer ran.</dd></div><div class="now"><dt>Now</dt><dd>The hooks load from your registered core.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change removed">
+            <span class="kind">Removed</span>
+            <div>
+              <h3>The old name Jarvis is gone</h3>
+              <p>Dōdd reads only <code>dodd.config.yaml</code>, <code>.dodd/</code>, <code>dodd.module.yaml</code> and <code>DODD_*</code> settings.</p>
+              <dl class="was"><div><dt>Before</dt><dd>Old Jarvis files and settings still worked.</dd></div><div class="now"><dt>Now</dt><dd>They are ignored. Rename them before you update.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Rebuilding the search index is faster</h3>
+              <p>In our tests on Windows, indexing 10,000 files took 22 to 44 percent of the earlier time. Results with the same score now always come in the same order.</p>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Repeated searches are faster</h3>
+              <p>The first start after this update rebuilds the index once.</p>
+              <dl class="was"><div><dt>Before</dt><dd>Each search went through the files again, and two running tools could rebuild the index in turns.</dd></div><div class="now"><dt>Now</dt><dd>If nothing changed, the search reads the index and writes nothing.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change security">
+            <span class="kind">Security</span>
+            <div>
+              <h3>Updated libraries</h3>
+              <p>Next.js 15.5.31, js-yaml and several libraries they use have security fixes.</p>
+            </div>
+          </li>
+          <li class="change security">
+            <span class="kind">Security</span>
+            <div>
+              <h3>Safer database names</h3>
+              <p>Drizzle ORM 0.45.4 escapes names in database queries correctly. Your run history stays as it is, also if you go back.</p>
+            </div>
+          </li>
+          <li class="change security">
+            <span class="kind">Security</span>
+            <div>
+              <h3>Stricter input checks</h3>
+              <p>Zod 4 limits the memory that very large lists can use. The files you have are still accepted, except for a few extreme values.</p>
+            </div>
+          </li>
+        </ul>
       </section>
+      <section class="release-section" aria-labelledby="also">
+        <h2 id="also">Also in this release</h2>
+        <ul class="changes small">
+          <li class="change added"><span class="kind">Added</span><p>Pack maintainers can build and check release archives from a Git tag.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>Preparing a release shows whether your packs fit the new core before a tag exists.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Our checks run in parallel and reuse one dashboard build.</p></li>
+        </ul>
+      </section>
+      <div class="release-links">
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/v0.62.0/changelog/0.62.0.md" target="_blank" rel="noopener noreferrer">Full technical notes</a>
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.62.0" target="_blank" rel="noopener noreferrer">Release files on GitHub</a>
+      </div>
       <nav class="release-pagination" aria-label="More releases">
         <a class="btn link-button" href="/changelog/">All releases</a>
         <a class="btn link-button" href="/changelog/v0.61.2/">Previous · v0.61.2</a>
@@ -83,5 +177,6 @@
 </footer>
 </div>
 
+<script defer src="/install.js"></script>
 </body>
 </html>

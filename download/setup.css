@@ -1,0 +1,66 @@
+/* Setup page. Everything is readable without motion; the terminal and the steps play once when they come into view. */
+#dodd main > section {padding-top: 88px}
+#dodd main h2 {font-size: clamp(32px, 4cqw, 56px); line-height: 1.04}
+#dodd main code:not(.cmd code) {color: var(--fg); font-size: .92em; line-height: inherit; white-space: nowrap}
+
+#dodd main > .setup-first {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 72px; padding-top: 72px}
+#dodd .cmd.big {margin: 30px 0 16px; background: var(--surface-rail)}
+#dodd .cmd.big :is(pre, code) {font-size: clamp(13px, 1.3cqw, 17px); line-height: 30px}
+#dodd .setup-need {max-width: 34em}
+#dodd .terminal {border: 1px solid var(--line); border-radius: 10px; background: var(--surface-rail)}
+#dodd .terminal-lines {display: grid; gap: 10px; padding: 26px 26px 30px}
+#dodd .terminal p {color: var(--fg-2); font: 500 14px/23px var(--font-mono); overflow-wrap: anywhere; text-wrap: initial}
+#dodd .terminal .typed {color: var(--fg)}
+#dodd .terminal .typed::before {content: "> "; color: var(--accent)}
+#dodd .terminal b {color: var(--accent); font-weight: 500}
+#dodd .terminal figcaption {padding: 12px 26px; border-top: 1px solid var(--line); color: var(--fg-3); font-size: 14px}
+#dodd .terminal .seq p:not(.on) {opacity: 0}
+#dodd .terminal .seq p.typed {opacity: 1}
+
+#dodd .setup-steps ol {position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; margin-top: 36px; padding: 0; list-style: none; counter-reset: step}
+#dodd .setup-steps ol::before {content: ""; position: absolute; top: 20px; left: 0; width: 82%; height: 2.6px; background: var(--accent); transform-origin: 0 0}
+#dodd .setup-steps li {position: relative; display: grid; align-content: start; gap: 6px; counter-increment: step}
+#dodd .setup-steps li::before {content: counter(step); display: grid; place-items: center; box-sizing: border-box; width: 42px; height: 42px; margin-bottom: 12px; border: 2.6px solid var(--accent); border-radius: 50%; background: var(--surface-0); color: var(--fg); font: 600 18px var(--font-display); transition: border-color .3s, color .3s}
+#dodd .setup-steps strong {font: 600 20px/26px var(--font-display); letter-spacing: -.02em}
+#dodd .setup-steps li span {color: var(--fg-2); font-size: 15px}
+#dodd .setup-steps li > :is(strong, span) {transition: opacity .4s}
+#dodd .setup-steps .seq::before {scale: var(--step) 1; transition: scale .42s linear}
+#dodd .setup-steps .seq li:not(.on)::before {border-color: var(--line-strong); color: var(--fg-3)}
+#dodd .setup-steps .seq li:not(.on) > :is(strong, span) {opacity: .5}
+
+#dodd .setup-daily {display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 72px}
+#dodd .setup-daily > div > p {margin: 18px 0; max-width: 32em}
+#dodd .setup-daily dl {scroll-margin-top: 20px}
+#dodd .setup-daily dl > div {display: grid; grid-template-columns: 230px minmax(0, 1fr); align-items: center; gap: 24px; padding-block: 11px; border-top: 1px solid var(--line)}
+#dodd .setup-daily dl > div:last-child {border-bottom: 1px solid var(--line)}
+#dodd .setup-daily dt .cmd {display: grid; margin: 0}
+#dodd .setup-daily dd {color: var(--fg-2)}
+
+#dodd .setup-platforms {display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 72px}
+#dodd .setup-platforms ul {display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 24px; padding: 0; list-style: none}
+#dodd .setup-platforms strong {display: block; font: 600 24px/30px var(--font-display); letter-spacing: -.03em}
+#dodd .setup-platforms span {color: var(--fg-2)}
+
+#dodd .setup-source {padding-bottom: 72px}
+#dodd .setup-source details {margin-bottom: 14px; border-block: 1px solid var(--line)}
+#dodd .setup-source summary {padding: 16px 0; color: var(--fg); font: 600 19px/26px var(--font-display)}
+#dodd .setup-source details > div {padding-bottom: 14px}
+#dodd .setup-source details p {max-width: 46em}
+
+@container (max-width: 960px) {
+  #dodd main > section {padding-top: 68px}
+  #dodd main > .setup-first {grid-template-columns: 1fr; gap: 32px; padding-top: 48px}
+  #dodd .setup-steps ol {grid-template-columns: 1fr; gap: 24px}
+  #dodd .setup-steps ol::before {top: 0; left: 20px; width: 2.6px; height: 88%}
+  #dodd .setup-steps .seq::before {scale: 1 var(--step)}
+  #dodd .setup-steps li {padding-left: 62px}
+  #dodd .setup-steps li::before {position: absolute; top: -6px; left: 0}
+  #dodd :is(.setup-daily, .setup-platforms) {grid-template-columns: 1fr; gap: 24px}
+}
+@container (max-width: 560px) {
+  #dodd .terminal-lines {padding: 18px 16px 22px}
+  #dodd .terminal p {font-size: 12.5px; line-height: 20px}
+  #dodd .terminal figcaption {padding-inline: 16px}
+  #dodd .setup-daily dl > div {grid-template-columns: 1fr; gap: 6px}
+  #dodd .setup-platforms ul {grid-template-columns: 1fr; gap: 16px}
+}

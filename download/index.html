@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://dodd.zone/download/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/download/setup.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dōdd · Setup">
 <meta property="og:description" content="Install Dōdd, create a local workspace and connect your coding agents.">
@@ -25,40 +26,70 @@
   <div class="bound top">
     <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/#workflow" class="wide">How it works</a>
       <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
-      <a href="/download/">Setup</a>
+      <a href="/download/" aria-current="page">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
   </div>
 </header>
 <main id="main" tabindex="-1">
-<article class="reading">
-  <h1>Set up Dōdd</h1>
-  <p>Install Dōdd and create a local workspace you can open whenever you switch projects or agents.</p>
-  <section id="setup">
-    <h2>Set up your workspace</h2>
-    <p>Use Node.js 24 or newer. Prebuilt releases are available for Windows x64, Linux x64 and Apple silicon macOS. The macOS build is unverified on hardware. Install Git if you want to add packs.</p>
-    <div class="cmd" data-copy-label="setup command"><pre tabindex="0"><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
-    <p>Setup verifies the core release, creates your workspace and offers packs and agent integrations. It starts the dashboard by default. Open your coding agent in the new workspace folder.</p>
-  </section>
-  <section id="start">
-    <h2>Start Dōdd again</h2>
-    <p>Install the CLI globally once to use <code>dodd</code> directly.</p>
-    <div class="command-stack">
-      <div class="cmd" data-copy-label="global CLI install command"><pre tabindex="0"><code>npm install -g @dodd-zone/dodd</code></pre></div>
-      <div class="cmd" data-copy-label="start command"><pre tabindex="0"><code>dodd start</code></pre></div>
+<section class="setup-first bound" id="setup">
+  <div>
+    <h1 class="page-title">Set up Dōdd</h1>
+    <p class="page-lede">One command installs Dōdd, creates your workspace and opens the dashboard.</p>
+    <div class="cmd big" data-copy-label="setup command"><pre tabindex="0"><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
+    <p class="setup-need">You need Node.js 24 or newer. Install Git too if you want to add packs.</p>
+  </div>
+  <figure class="terminal">
+    <div class="terminal-lines" data-sequence>
+      <p class="typed" data-at="1" data-type>npx @dodd-zone/dodd@latest setup --yes</p>
+      <p data-at="8">Looking up the latest release of Dodd-Zone/dodd</p>
+      <p data-at="12">Verified dodd-core-0.61.0-win32-x64.tar.gz:<br><b>SHA-256 ok</b>, on main: <b>verified</b>, attestation: <b>verified</b></p>
+      <p data-at="15">Extracting 17566 files</p>
+      <p data-at="20">C:\Users\you\dodd\dodd-core -&gt; versions\dodd-core@0.61.0</p>
+      <p data-at="22">Installed Dodd core 0.61.0 in C:\Users\you\dodd.</p>
+      <p data-at="24">Handing over to the core setup.</p>
     </div>
-    <p>You can also run <code>npx @dodd-zone/dodd@latest start</code>.</p>
-  </section>
-  <section id="maintenance">
-    <h2>Update or roll back</h2>
-    <p>For release installs, check for and install a newer version.</p>
-    <div class="cmd" data-copy-label="update command"><pre tabindex="0"><code>dodd update</code></pre></div>
-    <p>Preview a return to the previous installed version.</p>
-    <div class="cmd" data-copy-label="rollback command"><pre tabindex="0"><code>dodd rollback</code></pre></div>
-    <p><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/setup.md#install" target="_blank" rel="noopener noreferrer" class="link-icon">Setup and platform guide on GitHub</a></p>
-  </section>
+    <figcaption>Recorded on Windows with version 0.61.0. <code>--yes</code> takes the default answers.</figcaption>
+  </figure>
+</section>
+
+<section class="setup-steps bound" aria-labelledby="steps-title">
+  <h2 id="steps-title">What the command does</h2>
+  <ol data-sequence>
+    <li data-at="1"><strong>Checks the release</strong><span>It compares the checksum and confirms that the release was built from the main branch.</span></li>
+    <li data-at="3"><strong>Installs it</strong><span>Everything goes into <code>~/dodd</code>, or the folder you name with <code>--org</code>.</span></li>
+    <li data-at="5"><strong>Creates your workspace</strong><span>If you run setup again, it adds what is missing and overwrites nothing.</span></li>
+    <li data-at="7"><strong>Connects your tools</strong><span>It offers packs, Claude Code, Codex and Antigravity, and shows each change first.</span></li>
+    <li data-at="9"><strong>Starts the dashboard</strong><span>You find it at <code>localhost:38472</code>. Then open your agent in the workspace folder.</span></li>
+  </ol>
+</section>
+
+<section class="setup-daily bound" id="start">
+  <div>
+    <h2>Every day after that</h2>
+    <p>Install the command once, then use <code>dodd</code> directly. Without it, <code>npx @dodd-zone/dodd@latest start</code> works too.</p>
+    <div class="cmd" data-copy-label="global CLI install command"><pre tabindex="0"><code>npm install -g @dodd-zone/dodd</code></pre></div>
+  </div>
+  <dl id="maintenance">
+    <div><dt><div class="cmd" data-copy-label="start command"><pre tabindex="0"><code>dodd start</code></pre></div></dt><dd>Start the dashboard and the scheduled jobs</dd></div>
+    <div><dt><div class="cmd" data-copy-label="open command"><pre tabindex="0"><code>dodd open</code></pre></div></dt><dd>Open the dashboard in your browser</dd></div>
+    <div><dt><div class="cmd" data-copy-label="update command"><pre tabindex="0"><code>dodd update</code></pre></div></dt><dd>Install a newer release</dd></div>
+    <div><dt><div class="cmd" data-copy-label="rollback command"><pre tabindex="0"><code>dodd rollback</code></pre></div></dt><dd>Preview a return to the version you had before</dd></div>
+    <div><dt><div class="cmd" data-copy-label="doctor command"><pre tabindex="0"><code>dodd doctor</code></pre></div></dt><dd>Check the install and see what to fix</dd></div>
+  </dl>
+</section>
+
+<section class="setup-platforms bound" aria-labelledby="platforms-title">
+  <h2 id="platforms-title">Where it runs</h2>
+  <ul>
+    <li><strong>Windows</strong><span>x64</span></li>
+    <li><strong>Linux</strong><span>x64</span></li>
+    <li><strong>macOS</strong><span>Apple silicon. The build is not yet tested on a real Mac.</span></li>
+  </ul>
+</section>
+
+<section class="setup-source bound">
   <details id="source">
     <summary>Install from source</summary>
     <div>
@@ -68,10 +99,11 @@ cd dodd-core
 corepack pnpm install --frozen-lockfile
 node ops/scripts/ensure-native.mjs
 node ops/scripts/dodd.mjs setup</code></pre></div>
-      <p><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/setup.md#from-source" target="_blank" rel="noopener noreferrer" class="link-icon">Source setup guide on GitHub</a></p>
+      <p><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/setup.md#from-source" target="_blank" rel="noopener noreferrer" class="link link-text">Source setup guide on GitHub</a></p>
     </div>
   </details>
-</article>
+  <p><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/setup.md#install" target="_blank" rel="noopener noreferrer" class="link link-text">Setup and platform guide on GitHub</a></p>
+</section>
 </main>
 <footer>
   <div class="bound top">
@@ -84,6 +116,12 @@ node ops/scripts/dodd.mjs setup</code></pre></div>
   </div>
 </footer>
 </div>
+<script type="module">
+import {sequence} from '/components/sequence.js';
+const [terminal, steps] = document.querySelectorAll('[data-sequence]');
+sequence(terminal, {unit: 260, loop: false});
+sequence(steps, {unit: 420, loop: false});
+</script>
 <script defer src="/install.js"></script>
 </body>
 </html>

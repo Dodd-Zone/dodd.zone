@@ -160,4 +160,11 @@ export function mountWorkspaceFiles(host, {items, defaultExpanded = [], defaultS
   });
   if (selected) select(selected);
   render();
+  return {
+    show(id) {
+      selected = focused = id;
+      onSelect?.(entries.get(id).item);
+      render();
+    }
+  };
 }

@@ -26,7 +26,6 @@
   <div class="bound top">
     <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/#workflow" class="wide">How it works</a>
       <a href="/docs/">Docs</a><a href="/changelog/" aria-current="page">Changelog</a>
       <a href="/download/">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -43,20 +42,108 @@
       <ul class="topic-chips" aria-label="Topics" role="list">
         <li data-topic-chip="core">Core</li>
         <li data-topic-chip="install">Installation</li>
-        <li class="version-chip">v0.61.0 to v0.61.1</li>
       </ul>
-      <dl class="release-stats" aria-label="Changes in v0.61.1">
-        <div><dt>Added</dt><dd>1</dd></div>
-        <div><dt>Changed</dt><dd>1</dd></div>
-        <div><dt>Fixed</dt><dd>1</dd></div>
-      </dl>
-      <section class="release-section install" aria-labelledby="sec-0">
-        <h2 id="sec-0">Installation</h2>
-        <p><strong>Stop a running dashboard.</strong> <code>dodd stop</code> stops the workspace dashboard on the selected port. Add <code>--port &lt;n&gt;</code> to choose another port. It prints which port it stopped, or that nothing was listening.</p>
-        <p><strong>Updates and rollbacks are safer.</strong> Release-artifact installs no longer race <code>dodd setup</code>, roll back to a changed folder, or trip over Windows locking the new folder. <code>dodd update</code> now prints its outcome.</p>
-        <p><strong>Run a second install.</strong> A second install started with <code>dodd start --port &lt;n&gt;</code> serves MCP on port <code>&lt;n&gt; + 2</code>.</p>
-        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.61.1" target="_blank" rel="noopener noreferrer">Full v0.61.1 release on GitHub</a>
+      <aside class="release-facts">
+        <dl class="release-stats" aria-label="Changes in v0.61.1">
+          <div class="added"><dt>Added</dt><dd>1</dd></div>
+          <div class="changed"><dt>Changed</dt><dd>1</dd></div>
+          <div class="fixed"><dt>Fixed</dt><dd>1</dd></div>
+        </dl>
+        <nav class="release-jump" aria-label="On this page">
+          <a href="#steps">What you need to do</a>
+          <a href="#changes">What changed</a>
+          <a href="#also">Also in this release</a>
+        </nav>
+      </aside>
+      <section class="release-section todo-section" aria-labelledby="steps">
+        <h2 id="steps">What you need to do</h2>
+        <ol class="release-steps">
+          <li>
+            <span class="when">If you want</span>
+            <div>
+              <p>If you run a second install on another port, its MCP server uses that port plus 2. To connect an agent to it, run the agent’s sync with <code>DODD_MCP_PORT</code> set to that number.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Check the result</span>
+            <div>
+              <p>Try the new command. It names the port it stopped, or says that nothing was running.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd stop</code></pre></div>
+            </div>
+          </li>
+        </ol>
       </section>
+      <section class="release-section" aria-labelledby="changes">
+        <h2 id="changes"><span id="sec-0"></span>What changed</h2>
+        <ul class="changes">
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>Stop the dashboard with one command</h3>
+              <p><code>dodd stop</code> stops the dashboard of this workspace. Add <code>--port</code> if it runs on another port. It never stops the dashboard of another workspace.</p>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>An update tells you what it did</h3>
+              <p><code>dodd update</code> ends with the old and new version, the folder in use, the log file and how to go back. If it stops early, it says why.</p>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>No empty window after an update on Windows</h3>
+              <dl class="was"><div><dt>Before</dt><dd>Each update left an empty console window behind.</dd></div><div class="now"><dt>Now</dt><dd>The window closes together with the dashboard.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>Packs install into a new folder</h3>
+              <dl class="was"><div><dt>Before</dt><dd>Adding a pack failed when the <code>packages</code> folder did not exist yet.</dd></div><div class="now"><dt>Now</dt><dd>The folder is created first.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>Setup prepares SQLite for your Node.js version</h3>
+              <p>Doctor no longer reports a problem before the first start when you use Node.js 26.</p>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Updates and setup no longer collide</h3>
+              <dl class="was"><div><dt>Before</dt><dd>An update, a rollback and a setup could work on the same install at once.</dd></div><div class="now"><dt>Now</dt><dd>Only one can. The second is refused and changes nothing.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Rollback checks the folder first</h3>
+              <p>A release folder that was changed is refused. You can restore it from the checked download with <code>--reextract --yes</code>.</p>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Windows may lock a new folder for a moment</h3>
+              <p>The update tries again instead of failing.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="release-section" aria-labelledby="also">
+        <h2 id="also">Also in this release</h2>
+        <ul class="changes small">
+          <li class="change changed"><span class="kind">Changed</span><p>The README opens with screenshots, diagrams and the install steps.</p></li>
+        </ul>
+      </section>
+      <div class="release-links">
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/v0.61.1/changelog/0.61.1.md" target="_blank" rel="noopener noreferrer">Full technical notes</a>
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.61.1" target="_blank" rel="noopener noreferrer">Release files on GitHub</a>
+      </div>
       <nav class="release-pagination" aria-label="More releases">
         <a class="btn link-button" href="/changelog/">All releases</a>
         <a class="btn link-button" href="/changelog/v0.61.0/">Previous · v0.61.0</a>
@@ -77,5 +164,6 @@
 </footer>
 </div>
 
+<script defer src="/install.js"></script>
 </body>
 </html>

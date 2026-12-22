@@ -26,7 +26,6 @@
   <div class="bound top">
     <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/#workflow" class="wide">How it works</a>
       <a href="/docs/">Docs</a><a href="/changelog/" aria-current="page">Changelog</a>
       <a href="/download/">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -42,26 +41,116 @@
       <p class="release-summary">Moving content no longer follows links out of the workspace, temporary files get one scratch folder, and typecheck and build run fewer processes.</p>
       <ul class="topic-chips" aria-label="Topics" role="list">
         <li data-topic-chip="core">Core</li>
-        <li class="version-chip">v0.62.1 to v0.63.0</li>
       </ul>
-      <dl class="release-stats" aria-label="Changes in v0.63.0">
-        <div><dt>Added</dt><dd>5</dd></div>
-        <div><dt>Changed</dt><dd>4</dd></div>
-        <div><dt>Fixed</dt><dd>3</dd></div>
-      </dl>
-      <section class="release-section core" aria-labelledby="core-changes">
-        <h2 id="core-changes">Core</h2>
-        <p><strong>Content moves stay in the workspace.</strong> <code>move-content</code> no longer follows a junction or symlink inside <code>content/</code> out of the workspace.</p>
-        <p><strong>One scratch folder.</strong> A <code>dodd-scratch</code> root in the temp folder cleans up after a run. A <code>scratch-sweep</code> job, off by default, handles what a hard kill leaves behind.</p>
-        <p><strong>Fewer processes while building.</strong> Typecheck and build run two Turbo tasks at a time. Set <code>TURBO_CONCURRENCY=&lt;n&gt;</code> to run more on a large machine.</p>
-        <p><strong>No session-log reminder for delegated children.</strong> A delegated child on Codex or Antigravity no longer ends its run with the Dōdd session-log reminder.</p>
-        <p><strong>Keep the plugin and core in step.</strong> Restart open Claude Code sessions after updating the <code>dodd</code> plugin to 0.17.1. If you roll the core back to a release older than 0.63.0, reinstall or refresh the plugin too: an older core under the new plugin cache has no git guard.</p>
+      <aside class="release-facts">
+        <dl class="release-stats" aria-label="Changes in v0.63.0">
+          <div class="added"><dt>Added</dt><dd>5</dd></div>
+          <div class="changed"><dt>Changed</dt><dd>4</dd></div>
+          <div class="fixed"><dt>Fixed</dt><dd>3</dd></div>
+        </dl>
+        <nav class="release-jump" aria-label="On this page">
+          <a href="#steps">What you need to do</a>
+          <a href="#changes">What changed</a>
+          <a href="#also">Also in this release</a>
+        </nav>
+      </aside>
+      <section class="release-section todo-section" aria-labelledby="steps">
+        <h2 id="steps">What you need to do</h2>
+        <ol class="release-steps">
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>Update the plugin to 0.17.1, then restart your Claude Code sessions.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>claude plugin update dodd@dodd</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>If you go back to a core older than 0.63.0, refresh the plugin too. An older core with the new plugin has no Git guard.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">If you want</span>
+            <div>
+              <p>Turn on the daily cleanup of temporary files in <code>dodd.config.yaml</code> with <code>jobs.scratch-sweep.enabled: true</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">If you want</span>
+            <div>
+              <p>On a large machine, set <code>TURBO_CONCURRENCY</code> to run more build tasks at once.</p>
+            </div>
+          </li>
+        </ol>
       </section>
-      <section class="release-section" aria-labelledby="contributor-changes">
-        <h2 id="contributor-changes">Contributing</h2>
-        <p><strong>Review checks.</strong> The council verdict is recorded as a <code>dodd/council</code> commit status, and <code>review-tier.mjs</code> sorts a change into a review tier from its changed paths.</p>
-        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.63.0" target="_blank" rel="noopener noreferrer">Full v0.63.0 release on GitHub</a>
+      <section class="release-section" aria-labelledby="changes">
+        <h2 id="changes"><span id="core-changes"></span>What changed</h2>
+        <ul class="changes">
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Moving content stays inside your workspace</h3>
+              <p>This also covers updates that move folders for you.</p>
+              <dl class="was"><div><dt>Before</dt><dd>A link inside <code>content/</code> could lead a move to a file outside the workspace.</dd></div><div class="now"><dt>Now</dt><dd>Such a move is refused.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>One folder for temporary files</h3>
+              <p>Temporary files go to <code>dodd-scratch</code> in your temp folder and are removed when a run ends. A cleanup job, off by default, handles what a crash leaves behind.</p>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Less work before each command</h3>
+              <p>Lessons and the Git guard run together before Claude Code starts a Bash or PowerShell command.</p>
+              <dl class="was"><div><dt>Before</dt><dd>Two Node.js processes started for every command.</dd></div><div class="now"><dt>Now</dt><dd>One process does both.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Builds leave room for other work</h3>
+              <p>Typecheck and build run two tasks at a time and remember what they already checked.</p>
+              <dl class="was"><div><dt>Before</dt><dd>Several agents could start about 10 compiler processes each.</dd></div><div class="now"><dt>Now</dt><dd>Each starts two.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Delegated agents end with their result</h3>
+              <p>This applies to Codex and Antigravity.</p>
+              <dl class="was"><div><dt>Before</dt><dd>A child agent ended with a reminder to write a session log.</dd></div><div class="now"><dt>Now</dt><dd>Its last message is the answer you asked for.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>A rollback on a full disk explains itself</h3>
+              <p>If the update journal cannot be written, nothing is switched and the next command is not blocked.</p>
+              <dl class="was"><div><dt>Before</dt><dd>You saw a raw program error.</dd></div><div class="now"><dt>Now</dt><dd>You get a sentence that says what happened.</dd></div></dl>
+            </div>
+          </li>
+        </ul>
       </section>
+      <section class="release-section" aria-labelledby="also">
+        <h2 id="also"><span id="contributor-changes"></span>Also in this release</h2>
+        <ul class="changes small">
+          <li class="change added"><span class="kind">Added</span><p>A review result is recorded as a status on the reviewed commit.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>A job can post that status for the merge queue. It ships off.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>A tool sorts a change into one of three review levels from its files.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>A smoke test starts every command, hook and MCP entry point that a change can reach.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The checks are ready for a GitHub merge queue.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The update rehearsal keeps its test install in the scratch folder and deletes it at the end.</p></li>
+        </ul>
+      </section>
+      <div class="release-links">
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/v0.63.0/changelog/0.63.0.md" target="_blank" rel="noopener noreferrer">Full technical notes</a>
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.63.0" target="_blank" rel="noopener noreferrer">Release files on GitHub</a>
+      </div>
       <nav class="release-pagination" aria-label="More releases">
         <a class="btn link-button" href="/changelog/">All releases</a>
         <a class="btn link-button" href="/changelog/v0.62.1/">Previous · v0.62.1</a>
@@ -82,5 +171,6 @@
 </footer>
 </div>
 
+<script defer src="/install.js"></script>
 </body>
 </html>

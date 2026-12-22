@@ -9,9 +9,11 @@
 <meta name="theme-color" content="#05090A">
 <link rel="canonical" href="https://dodd.zone/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/landing.css">
 <link rel="stylesheet" href="/components/workspace-files.css">
+<link rel="stylesheet" href="/landing.css">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dōdd · Many projects. One starting point.">
 <meta property="og:description" content="Start each coding session in one local workspace. Give your agent the right repository, project rules, tasks and last handoff.">
@@ -21,13 +23,28 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<div id="dodd" class="variant-b">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-handoff" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-lesson" viewBox="0 0 24 24"><path d="M3 12h1m8-9v1m8 8h1M5.6 5.6l.7.7m12.1-.7-.7.7M9 16a5 5 0 1 1 6 0 3.5 3.5 0 0 0-1 3 2 2 0 0 1-4 0 3.5 3.5 0 0 0-1-3M9.7 17h4.6"/></symbol>
+  <symbol id="i-improve" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M14 7h7v7"/></symbol>
+  <symbol id="i-update" viewBox="0 0 24 24"><path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="7" cy="18" r="2"/><circle cx="7" cy="6" r="2"/><circle cx="17" cy="6" r="2"/><path d="M7 8v8M9 18h6a2 2 0 0 0 2-2V8"/></symbol>
+  <symbol id="i-pull" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v8M11 6h5a2 2 0 0 1 2 2v8M14 9l-3-3 3-3"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="m9.8 6 8.2 8.2-1.6 1.6a5.8 5.8 0 0 1-8.2-8.2L9.8 6ZM4 20l3.5-3.5M15 4l-3.5 3.5M20 9l-3.5 3.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></symbol>
+  <symbol id="i-done" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="i-running" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-waiting" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+  <symbol id="i-todo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+</svg>
+<div id="dodd" class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="bound top">
     <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/#workflow" class="wide">How it works</a>
       <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -35,111 +52,213 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<section class="hero">
-  <div class="bound center">
-    <div class="tiles hero-tools" aria-hidden="true">
-      <span class="tool-claude"><img src="/img/marks/claude-code.webp" alt="" width="28" height="28"></span>
-      <span class="tool-t3"><img src="/img/marks/t3-code.webp" alt="" width="28" height="28"></span>
-      <span class="tool-codex"><img src="/img/marks/codex.webp" alt="" width="28" height="28"></span>
-      <span class="tool-antigravity"><img src="/img/marks/antigravity.webp" alt="" width="28" height="28"></span>
-    </div>
-    <h1>Many projects.<br>One starting point.</h1>
-    <p>Open your coding agent in one local workspace. Ask for a project and it can find the right repo, read its rules and pick up from the last handoff.</p>
-    <div class="actions">
-      <a class="btn primary link-button" href="/download/#setup"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg> Setup</a>
-    </div>
-  </div>
-  <section class="bound workspace-map" id="workflow" data-layout="lanes" aria-label="From coding tools to project work">
-    <svg class="workspace-wires" aria-hidden="true"></svg>
-    <div class="map-lane map-inputs">
-      <h2>Coding tools</h2>
-      <ul class="map-harnesses">
-        <li class="maker-claude"><img src="/img/marks/claude-code.webp" alt="" width="24" height="24"><div><strong>Claude Code</strong><span>Configured MCP and hooks</span></div></li>
-        <li class="maker-codex"><img src="/img/marks/codex.webp" alt="" width="24" height="24"><div><strong>Codex</strong><span>Configured MCP and hooks</span></div></li>
-        <li class="maker-antigravity"><img src="/img/marks/antigravity.webp" alt="" width="24" height="24"><div><strong>Antigravity</strong><span>Configured workspace access</span></div></li>
-        <li class="maker-t3"><img src="/img/marks/t3-code.webp" alt="" width="24" height="24"><div><strong>T3 Code</strong><span>Through the agents it launches</span></div></li>
-      </ul>
-    </div>
-    <div class="map-center">
-      <p class="map-connection">MCP or workspace access</p>
-      <div class="map-core">
-        <div class="map-identity">
-          <img class="map-brand" src="/favicon.svg" alt="" width="42" height="42">
-          <div><h2>Dōdd workspace</h2><p>Local MCP server and agent hooks</p></div>
-        </div>
-        <div class="workspace-files" data-workspace-files>
-          <div class="workspace-files-title">Workspace files</div>
-          <p>Projects, missions, roadmaps, tasks, sessions and lessons.</p>
-        </div>
-      </div>
-    </div>
-    <div class="map-lane map-results">
-      <h2>What agents can do</h2>
-      <ul class="map-outcomes">
-        <li class="outcome-lane-label">Project context</li>
-        <li class="outcome-lead" data-action="rules"><strong>Read project rules</strong><span>Find the repo and scoped knowledge.</span></li>
-        <li data-action="skills"><strong>Follow custom skills</strong><span>Use procedures for the project and tool.</span></li>
-        <li class="outcome-lane-label">Work and continuity</li>
-        <li class="outcome-lead" data-action="work"><strong>Update work</strong><span>Track tasks, missions and roadmaps.</span></li>
-        <li data-action="handoff"><strong>Save a handoff</strong><span>Record checks and the next action.</span></li>
-        <li class="outcome-lane-label">Learning and review</li>
-        <li class="outcome-lead" data-action="lessons"><strong>Use approved lessons</strong><span>Recall guidance through matching hooks.</span></li>
-        <li data-action="proposals"><strong>Draft proposals</strong><span>Suggest improvements and knowledge edits.</span></li>
-      </ul>
-    </div>
-  </section>
-</section>
-<section class="band">
-  <div class="bound chapter">
-    <div class="copy">
-      <span class="eyebrow"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h10a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h10"/></svg> Across agents</span>
-      <h2>Pick up where work stopped</h2>
-      <p>A handoff gives the next agent the result, the checks behind it and the decision still open. Link it to the work so the next session can verify what changed.</p>
-      <a class="link link-text" href="/docs/#handoffs">See what to save</a>
-    </div>
-    <article class="handoff-note" aria-labelledby="release-handoff-title">
-      <header><span class="mono">Session handoff</span><h3 id="release-handoff-title">Release verification</h3></header>
-      <ol>
-        <li><span class="handoff-dot"></span><div><strong>What passed</strong><p>Core and five packs passed their first hosted CI runs.</p></div></li>
-        <li><span class="handoff-dot"></span><div><strong>Where to verify it</strong><p>The release summary links the checks and the publication decision.</p></div></li>
-        <li><span class="handoff-dot pending"></span><div><strong>Next action</strong><p>Review access for the release automation app.</p></div></li>
-      </ol>
-    </article>
-  </div>
-</section>
-<section class="bound learning-paths" id="lesson" aria-labelledby="learning-title">
-  <h2 id="learning-title">Lessons, proposals and project knowledge</h2>
-  <p>Decide what a later session should remember, what deserves a task, and what belongs in the project’s guidance.</p>
-  <div class="learning-grid">
-    <article><h3>Lessons</h3><p>Turn a missed check into a reminder you approve. A matching hook can bring it back in a later session.</p><a class="link link-text" href="/docs/#lessons">How lessons work</a></article>
-    <article><h3>Improvement proposals</h3><p>Turn a recurring problem into a proposed change. Review it and create a follow-up task when it needs work.</p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/shipping.md#ideas-from-sessions" target="_blank" rel="noopener noreferrer">How proposals work</a></article>
-    <article><h3>Project knowledge</h3><p>Give agents the rules and source material for a project. Review the exact diff before applying a proposed knowledge edit.</p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/project-context.md#deliberate-knowledge-updates" target="_blank" rel="noopener noreferrer">How knowledge review works</a></article>
-  </div>
-</section>
-<section class="bound workspace-views" id="workspace-views" aria-labelledby="workspace-views-title">
-  <h2 id="workspace-views-title">See what needs your attention</h2>
-  <p>Open the dashboard to check decisions and due work across projects. The optional Windows widget keeps questions and job failures in view while you work.</p>
-  <div class="product-shots">
-    <figure class="product-shot">
-      <figcaption><strong>Today dashboard</strong><span>Decisions, upcoming work and recent sessions.</span></figcaption>
-      <picture>
-        <source media="(max-width: 600px)" srcset="/img/dashboard-phone-780.webp 780w, /img/dashboard-phone-1560.webp 1560w" sizes="calc(100vw - 34px)" width="780" height="1312">
-        <img src="/img/dashboard-desktop-1440.webp" srcset="/img/dashboard-desktop-1440.webp 1440w, /img/dashboard-desktop-4320.webp 4320w" sizes="(max-width: 760px) 94vw, 720px" width="1440" height="670" loading="lazy" decoding="async" alt="Dōdd Today dashboard with the Needs you queue, the agenda and sessions." data-full-src="/img/dashboard-desktop-4320.webp" data-full-phone="/img/dashboard-phone-1560.webp">
-      </picture>
-    </figure>
-    <figure class="product-shot">
-      <figcaption><strong>Windows Health Widget</strong><span>Optional pack for a quick look at workspace health.</span></figcaption>
-      <img src="/img/widget-detail-966.webp" srcset="/img/widget-detail-966.webp 966w, /img/widget-detail-1932.webp 1932w" sizes="(max-width: 760px) 94vw, 400px" width="1932" height="1632" loading="lazy" decoding="async" alt="Expanded Windows Health Widget with pending questions, a failed job and a Quick capture action." data-full-src="/img/widget-detail-1932.webp">
-    </figure>
-  </div>
-  <a class="link link-text" href="/docs/#product-views">Explore these views in Docs</a>
-</section>
-<section class="band" id="install">
-  <div class="bound closing">
-    <div><h2>Start with one command</h2><p>Keep your existing checkouts and connect the coding tools you use.</p>
+
+<section class="first">
+  <div class="bound first-stage">
+    <div class="first-copy">
+      <h1><span>Many projects.</span> <span>One starting point.</span></h1>
+      <p>Open your coding agent in one local workspace. It can find the right repo, read its rules and pick up from the last handoff.</p>
       <div class="cmd" data-copy-label="setup command"><pre tabindex="0"><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
+      <a class="link link-text" href="/download/">See what setup does</a>
+      <a class="cue cue-small" href="#workflow"><span>Scroll to see how it works</span><svg viewBox="0 0 24 34" aria-hidden="true"><path d="m5 5 7 7 7-7"/><path d="m5 14 7 7 7-7"/><path d="m5 23 7 7 7-7"/></svg></a>
     </div>
-    <div class="actions"><a class="btn link-button" href="/download/#setup">See setup steps</a><a class="link link-text" href="/docs/">Read the docs</a></div>
+    <div class="tracks" role="img" aria-label="Seven projects on tracks that start at one Dōdd workspace. Some are done, some are running, one waits for an answer.">
+      <svg class="tracks-lines" viewBox="0 0 600 600" aria-hidden="true">
+        <g class="after"><path d="M500 48H1500M500 132H1500M500 216H1500M500 300H1500M500 384H1500M500 468H1500M500 552H1500"/></g>
+        <g class="before">
+          <path data-line="0" class="done" d="M80 300H100Q122 300 122 278V70Q122 48 144 48H240"/>
+          <path data-line="6" class="done" d="M80 300H100Q122 300 122 322V530Q122 552 144 552H240"/>
+          <path data-line="1" class="running" d="M80 300H122Q144 300 144 278V154Q144 132 166 132H240"/>
+          <path data-line="5" class="running" d="M80 300H122Q144 300 144 322V446Q144 468 166 468H240"/>
+          <path data-line="2" class="waiting" d="M80 300H144Q166 300 166 278V238Q166 216 188 216H240"/>
+          <path data-line="4" class="todo" d="M80 300H144Q166 300 166 322V362Q166 384 188 384H240"/>
+          <path data-line="3" class="done" d="M80 300H240"/>
+        </g>
+        <g class="mark" transform="translate(-20 230) scale(1.3)"><circle cx="48" cy="54" r="25" stroke="#DFEAE8" stroke-width="10"/><path d="M35.5 14H60.5" stroke="#42DDA0" stroke-width="8" stroke-linecap="square"/></g>
+      </svg>
+      <div class="slip done" style="--i:0;--x:-6;--y:0;--r:-8"><b>Orbit</b><span>Handoff saved</span><svg><use href="#i-done"/></svg></div>
+      <div class="slip running" style="--i:1;--x:22;--y:7;--r:6"><b>Atlas</b><span>Agent at work</span><svg><use href="#i-running"/></svg></div>
+      <div class="slip waiting" style="--i:2;--x:-27;--y:3;--r:9"><b>Harbor</b><span>Waits for you</span><svg><use href="#i-waiting"/></svg></div>
+      <div class="slip done" style="--i:3;--x:14;--y:4;--r:-7"><b>Lumen</b><span>Release checked</span><svg><use href="#i-done"/></svg></div>
+      <div class="slip todo" style="--i:4;--x:30;--y:5;--r:10"><b>Comet</b><span>Not started</span><svg><use href="#i-todo"/></svg></div>
+      <div class="slip running" style="--i:5;--x:-22;--y:-3;--r:-6"><b>Delta</b><span>Tests running</span><svg><use href="#i-running"/></svg></div>
+      <div class="slip done" style="--i:6;--x:10;--y:3;--r:5"><b>Sable</b><span>Docs updated</span><svg><use href="#i-done"/></svg></div>
+    </div>
+  </div>
+  <div class="bound first-foot">
+    <ul class="tools" aria-label="Works with">
+      <li><img src="/img/marks/claude-code.webp" alt="" width="24" height="24">Claude Code</li>
+      <li><img src="/img/marks/codex.webp" alt="" width="24" height="24">Codex</li>
+      <li><img src="/img/marks/antigravity.webp" alt="" width="24" height="24">Antigravity</li>
+      <li><img src="/img/marks/t3-code.webp" alt="" width="24" height="24">T3 Code</li>
+    </ul>
+    <a class="cue" href="#workflow"><span>Scroll to see how it works</span><svg viewBox="0 0 24 34" aria-hidden="true"><path d="m5 5 7 7 7-7"/><path d="m5 14 7 7 7-7"/><path d="m5 23 7 7 7-7"/></svg></a>
+    <button type="button" class="still-toggle" hidden>Pause motion</button>
+  </div>
+</section>
+
+<section class="days" id="workflow">
+  <div class="bound">
+    <div class="head">
+      <h2>Stop on Monday. Continue on Tuesday.</h2>
+      <p>A session saves what it changed, what it checked and what comes next. The next one reads that and goes on, even in another tool.</p>
+    </div>
+    <div class="days-grid" data-sequence="days">
+      <article class="session monday" data-at="13">
+        <header><img src="/img/marks/claude-code.webp" width="20" height="20" alt=""><h3>Claude Code</h3><time>Mon 18:20</time></header>
+        <p class="ask" data-at="1" data-type>Fix the rounding bug in Orbit, then save a handoff.</p>
+        <ol>
+          <li data-at="5"><svg><use href="#i-running"/></svg>Fixes the cart total</li>
+          <li data-at="7"><svg><use href="#i-running"/></svg>Runs the tests, 47 of 48 pass</li>
+          <li data-at="9"><svg><use href="#i-handoff"/></svg>Saves a handoff</li>
+        </ol>
+        <p class="end">Session closed</p>
+      </article>
+      <article class="shelf">
+        <header><img src="/favicon.svg" width="22" height="22" alt=""><h3>Dōdd workspace</h3></header>
+        <p class="shelf-project"><svg><use href="#i-folder"/></svg><b>Orbit</b></p>
+        <ol>
+          <li data-at="18"><strong>Project</strong><span>code/orbit</span></li>
+          <li data-at="20"><strong>Rules</strong><span>Test every currency</span></li>
+          <li class="note" data-at="22"><p>No handoff yet</p><div class="note-card" data-at="10"><strong>Handoff, Monday</strong>
+            <dl><div><dt>Changed</dt><dd>Cart total</dd></div><div><dt>Checked</dt><dd>47 of 48 tests</dd></div><div><dt>Next</dt><dd>Refunds in yen</dd></div></dl></div></li>
+        </ol>
+      </article>
+      <article class="session tuesday" data-at="13">
+        <header><img src="/img/marks/codex.webp" width="20" height="20" alt=""><h3>Codex</h3><time>Tue 09:12</time></header>
+        <p class="ask" data-at="14" data-type>Continue the checkout fix in Orbit.</p>
+        <ol>
+          <li data-at="18"><svg><use href="#i-running"/></svg>Finds the repo</li>
+          <li data-at="20"><svg><use href="#i-running"/></svg>Reads the project rules</li>
+          <li data-at="22"><svg><use href="#i-running"/></svg>Reads Monday’s handoff</li>
+          <li data-at="24"><svg><use href="#i-running"/></svg>Fixes the refund case</li>
+          <li class="passed" data-at="27"><svg><use href="#i-done"/></svg>48 of 48 tests pass</li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="answers" id="workspace-views">
+  <div class="bound answers-grid">
+    <div class="answers-copy">
+      <h2>Answer what needs you.</h2>
+      <p>Agents leave questions that can wait. You find them in one list across all projects and answer with a click. The rest goes on without you.</p>
+      <a class="link link-text" href="/docs/#product-views">See the dashboard and the Windows widget</a>
+    </div>
+    <div class="queue" data-queue>
+      <header><h3>Needs you</h3><span class="queue-count" aria-live="polite"><b>3</b> waiting</span><span class="queue-try">Example. Try it.</span></header>
+      <ul>
+        <li><div><strong>Approve the Orbit 2.8.1 release notes?</strong><span>Orbit, asked by Claude Code</span></div><div class="options"><button type="button">Approve</button><button type="button">Change them</button></div></li>
+        <li><div><strong>Which storage should the nightly archive use?</strong><span>Atlas, asked by Codex</span></div><div class="options"><button type="button">Standard</button><button type="button">Cold</button></div></li>
+        <li class="late"><div><strong>Ship Harbor on Friday or wait for the crash fix?</strong><span>Harbor, asked by Antigravity</span></div><div class="options"><button type="button">Friday</button><button type="button">Wait for the fix</button></div></li>
+      </ul>
+      <p class="queue-empty" hidden>Nothing needs you. <button type="button">Start again</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="files">
+  <div class="bound">
+    <div class="head">
+      <h2>It’s a folder on your computer.</h2>
+      <p>Projects, tasks, handoffs and lessons are Markdown and YAML files. Open them in any editor and keep them in Git. Your repos stay where they are.</p>
+    </div>
+    <div class="files-window">
+      <div class="workspace-files" data-workspace-files>
+        <div class="workspace-files-title">Workspace files</div>
+        <pre class="tree-plain">content
+  projects
+    orbit
+      project.yaml
+      rules.md
+  missions
+    2026-12-checkout
+      README.md
+      sessions
+        12-14-checkout/handoff.md
+        12-15-refunds/summary.md
+  tasks
+  vault
+    lessons
+CLAUDE.md
+dodd.config.yaml</pre>
+      </div>
+      <figure class="preview">
+        <figcaption><span data-preview-path>sessions/12-14-checkout/handoff.md</span><span data-preview-note>What the next session reads first</span></figcaption>
+        <pre tabindex="0"><code data-preview># Handoff: checkout rounding
+
+Goal      Totals are right in every currency
+Changed   Cart total rounds per currency
+Files     cart/total.ts, cart/total.test.ts
+Checked   47 of 48 tests pass
+Open      Refunds in yen still round wrong
+Next      Fix the refund case, then run all tests</code></pre>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="teach" id="lesson">
+  <div class="bound teach-grid">
+    <ol class="teach-story" data-sequence="teach">
+      <li class="missed" data-at="1"><time>2 December</time><p>The release notes left out the migration step.</p></li>
+      <li class="learned" data-at="3"><blockquote>Check for migrations before you write release notes.</blockquote><p data-at="6"><svg aria-hidden="true"><use href="#i-done"/></svg>Approved by you</p></li>
+      <li class="used" data-at="8"><time>16 December</time><p>The next agent sees the lesson and adds the step.</p></li>
+    </ol>
+    <div class="teach-copy">
+      <h2>Teach it once.</h2>
+      <p>When an agent misses something, turn it into a short lesson. You approve it. A matching hook can bring it back in a later session.</p>
+      <ul>
+        <li><a class="link link-text" href="/docs/#lessons">How lessons work</a></li>
+        <li><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/project-context.md#deliberate-knowledge-updates" target="_blank" rel="noopener noreferrer">How project knowledge is reviewed</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="morning">
+  <div class="bound">
+    <div class="head">
+      <h2>Some work is done before you start.</h2>
+      <p>Small jobs run on a schedule while the dashboard is on. They are plain scripts and cost no tokens. Jobs that use Claude stay off until you switch them on.</p>
+    </div>
+    <ol class="line" data-sequence="morning">
+      <li data-at="1"><i><svg><use href="#i-lesson"/></svg></i><time>07:30</time><strong>Lessons</strong><span>Collects lesson ideas from your session logs</span></li>
+      <li data-at="4"><i><svg><use href="#i-improve"/></svg></i><time>07:35</time><strong>Proposals</strong><span>Collects ideas for a better setup</span></li>
+      <li data-at="7"><i><svg><use href="#i-update"/></svg></i><time>08:05</time><strong>Releases</strong><span>Looks for new versions of Dōdd and its packs</span></li>
+      <li class="you" data-at="10"><i><img src="/favicon.svg" width="34" height="34" alt=""></i><time>09:00</time><strong>You</strong><span>Open one page and decide what to keep</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="packs">
+  <div class="bound packs-grid">
+    <div><h2>Add only what you use.</h2><p>Five optional packs connect Dōdd to the tools around it. Setup offers them.</p></div>
+    <ul data-sequence="packs">
+      <li data-at="1"><a href="https://github.com/Dodd-Zone/dodd-pack-github" target="_blank" rel="noopener noreferrer"><svg><use href="#i-pull"/></svg><strong>GitHub</strong><span>Review requests, your pull requests and assigned issues</span></a></li>
+      <li data-at="2"><a href="https://github.com/Dodd-Zone/dodd-pack-worktree-monitoring" target="_blank" rel="noopener noreferrer"><svg><use href="#i-branch"/></svg><strong>Worktrees</strong><span>A separate checkout for each agent</span></a></li>
+      <li data-at="3"><a href="https://github.com/Dodd-Zone/dodd-pack-agent-integration" target="_blank" rel="noopener noreferrer"><svg><use href="#i-plug"/></svg><strong>Agent integration</strong><span>Connects Claude Code, Codex and Antigravity</span></a></li>
+      <li data-at="4"><a href="https://github.com/Dodd-Zone/dodd-pack-workspace-automation" target="_blank" rel="noopener noreferrer"><svg><use href="#i-clock"/></svg><strong>Workspace Automation</strong><span>A Git history of your workspace</span></a></li>
+      <li data-at="5"><a href="https://github.com/Dodd-Zone/dodd-pack-widget" target="_blank" rel="noopener noreferrer"><svg><use href="#i-panel"/></svg><strong>Health Widget</strong><span>Questions and failed jobs on your Windows desktop</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="start" id="install">
+  <div class="bound start-grid">
+    <div>
+      <h2>Start with one command.</h2>
+      <div class="cmd" data-copy-label="setup command"><pre tabindex="0"><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
+      <p>Needs Node.js 24 or newer. Dōdd is open source under the MIT license.</p>
+      <div class="start-links"><a class="link link-text" href="/download/">See the setup steps</a><a class="link link-text" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">Read the code on GitHub</a></div>
+    </div>
+    <ol class="steps" data-sequence="start">
+      <li data-at="1">Checks and installs the release</li>
+      <li data-at="3">Creates your workspace</li>
+      <li data-at="5">Offers packs and connects your agents</li>
+      <li data-at="7">Starts the dashboard</li>
+    </ol>
   </div>
 </section>
 </main>
@@ -154,8 +273,7 @@
   </div>
 </footer>
 </div>
-<script type="module" src="/workspace-map.js"></script>
+<script type="module" src="/home.js"></script>
 <script defer src="/install.js"></script>
-<script defer src="/image-dialog.js"></script>
 </body>
 </html>
