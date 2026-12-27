@@ -34,6 +34,7 @@
   <symbol id="i-plug" viewBox="0 0 24 24"><path d="m9.8 6 8.2 8.2-1.6 1.6a5.8 5.8 0 0 1-8.2-8.2L9.8 6ZM4 20l3.5-3.5M15 4l-3.5 3.5M20 9l-3.5 3.5"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
   <symbol id="i-panel" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m21 21-6-6"/></symbol>
   <symbol id="i-done" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
   <symbol id="i-running" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-waiting" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
@@ -45,7 +46,7 @@
   <div class="bound top">
     <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/tour/">Tour</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
@@ -54,35 +55,37 @@
 <main id="main" tabindex="-1">
 
 <section class="first">
-  <div class="bound first-stage">
-    <div class="first-copy">
-      <h1><span>Many projects.</span> <span>One starting point.</span></h1>
-      <p>Open your coding agent in one local workspace. It can find the right repo, read its rules and pick up from the last handoff.</p>
+  <div class="bound first-copy">
+    <h1><span>Many projects.</span> <span>One starting point.</span></h1>
+    <div class="first-text">
+      <p>Open your coding agent in one local workspace. It can find the right repo, read its rules and go on from the last handoff. You see everything on one page.</p>
       <div class="cmd" data-copy-label="setup command"><pre tabindex="0"><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
-      <a class="link link-text" href="/download/">See what setup does</a>
-      <a class="cue cue-small" href="#workflow"><span>Scroll to see how it works</span><svg viewBox="0 0 24 34" aria-hidden="true"><path d="m5 5 7 7 7-7"/><path d="m5 14 7 7 7-7"/><path d="m5 23 7 7 7-7"/></svg></a>
+      <p class="first-links"><a class="btn primary" href="/tour/">Take the tour</a><a class="link link-text" href="/download/">See what setup does</a></p>
     </div>
-    <div class="tracks" role="img" aria-label="Seven projects on tracks that start at one Dōdd workspace. Some are done, some are running, one waits for an answer.">
-      <svg class="tracks-lines" viewBox="0 0 600 600" aria-hidden="true">
-        <g class="after"><path d="M500 48H1500M500 132H1500M500 216H1500M500 300H1500M500 384H1500M500 468H1500M500 552H1500"/></g>
-        <g class="before">
-          <path data-line="0" class="done" d="M80 300H100Q122 300 122 278V70Q122 48 144 48H240"/>
-          <path data-line="6" class="done" d="M80 300H100Q122 300 122 322V530Q122 552 144 552H240"/>
-          <path data-line="1" class="running" d="M80 300H122Q144 300 144 278V154Q144 132 166 132H240"/>
-          <path data-line="5" class="running" d="M80 300H122Q144 300 144 322V446Q144 468 166 468H240"/>
-          <path data-line="2" class="waiting" d="M80 300H144Q166 300 166 278V238Q166 216 188 216H240"/>
-          <path data-line="4" class="todo" d="M80 300H144Q166 300 166 322V362Q166 384 188 384H240"/>
-          <path data-line="3" class="done" d="M80 300H240"/>
-        </g>
-        <g class="mark" transform="translate(-20 230) scale(1.3)"><circle cx="48" cy="54" r="25" stroke="#DFEAE8" stroke-width="10"/><path d="M35.5 14H60.5" stroke="#42DDA0" stroke-width="8" stroke-linecap="square"/></g>
+  </div>
+  <div class="bound stage">
+    <div class="tracks" role="img" aria-label="Six projects on tracks that lead into one Dōdd workspace. Some are done, some are running, two wait for an answer.">
+      <div class="slips">
+        <div class="slip done" style="--i:0"><b>Relay</b><span>Work saved</span><svg><use href="#i-done"/></svg></div>
+        <div class="slip running" style="--i:1"><b>Orbit</b><span>Agent at work</span><svg><use href="#i-running"/></svg></div>
+        <div class="slip waiting" style="--i:2"><b>Forge</b><span>Waits for you</span><svg><use href="#i-waiting"/></svg></div>
+        <div class="slip waiting" style="--i:3"><b>Atlas</b><span>Waits for you</span><svg><use href="#i-waiting"/></svg></div>
+        <div class="slip done" style="--i:4"><b>Prism</b><span>Tests pass</span><svg><use href="#i-done"/></svg></div>
+        <div class="slip todo" style="--i:5"><b>Quarry</b><span>Not started</span><svg><use href="#i-todo"/></svg></div>
+      </div>
+      <svg class="wires" viewBox="0 0 1240 150" preserveAspectRatio="none" aria-hidden="true">
+        <path data-line="0" class="done" d="M103 0V82Q103 96 117 96H578.5Q592.5 96 592.5 110V150"/>
+        <path data-line="1" class="running" d="M310 0V52Q310 66 324 66H589.5Q603.5 66 603.5 80V150"/>
+        <path data-line="2" class="waiting" d="M517 0V22Q517 36 531 36H600.5Q614.5 36 614.5 50V150"/>
+        <path data-line="3" class="waiting" d="M723 0V22Q723 36 709 36H639.5Q625.5 36 625.5 50V150"/>
+        <path data-line="4" class="done" d="M930 0V52Q930 66 916 66H650.5Q636.5 66 636.5 80V150"/>
+        <path data-line="5" class="todo" d="M1137 0V82Q1137 96 1123 96H661.5Q647.5 96 647.5 110V150"/>
       </svg>
-      <div class="slip done" style="--i:0;--x:-6;--y:0;--r:-8"><b>Orbit</b><span>Handoff saved</span><svg><use href="#i-done"/></svg></div>
-      <div class="slip running" style="--i:1;--x:22;--y:7;--r:6"><b>Atlas</b><span>Agent at work</span><svg><use href="#i-running"/></svg></div>
-      <div class="slip waiting" style="--i:2;--x:-27;--y:3;--r:9"><b>Harbor</b><span>Waits for you</span><svg><use href="#i-waiting"/></svg></div>
-      <div class="slip done" style="--i:3;--x:14;--y:4;--r:-7"><b>Lumen</b><span>Release checked</span><svg><use href="#i-done"/></svg></div>
-      <div class="slip todo" style="--i:4;--x:30;--y:5;--r:10"><b>Comet</b><span>Not started</span><svg><use href="#i-todo"/></svg></div>
-      <div class="slip running" style="--i:5;--x:-22;--y:-3;--r:-6"><b>Delta</b><span>Tests running</span><svg><use href="#i-running"/></svg></div>
-      <div class="slip done" style="--i:6;--x:10;--y:3;--r:5"><b>Sable</b><span>Docs updated</span><svg><use href="#i-done"/></svg></div>
+      <svg class="hub" viewBox="0 0 96 96" aria-hidden="true"><circle class="hub-ground" cx="48" cy="48" r="46"/><circle cx="48" cy="54" r="21" stroke="#DFEAE8" stroke-width="8.5"/><path d="M37.5 19.5H58.5" stroke="#42DDA0" stroke-width="7" stroke-linecap="square"/></svg>
+    </div>
+    <div class="stage-views">
+      <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:38472</span></div><picture><source media="(max-width: 600px)" srcset="/img/tour/overview-phone-780.webp" width="780" height="1688"><img src="/img/tour/overview-1440.webp" srcset="/img/tour/overview-1440.webp 1440w, /img/tour/overview-2880.webp 2880w" sizes="(max-width: 1240px) 94vw, 1150px" width="1440" height="900" fetchpriority="high" decoding="async" alt="The Overview of Dōdd with sample data: decisions waiting, overdue tasks, tasks due today and failing jobs, then the projects that need attention, what comes up this week and what happened since yesterday."></picture></div>
+      <img class="stage-phone" src="/img/tour/overview-phone-780.webp" width="780" height="1688" decoding="async" alt="The same Overview on a phone.">
     </div>
   </div>
   <div class="bound first-foot">
@@ -90,9 +93,8 @@
       <li><img src="/img/marks/claude-code.webp" alt="" width="24" height="24">Claude Code</li>
       <li><img src="/img/marks/codex.webp" alt="" width="24" height="24">Codex</li>
       <li><img src="/img/marks/antigravity.webp" alt="" width="24" height="24">Antigravity</li>
-      <li><img src="/img/marks/t3-code.webp" alt="" width="24" height="24">T3 Code</li>
+      <li class="inside"><img src="/img/marks/t3-code.webp" alt="" width="24" height="24">also inside T3 Code</li>
     </ul>
-    <a class="cue" href="#workflow"><span>Scroll to see how it works</span><svg viewBox="0 0 24 34" aria-hidden="true"><path d="m5 5 7 7 7-7"/><path d="m5 14 7 7 7-7"/><path d="m5 23 7 7 7-7"/></svg></a>
     <button type="button" class="still-toggle" hidden>Pause motion</button>
   </div>
 </section>
@@ -101,38 +103,38 @@
   <div class="bound">
     <div class="head">
       <h2>Stop on Monday. Continue on Tuesday.</h2>
-      <p>A session saves what it changed, what it checked and what comes next. The next one reads that and goes on, even in another tool.</p>
+      <p>Some customers get a webhook twice. One agent finds the cause, another repairs it the next day. The handoff between them is a file, so it works across tools.</p>
     </div>
     <div class="days-grid" data-sequence="days">
       <article class="session monday" data-at="13">
         <header><img src="/img/marks/claude-code.webp" width="20" height="20" alt=""><h3>Claude Code</h3><time>Mon 18:20</time></header>
-        <p class="ask" data-at="1" data-type>Fix the rounding bug in Orbit, then save a handoff.</p>
+        <p class="ask" data-at="1" data-type>Customers get some webhooks twice. Find out why.</p>
         <ol>
-          <li data-at="5"><svg><use href="#i-running"/></svg>Fixes the cart total</li>
-          <li data-at="7"><svg><use href="#i-running"/></svg>Runs the tests, 47 of 48 pass</li>
+          <li data-at="5"><svg><use href="#i-running"/></svg>Repeats it with a slow endpoint</li>
+          <li data-at="7"><svg><use href="#i-running"/></svg>Writes a test that fails 1 time in 40</li>
           <li data-at="9"><svg><use href="#i-handoff"/></svg>Saves a handoff</li>
         </ol>
         <p class="end">Session closed</p>
       </article>
       <article class="shelf">
         <header><img src="/favicon.svg" width="22" height="22" alt=""><h3>Dōdd workspace</h3></header>
-        <p class="shelf-project"><svg><use href="#i-folder"/></svg><b>Orbit</b></p>
+        <p class="shelf-project"><svg><use href="#i-folder"/></svg><b>Relay</b></p>
         <ol>
-          <li data-at="18"><strong>Project</strong><span>code/orbit</span></li>
-          <li data-at="20"><strong>Rules</strong><span>Test every currency</span></li>
+          <li data-at="18"><strong>Project</strong><span>code/relay</span></li>
+          <li data-at="20"><strong>Rules</strong><span>Never log a request body</span></li>
           <li class="note" data-at="22"><p>No handoff yet</p><div class="note-card" data-at="10"><strong>Handoff, Monday</strong>
-            <dl><div><dt>Changed</dt><dd>Cart total</dd></div><div><dt>Checked</dt><dd>47 of 48 tests</dd></div><div><dt>Next</dt><dd>Refunds in yen</dd></div></dl></div></li>
+            <dl><div><dt>Found</dt><dd>The lock ends too early</dd></div><div><dt>Checked</dt><dd>A failing test</dd></div><div><dt>Next</dt><dd>Renew the lock</dd></div></dl></div></li>
         </ol>
       </article>
       <article class="session tuesday" data-at="13">
         <header><img src="/img/marks/codex.webp" width="20" height="20" alt=""><h3>Codex</h3><time>Tue 09:12</time></header>
-        <p class="ask" data-at="14" data-type>Continue the checkout fix in Orbit.</p>
+        <p class="ask" data-at="14" data-type>Continue the fix in Relay.</p>
         <ol>
           <li data-at="18"><svg><use href="#i-running"/></svg>Finds the repo</li>
           <li data-at="20"><svg><use href="#i-running"/></svg>Reads the project rules</li>
           <li data-at="22"><svg><use href="#i-running"/></svg>Reads Monday’s handoff</li>
-          <li data-at="24"><svg><use href="#i-running"/></svg>Fixes the refund case</li>
-          <li class="passed" data-at="27"><svg><use href="#i-done"/></svg>48 of 48 tests pass</li>
+          <li data-at="24"><svg><use href="#i-running"/></svg>Renews the lock during a request</li>
+          <li class="passed" data-at="27"><svg><use href="#i-done"/></svg>200 of 200 runs pass</li>
         </ol>
       </article>
     </div>
@@ -142,18 +144,46 @@
 <section class="answers" id="workspace-views">
   <div class="bound answers-grid">
     <div class="answers-copy">
-      <h2>Answer what needs you.</h2>
-      <p>Agents leave questions that can wait. You find them in one list across all projects and answer with a click. The rest goes on without you.</p>
-      <a class="link link-text" href="/docs/#product-views">See the dashboard and the Windows widget</a>
+      <h2>Your agent asks. You answer when you have time.</h2>
+      <p>Questions that only you can decide wait in one list. Each comes with a recommendation and the reason for it. The agent reads your answers and goes on.</p>
+      <a class="link link-text" href="/tour/#questions">See a real round of questions</a>
     </div>
-    <div class="queue" data-queue>
-      <header><h3>Needs you</h3><span class="queue-count" aria-live="polite"><b>3</b> waiting</span><span class="queue-try">Example. Try it.</span></header>
-      <ul>
-        <li><div><strong>Approve the Orbit 2.8.1 release notes?</strong><span>Orbit, asked by Claude Code</span></div><div class="options"><button type="button">Approve</button><button type="button">Change them</button></div></li>
-        <li><div><strong>Which storage should the nightly archive use?</strong><span>Atlas, asked by Codex</span></div><div class="options"><button type="button">Standard</button><button type="button">Cold</button></div></li>
-        <li class="late"><div><strong>Ship Harbor on Friday or wait for the crash fix?</strong><span>Harbor, asked by Antigravity</span></div><div class="options"><button type="button">Friday</button><button type="button">Wait for the fix</button></div></li>
-      </ul>
-      <p class="queue-empty" hidden>Nothing needs you. <button type="button">Start again</button></p>
+    <div class="round" data-round>
+      <header><div><h3>Relay outbox: what we settle before the canary</h3><p>Asked by RELAY-5</p></div><span class="round-try">Example. Try it.</span></header>
+      <div class="round-state"><i><b></b></i><span aria-live="polite">0 of 3 answered</span></div>
+      <ol>
+        <li data-q="1"><p class="q-text"><span>1</span>How does a dispatcher keep its row during a slow request?</p><div class="q-options"><button type="button" aria-pressed="false" data-recommended><b>Renew the lease every 20 seconds <em>Recommended</em></b><small>The row stays with one dispatcher as long as it lives.</small></button><button type="button" aria-pressed="false"><b>Make the lease longer than the timeout</b><small>Simple, but a stopped dispatcher blocks its rows for two minutes.</small></button></div></li>
+        <li data-q="2"><p class="q-text"><span>2</span>How fast does the share grow?</p><div class="q-options"><button type="button" aria-pressed="false" data-recommended><b>5 % for a day, 50 % for a day, then all <em>Recommended</em></b><small>Each step is one change of the flag.</small></button><button type="button" aria-pressed="false"><b>Everything at once, at night</b><small>One evening, no way to compare.</small></button></div></li>
+        <li data-q="3"><p class="q-text"><span>3</span>When does the polling worker go?</p><div class="q-options"><button type="button" aria-pressed="false" data-recommended><b>One release later <em>Recommended</em></b><small>Until then the flag brings it back within a minute.</small></button><button type="button" aria-pressed="false"><b>In the same release</b><small>Less code to keep, no way back.</small></button></div></li>
+      </ol>
+      <footer><button type="button" class="btn" data-all>Take all recommendations</button><button type="button" class="btn primary" data-send disabled>Send</button><p hidden>Sent to RELAY-5. <button type="button" data-again>Start again</button></p></footer>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <div class="bound">
+    <div class="head">
+      <h2>One board for you and your agents.</h2>
+      <p>Every task says who does it. Agents move their own cards, tick their checklist and write into the task how they checked it.</p>
+    </div>
+    <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:38472</span></div><picture><source media="(max-width: 600px)" srcset="/img/tour/tasks-phone-780.webp" width="780" height="1688"><img src="/img/tour/board-1440.webp" srcset="/img/tour/board-1440.webp 1440w, /img/tour/board-2880.webp 2880w" sizes="(max-width: 1240px) 94vw, 1150px" width="1440" height="900" loading="lazy" decoding="async" alt="The task board with sample data: to do, doing, blocked, waiting and done. Each card says whether it is for you or for the agent."></picture></div>
+  </div>
+</section>
+
+<section class="pages">
+  <div class="bound">
+    <div class="head">
+      <h2>Give a project its own pages.</h2>
+      <p>Ask your agent for a page about a release, a refactoring or anything else you want to follow. It becomes a tab of the project, in the look of Dōdd.</p>
+    </div>
+    <div class="switch" data-switch>
+      <div class="switch-tabs" role="tablist" aria-label="Examples of a project’s own pages">
+        <button type="button" role="tab" id="tab-pipeline" aria-controls="page-pipeline" aria-selected="true">Release pipeline</button>
+        <button type="button" role="tab" id="tab-outbox" aria-controls="page-outbox" aria-selected="false" tabindex="-1">Outbox refactoring</button>
+      </div>
+      <div role="tabpanel" id="page-pipeline" aria-labelledby="tab-pipeline"><div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:38472</span></div><picture><source media="(max-width: 600px)" srcset="/img/tour/page-pipeline-phone-780.webp" width="780" height="1688"><img src="/img/tour/page-pipeline-1440.webp" srcset="/img/tour/page-pipeline-1440.webp 1440w, /img/tour/page-pipeline-2880.webp 2880w" sizes="(max-width: 1240px) 94vw, 1150px" width="1440" height="900" loading="lazy" decoding="async" alt="The page Release pipeline of the sample project Relay: releases in December, time from merge to live, flaky tests, cache hits and the stages of the release that runs now."></picture></div></div>
+      <div role="tabpanel" id="page-outbox" aria-labelledby="tab-outbox"><div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:38472</span></div><picture><source media="(max-width: 600px)" srcset="/img/tour/page-outbox-phone-780.webp" width="780" height="1688"><img src="/img/tour/page-outbox-1440.webp" srcset="/img/tour/page-outbox-1440.webp 1440w, /img/tour/page-outbox-2880.webp 2880w" sizes="(max-width: 1240px) 94vw, 1150px" width="1440" height="900" loading="lazy" decoding="async" alt="The page Outbox refactoring of the sample project Relay: six of nine pull requests merged, each with what it does, its size and its state."></picture></div></div>
     </div>
   </div>
 </section>
@@ -169,15 +199,15 @@
         <div class="workspace-files-title">Workspace files</div>
         <pre class="tree-plain">content
   projects
-    orbit
+    relay
       project.yaml
       rules.md
   missions
-    2026-12-checkout
+    2026-12-relay-outbox
       README.md
       sessions
-        12-14-checkout/handoff.md
-        12-15-refunds/summary.md
+        12-14-double-delivery/handoff.md
+        12-15-renew-the-lock/summary.md
   tasks
   vault
     lessons
@@ -185,63 +215,35 @@ CLAUDE.md
 dodd.config.yaml</pre>
       </div>
       <figure class="preview">
-        <figcaption><span data-preview-path>sessions/12-14-checkout/handoff.md</span><span data-preview-note>What the next session reads first</span></figcaption>
-        <pre tabindex="0"><code data-preview># Handoff: checkout rounding
+        <figcaption><span data-preview-path>sessions/12-14-double-delivery/handoff.md</span><span data-preview-note>What the next session reads first</span></figcaption>
+        <pre tabindex="0"><code data-preview># Handoff: webhooks that arrive twice
 
-Goal      Totals are right in every currency
-Changed   Cart total rounds per currency
-Files     cart/total.ts, cart/total.test.ts
-Checked   47 of 48 tests pass
-Open      Refunds in yen still round wrong
-Next      Fix the refund case, then run all tests</code></pre>
+Goal      Each event is delivered once
+Found     The lock ends while a slow request is open
+Files     dispatcher/lease.ts, two-workers.test.ts
+Checked   The new test fails 1 time in 40
+Open      The lock is not renewed yet
+Next      Renew it every 20 seconds, then 200 runs</code></pre>
       </figure>
     </div>
   </div>
 </section>
 
-<section class="teach" id="lesson">
-  <div class="bound teach-grid">
-    <ol class="teach-story" data-sequence="teach">
-      <li class="missed" data-at="1"><time>2 December</time><p>The release notes left out the migration step.</p></li>
-      <li class="learned" data-at="3"><blockquote>Check for migrations before you write release notes.</blockquote><p data-at="6"><svg aria-hidden="true"><use href="#i-done"/></svg>Approved by you</p></li>
-      <li class="used" data-at="8"><time>16 December</time><p>The next agent sees the lesson and adds the step.</p></li>
-    </ol>
-    <div class="teach-copy">
-      <h2>Teach it once.</h2>
-      <p>When an agent misses something, turn it into a short lesson. You approve it. A matching hook can bring it back in a later session.</p>
-      <ul>
-        <li><a class="link link-text" href="/docs/#lessons">How lessons work</a></li>
-        <li><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/project-context.md#deliberate-knowledge-updates" target="_blank" rel="noopener noreferrer">How project knowledge is reviewed</a></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="morning">
+<section class="more">
   <div class="bound">
     <div class="head">
-      <h2>Some work is done before you start.</h2>
-      <p>Small jobs run on a schedule while the dashboard is on. They are plain scripts and cost no tokens. Jobs that use Claude stay off until you switch them on.</p>
+      <h2>And the rest of the work.</h2>
+      <p>The tour goes through all of it with pictures, one step after the other.</p>
     </div>
-    <ol class="line" data-sequence="morning">
-      <li data-at="1"><i><svg><use href="#i-lesson"/></svg></i><time>07:30</time><strong>Lessons</strong><span>Collects lesson ideas from your session logs</span></li>
-      <li data-at="4"><i><svg><use href="#i-improve"/></svg></i><time>07:35</time><strong>Proposals</strong><span>Collects ideas for a better setup</span></li>
-      <li data-at="7"><i><svg><use href="#i-update"/></svg></i><time>08:05</time><strong>Releases</strong><span>Looks for new versions of Dōdd and its packs</span></li>
-      <li class="you" data-at="10"><i><img src="/favicon.svg" width="34" height="34" alt=""></i><time>09:00</time><strong>You</strong><span>Open one page and decide what to keep</span></li>
-    </ol>
-  </div>
-</section>
-
-<section class="packs">
-  <div class="bound packs-grid">
-    <div><h2>Add only what you use.</h2><p>Five optional packs connect Dōdd to the tools around it. Setup offers them.</p></div>
-    <ul data-sequence="packs">
-      <li data-at="1"><a href="https://github.com/Dodd-Zone/dodd-pack-github" target="_blank" rel="noopener noreferrer"><svg><use href="#i-pull"/></svg><strong>GitHub</strong><span>Review requests, your pull requests and assigned issues</span></a></li>
-      <li data-at="2"><a href="https://github.com/Dodd-Zone/dodd-pack-worktree-monitoring" target="_blank" rel="noopener noreferrer"><svg><use href="#i-branch"/></svg><strong>Worktrees</strong><span>A separate checkout for each agent</span></a></li>
-      <li data-at="3"><a href="https://github.com/Dodd-Zone/dodd-pack-agent-integration" target="_blank" rel="noopener noreferrer"><svg><use href="#i-plug"/></svg><strong>Agent integration</strong><span>Connects Claude Code, Codex and Antigravity</span></a></li>
-      <li data-at="4"><a href="https://github.com/Dodd-Zone/dodd-pack-workspace-automation" target="_blank" rel="noopener noreferrer"><svg><use href="#i-clock"/></svg><strong>Workspace Automation</strong><span>A Git history of your workspace</span></a></li>
-      <li data-at="5"><a href="https://github.com/Dodd-Zone/dodd-pack-widget" target="_blank" rel="noopener noreferrer"><svg><use href="#i-panel"/></svg><strong>Health Widget</strong><span>Questions and failed jobs on your Windows desktop</span></a></li>
+    <ul>
+      <li><a href="/tour/#lessons"><svg aria-hidden="true"><use href="#i-lesson"/></svg><strong>Lessons</strong><span>A mistake becomes a short reminder. After your approval, agents get it when it fits.</span></a></li>
+      <li><a href="/tour/#plan"><svg aria-hidden="true"><use href="#i-improve"/></svg><strong>Missions and roadmaps</strong><span>The goal, the plan and how far it really is.</span></a></li>
+      <li><a href="/tour/#jobs"><svg aria-hidden="true"><use href="#i-clock"/></svg><strong>Scheduled jobs</strong><span>Small scripts that cost no tokens. Jobs that use Claude are off until you allow them.</span></a></li>
+      <li><a href="/tour/#sessions"><svg aria-hidden="true"><use href="#i-search"/></svg><strong>Search and sessions</strong><span>Find what was said last week, in Claude Code or Codex.</span></a></li>
+      <li><a href="/tour/#overview"><svg aria-hidden="true"><use href="#i-panel"/></svg><strong>On your phone</strong><span>The whole dashboard in a layout for a small screen.</span></a></li>
+      <li><a href="/tour/#packs"><svg aria-hidden="true"><use href="#i-plug"/></svg><strong>Five optional packs</strong><span>GitHub, worktrees, a Windows widget, a Git history of your notes, Git checks.</span></a></li>
     </ul>
+    <a class="btn primary" href="/tour/">Take the tour</a>
   </div>
 </section>
 
@@ -250,7 +252,7 @@ Next      Fix the refund case, then run all tests</code></pre>
     <div>
       <h2>Start with one command.</h2>
       <div class="cmd" data-copy-label="setup command"><pre tabindex="0"><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
-      <p>Needs Node.js 24 or newer. Dōdd is open source under the MIT license.</p>
+      <p>You need Node.js 24 or newer. Install Git too: packs and project folders need it. Dōdd is free and open source.</p>
       <div class="start-links"><a class="link link-text" href="/download/">See the setup steps</a><a class="link link-text" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">Read the code on GitHub</a></div>
     </div>
     <ol class="steps" data-sequence="start">
@@ -266,7 +268,7 @@ Next      Fix the refund case, then run all tests</code></pre>
   <div class="bound top">
     <span class="mono">Dōdd · MIT</span>
     <nav aria-label="Footer">
-      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/tour/">Tour</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Setup</a>
       <a href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer" class="link-icon">GitHub</a>
     </nav>

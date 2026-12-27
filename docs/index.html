@@ -26,7 +26,7 @@
   <div class="bound top">
     <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/docs/" aria-current="page">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/tour/">Tour</a><a href="/docs/" aria-current="page">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
@@ -159,11 +159,11 @@
 <article class="example-card" id="lessons">
   <header class="example-head">
     <h3 id="review">Review what carries forward</h3>
-    <p>Review lessons, proposed edits and improvements through their own paths. Keep an approved reminder for a matching prompt, apply a reviewed knowledge diff, or decide which improvement deserves its own task.</p>
+    <p>You approve every lesson before an agent gets it. An agent can correct a wrong project text at once, and the history keeps the old one. Rules and ideas for improvements wait for you.</p>
   </header>
   <figure class="motion-figure" aria-label="Learning and approvals diagram">
     <div class="graph" data-diagram="review"></div>
-    <p class="diagram-outline">Session friction can become a lesson that surfaces after approval and a matching hook. A knowledge edit needs a reviewed diff and explicit application. An improvement proposal can become a follow-up task.</p>
+    <p class="diagram-outline">A problem in a session can become a lesson. It is shown after your approval, when a prompt matches. An agent corrects a wrong project text itself, and the history keeps the old text. An improvement idea can become a task.</p>
     <figcaption>One release review recorded a stale PR description. A matching prompt later surfaced the approved reminder to check it.</figcaption>
   </figure>
   <details class="example-details">
@@ -171,7 +171,7 @@
     <ul class="features">
       <li>Lesson candidates and improvement proposals can reach their queues through intake when the scheduler runs.</li>
       <li>Approved lessons may match a prompt or tool event in a configured harness. Some actions also have guards or separate activation approval.</li>
-      <li>Review and explicitly apply a proposed knowledge revision. Approving guidance does not itself complete a follow-up task.</li>
+      <li>A correction of project knowledge is in the file at once, marked as made by an agent. You can bring the old text back. Changes to rules, and texts you declined before, wait for your decision.</li>
     </ul>
     <ul class="references" aria-label="GitHub references">
       <li><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/lessons.md" target="_blank" rel="noopener noreferrer" class="link-icon">Lessons, hooks and guards</a></li>
@@ -185,17 +185,17 @@
 <article class="example-card wide-example" id="read">
   <header class="example-head">
     <h3>Find work without asking for a recap</h3>
-    <p>Check Today for decisions and due work, search the Library for context, or use Activity and Sessions to trace what happened. A project can also have an HTML report that reads like a briefing.</p>
+    <p>The Overview shows decisions and due work. Search the Library for context, or open Activity to see what happened in a session. A project can also have its own page, made by an agent.</p>
   </header>
   <figure class="motion-figure" aria-label="Dashboard and project reports diagram">
     <div class="graph" data-diagram="read"></div>
-    <p class="diagram-outline">Workspace records feed Today, Library, Activity, and project reports. Use them to find decisions, look up context or check completed work.</p>
+    <p class="diagram-outline">Workspace records feed the Overview, the Library, Activity and project pages. Use them to find decisions, look up context or check completed work.</p>
     <figcaption>The dashboard and the session refer to the same local work records.</figcaption>
   </figure>
   <details class="example-details">
     <summary>Related features and references</summary>
     <ul class="features">
-      <li>Work shows projects, tasks, roadmaps and Inbound. Review collects decisions and approval work. System gives access to runtime and pack status.</li>
+      <li>Work shows tasks, missions, roadmaps, the Inbox and Inbound. Projects have their own entry in the menu. Review collects decisions and approvals. System shows jobs, versions and packs.</li>
       <li>The local dashboard has phone layouts. The optional Windows widget provides a compact health view.</li>
       <li>A project can mount a local HTML report using View Kit. A trusted app has separate approval and capability grants.</li>
     </ul>
@@ -206,19 +206,7 @@
     </ul>
   </details>
   <p class="reference"><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/dashboard.md" target="_blank" rel="noopener noreferrer" class="link-icon">Dashboard guide on GitHub</a></p>
-  <div class="product-shots" id="product-views">
-    <figure class="product-shot">
-      <figcaption><strong>Today dashboard</strong><span>Find items that need a decision and see which work is due.</span></figcaption>
-      <picture>
-        <source media="(max-width: 600px)" srcset="/img/dashboard-phone-780.webp 780w, /img/dashboard-phone-1560.webp 1560w" sizes="calc(100vw - 34px)" width="780" height="1312">
-        <img src="/img/dashboard-desktop-1440.webp" srcset="/img/dashboard-desktop-1440.webp 1440w, /img/dashboard-desktop-4320.webp 4320w" sizes="(max-width: 760px) 94vw, 720px" width="1440" height="670" loading="lazy" decoding="async" alt="Dōdd Today dashboard with the Needs you queue, the agenda and sessions." data-full-src="/img/dashboard-desktop-4320.webp" data-full-phone="/img/dashboard-phone-1560.webp">
-      </picture>
-    </figure>
-    <figure class="product-shot">
-      <figcaption><strong>Windows Health Widget</strong><span>With the optional pack, open an item in the dashboard or send a note to the Inbox.</span></figcaption>
-      <img src="/img/widget-detail-966.webp" srcset="/img/widget-detail-966.webp 966w, /img/widget-detail-1932.webp 1932w" sizes="(max-width: 760px) 94vw, 400px" width="1932" height="1632" loading="lazy" decoding="async" alt="Expanded Windows Health Widget with pending questions, a failed job and a Quick capture action." data-full-src="/img/widget-detail-1932.webp">
-    </figure>
-  </div>
+  <p class="reference" id="product-views"><a href="/tour/#overview">See every page of the dashboard in the tour</a></p>
  </article>
   </div>
 </section><section id="group-2" aria-labelledby="group-head-2">
@@ -282,7 +270,7 @@
   <div class="bound top">
     <span class="mono">Dōdd · MIT</span>
     <nav aria-label="Footer">
-      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/tour/">Tour</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Setup</a>
       <a href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer" class="link-icon">GitHub</a>
     </nav>

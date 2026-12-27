@@ -58,13 +58,13 @@ const galleryChapters = [
     nodes: [
       {"id": "source", "title": "Session or review", "detail": "Record a repeated problem", "icon": "file", "state": ""},
       {"id": "lesson", "title": "Lesson candidate", "detail": "Review wording and triggers", "icon": "layers", "state": ""},
-      {"id": "edit", "title": "Knowledge proposal", "detail": "Review reason and exact diff", "icon": "file", "state": ""},
-      {"id": "owner", "title": "Owner decision", "detail": "Accept, apply or defer", "icon": "ask", "state": "decision"},
+      {"id": "edit", "title": "Knowledge correction", "detail": "The history keeps the old text", "icon": "file", "state": ""},
+      {"id": "owner", "title": "Your decision", "detail": "Approve, change or decline", "icon": "ask", "state": "decision"},
       {"id": "hook", "title": "Matching hook", "detail": "Supply an approved lesson", "icon": "route", "state": "key"},
-      {"id": "apply", "title": "Apply revision", "detail": "Write the reviewed change", "icon": "check", "state": ""},
+      {"id": "apply", "title": "In the file", "detail": "At once; rules wait for you", "icon": "check", "state": ""},
       {"id": "follow", "title": "Follow-up idea", "detail": "Triage as follow-up work", "icon": "list", "state": ""}
     ],
-    edges: [["source", "lesson"], ["source", "edit"], ["source", "follow"], ["lesson", "owner"], ["edit", "owner"], ["owner", "hook"], ["owner", "apply"]],
+    edges: [["source", "lesson"], ["source", "edit"], ["source", "follow"], ["lesson", "owner"], ["owner", "hook"], ["edit", "apply"]],
     wide: [["source", "lesson", "owner", "hook"], [null, "edit", null, "apply"], [null, "follow", null, null]],
     phone: [["source", null], ["lesson", "edit"], ["owner", "follow"], ["hook", "apply"]]
   },
@@ -72,10 +72,10 @@ const galleryChapters = [
     id: "read",
     nodes: [
       {"id": "files", "title": "Workspace records", "detail": "Tasks, documents and logs", "icon": "folder", "state": "key"},
-      {"id": "today", "title": "Today", "detail": "Agenda and owner decisions", "icon": "ask", "state": "decision"},
+      {"id": "today", "title": "Overview", "detail": "Decisions and due work", "icon": "ask", "state": "decision"},
       {"id": "library", "title": "Library", "detail": "Search and read records", "icon": "search", "state": ""},
       {"id": "activity", "title": "Activity and Sessions", "detail": "Find work and outcomes", "icon": "clock", "state": ""},
-      {"id": "report", "title": "Project report", "detail": "View Kit components", "icon": "panel", "state": ""}
+      {"id": "report", "title": "Project page", "detail": "Made by your agent", "icon": "panel", "state": ""}
     ],
     edges: [["files", "today"], ["files", "library"], ["files", "activity"], ["files", "report"]],
     wide: [["today", "files", "library"], ["activity", null, "report"]],

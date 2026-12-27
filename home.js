@@ -7,22 +7,21 @@ home.querySelectorAll('[data-sequence]').forEach(scene => {
   sequence(scene, scene.dataset.sequence === 'days' ? {unit: 430, hold: 10} : {unit: 520, hold: 7});
 });
 
-/* 1. The projects line up, then the work goes on: every beat, one project moves to its next state. */
+/* 1. Work goes on: every beat, one project moves to its next state and a signal runs down its track. */
 const tracks = home.querySelector('.tracks');
 const slips = [...tracks.querySelectorAll('.slip')];
-const wires = [...tracks.querySelectorAll('[data-line]')].sort((a, b) => a.dataset.line - b.dataset.line);
-const macron = tracks.querySelector('.mark path');
+const wires = [...tracks.querySelectorAll('[data-line]')];
+const macron = tracks.querySelector('.hub path');
 const states = [
-  [['done', 'Handoff saved'], ['running', 'Agent at work'], ['running', 'Tests running'], ['done', 'Tests pass']],
-  [['running', 'Agent at work'], ['done', 'Tests pass'], ['done', 'Handoff saved'], ['running', 'Next task']],
+  [['done', 'Work saved'], ['running', 'Agent at work'], ['running', 'Tests running'], ['done', 'Tests pass']],
+  [['running', 'Agent at work'], ['done', 'Tests pass'], ['done', 'Work saved'], ['running', 'Next task']],
   [['waiting', 'Waits for you'], ['running', 'Back at work'], ['done', 'Fix is merged'], ['running', 'Agent at work']],
-  [['done', 'Release checked'], ['running', 'Writes the notes'], ['waiting', 'Notes to approve'], ['done', 'Notes approved']],
-  [['todo', 'Not started'], ['running', 'Reads the rules'], ['running', 'Agent at work'], ['done', 'First task done']],
-  [['running', 'Tests running'], ['waiting', 'Has a question'], ['running', 'Back at work'], ['done', 'Tests pass']],
-  [['done', 'Docs updated'], ['todo', 'Next task ready'], ['running', 'Agent at work'], ['done', 'Handoff saved']]
+  [['waiting', 'Waits for you'], ['running', 'Back at work'], ['running', 'Tests running'], ['done', 'Work saved']],
+  [['done', 'Tests pass'], ['todo', 'Next task ready'], ['running', 'Agent at work'], ['done', 'Docs updated']],
+  [['todo', 'Not started'], ['running', 'Reads the rules'], ['running', 'Agent at work'], ['waiting', 'Has a question']]
 ];
 const at = states.map(() => 0);
-const order = [2, 4, 1, 5, 0, 3, 6];
+const order = [2, 5, 1, 0, 3, 4];
 let beat = 0;
 let beatTimer = 0;
 
@@ -41,133 +40,127 @@ function advance() {
   at[index] = (at[index] + 1) % states[index].length;
   const [state, label] = states[index][at[index]];
   const slip = slips[index];
-  macron.animate([{transform: 'translateY(0)'}, {transform: 'translateY(4px)'}, {transform: 'translateY(0)'}], {duration: 380, easing: 'ease-out'});
-  pulses[index].animate(
-    [{strokeDashoffset: 9, opacity: 1}, {strokeDashoffset: -91, opacity: 1}],
-    {duration: 620, delay: 120, easing: 'cubic-bezier(.4, 0, .6, 1)'}
-  ).finished.then(() => {
-    wires[index].setAttribute('class', state);
-    slip.className = 'slip flash ' + state;
-    slip.querySelector('use').setAttribute('href', '#i-' + state);
-    const text = slip.querySelector('span');
-    text.textContent = label;
-    text.animate([{opacity: 0, transform: 'translateY(9px)'}, {opacity: 1, transform: 'none'}], {duration: 260, easing: 'ease-out'});
-    setTimeout(() => slip.classList.remove('flash'), 700);
-  }).catch(() => {});
+  slip.className = `slip ${state} flash`;
+  slip.querySelector('span').textContent = label;
+  slip.querySelector('use').setAttribute('href', '#i-' + state);
+  wires[index].setAttribute('class', state);
+  setTimeout(() => slip.classList.remove('flash'), 900);
+  pulses[index].animate([{strokeDashoffset: 9, opacity: 1}, {strokeDashoffset: -91, opacity: 1}], {duration: 700, delay: 120, easing: 'ease-in'});
+  macron.animate([{transform: 'translateY(0)'}, {transform: 'translateY(4px)'}, {transform: 'translateY(0)'}], {duration: 380, delay: 780, easing: 'ease-out'});
 }
+whileVisible(tracks, () => {
+  const loop = () => { beatTimer = setTimeout(() => { advance(); loop(); }, 1400); };
+  loop();
+}, () => clearTimeout(beatTimer));
 
-document.fonts.ready.then(() => setTimeout(() => {
-  tracks.classList.add('lined');
-  whileVisible(tracks, () => {
-    const loop = () => { beatTimer = setTimeout(() => { advance(); loop(); }, 1250); };
-    loop();
-  }, () => clearTimeout(beatTimer));
-}, moving() ? 1300 : 0));
-
-/* 3. Example question list. The last question arrives while you look. */
-const queue = home.querySelector('[data-queue]');
-const list = queue.querySelector('ul');
-const count = queue.querySelector('.queue-count');
-const empty = queue.querySelector('.queue-empty');
-const original = list.innerHTML;
-const late = list.querySelector('.late');
-function updateQueue() {
-  const open = list.querySelectorAll('li:not(.answered, [hidden])').length;
-  count.innerHTML = open ? `<b>${open}</b> waiting` : 'All answered';
-  count.classList.toggle('clear', !open);
-  empty.hidden = open > 0;
+/* 2. A round of questions to try. Nothing leaves the page. */
+const round = home.querySelector('[data-round]');
+const questions = [...round.querySelectorAll('[data-q]')];
+const send = round.querySelector('[data-send]');
+const all = round.querySelector('[data-all]');
+const sent = round.querySelector('footer p');
+const chosen = question => question.querySelector('[aria-pressed="true"]');
+function updateRound() {
+  const done = questions.filter(chosen).length;
+  round.style.setProperty('--done', done / questions.length);
+  round.querySelector('.round-state span').textContent = `${done} of ${questions.length} answered`;
+  send.disabled = !done;
 }
-if (moving()) {
-  // Keep the row's height, so nothing below jumps when it arrives.
-  late.style.visibility = 'hidden';
-  count.innerHTML = '<b>2</b> waiting';
-  const arrival = new IntersectionObserver(entries => {
-    if (!entries.at(-1).isIntersecting) return;
-    arrival.disconnect();
-    setTimeout(() => {
-      late.style.visibility = '';
-      late.classList.add('arrives');
-      updateQueue();
-    }, 1500);
-  }, {threshold: .6});
-  arrival.observe(queue);
-}
-queue.addEventListener('click', event => {
+const choose = button => button.parentNode.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', other === button));
+round.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
-  if (button.closest('.queue-empty')) {
-    list.innerHTML = original;
-    updateQueue();
-    list.querySelector('.options button').focus({preventScroll: true});
-    return;
-  }
-  const given = document.createElement('span');
-  given.className = 'given';
-  given.innerHTML = '<svg aria-hidden="true"><use href="#i-done"/></svg>';
-  given.append(button.textContent);
-  button.closest('li').classList.add('answered');
-  button.closest('.options').replaceChildren(given);
-  updateQueue();
-  (list.querySelector('.options button') || empty.querySelector('button')).focus({preventScroll: true});
+  const again = 'again' in button.dataset;
+  if (button === all) questions.filter(question => !chosen(question)).forEach(question => choose(question.querySelector('[data-recommended]')));
+  else if (button === send || again) {
+    round.classList.toggle('sent', !again);
+    if (again) questions.forEach(question => chosen(question)?.setAttribute('aria-pressed', 'false'));
+    all.hidden = send.hidden = !again;
+    sent.hidden = again;
+    (again ? all : sent.querySelector('button')).focus({preventScroll: true});
+  } else if (!round.classList.contains('sent')) choose(button);
+  updateRound();
+});
+
+/* 3. Two pages of a project, one at a time */
+home.querySelectorAll('[data-switch]').forEach(host => {
+  const tabs = [...host.querySelectorAll('[role="tab"]')];
+  const show = tab => tabs.forEach(other => {
+    const on = other === tab;
+    other.setAttribute('aria-selected', on);
+    other.tabIndex = on ? 0 : -1;
+    document.getElementById(other.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => show(tab));
+    tab.addEventListener('keydown', event => {
+      const step = {ArrowRight: 1, ArrowLeft: -1}[event.key];
+      if (!step) return;
+      const next = tabs[(index + step + tabs.length) % tabs.length];
+      show(next);
+      next.focus();
+    });
+  });
+  show(tabs[0]);
 });
 
 /* 4. The file tree shows what is inside, and walks through a few files until you take over. */
 const previews = {
-  'project-profile': ['projects/orbit/project.yaml', 'Where the project lives', `version: 1
-key: ORB
-name: Orbit
+  'project-profile': ['projects/relay/project.yaml', 'Where the project lives', `version: 1
+key: RELAY
+name: Relay
 status: active
-purpose: Online shop and checkout.
-aliases: [shop, checkout]
+purpose: Accepts events, signs them and delivers them.
 knowledge:
   primary: [README.md, rules.md]
 repos:
-  - id: orbit
-    remote: example/orbit`],
-  'project-rules': ['projects/orbit/rules.md', 'What every agent has to know here', `# Rules for Orbit
+  - id: relay
+    remote: example/relay`],
+  'project-rules': ['projects/relay/rules.md', 'What every agent has to know here', `# Rules for Relay
 
-- Test every currency before a change to prices.
+- Never log a request body. It holds personal data.
 - Never edit an old migration. Add a new one.
-- Release notes name every migration.`],
-  'mission-record': ['missions/2026-12-checkout/README.md', 'The goal and its status', `# A checkout without surprises
+- A migration goes out one release before its code.`],
+  'mission-record': ['missions/2026-12-relay-outbox/README.md', 'The goal and its status', `# Deliver webhooks from an outbox
 
 Status    active
-Goal      Totals are right in every currency
-Done      Cart total
-Next      Refunds, then invoices`],
-  'mission-summary': ['sessions/12-15-refunds/summary.md', 'What one session did', `# Refund rounding
+Goal      No event is lost or sent twice
+Done      The cause of the double delivery
+Next      Write the event and its delivery together`],
+  'mission-summary': ['sessions/12-15-renew-the-lock/summary.md', 'What one session did', `# The lock is renewed
 
-Refunds in yen now round to whole amounts.
-48 of 48 tests pass.
+The dispatcher renews its lock every 20 seconds
+while a request is open. 200 of 200 runs pass.
 
 Still open: none
-Friction: the test data had no yen order`],
-  'session-handoff': ['sessions/12-14-checkout/handoff.md', 'What the next session reads first', `# Handoff: checkout rounding
+Friction: the test needs an endpoint that is slow on purpose`],
+  'session-handoff': ['sessions/12-14-double-delivery/handoff.md', 'What the next session reads first', `# Handoff: webhooks that arrive twice
 
-Goal      Totals are right in every currency
-Changed   Cart total rounds per currency
-Files     cart/total.ts, cart/total.test.ts
-Checked   47 of 48 tests pass
-Open      Refunds in yen still round wrong
-Next      Fix the refund case, then run all tests`],
-  tasks: ['tasks/T-0042-fix-refund-rounding.md', 'One file per task', `---
-id: T-0042
-title: Fix refund rounding
-status: todo
+Goal      Each event is delivered once
+Found     The lock ends while a slow request is open
+Files     dispatcher/lease.ts, two-workers.test.ts
+Checked   The new test fails 1 time in 40
+Open      The lock is not renewed yet
+Next      Renew it every 20 seconds, then 200 runs`],
+  tasks: ['tasks/T-0025-fix-the-double-delivery.md', 'One file per task', `---
+id: T-0025
+title: Fix the double delivery
+status: doing
 owner: ai
-priority: p2
-project: ORB
+priority: p1
+project: RELAY
 ---
 
-- [x] cart total
-- [ ] refunds in yen`],
-  lessons: ['vault/lessons/release-notes-migrations/README.md', 'A reminder you approved', `---
+- [x] repeat it with a slow endpoint
+- [x] write a test that fails
+- [ ] renew the lock while a request is open`],
+  lessons: ['vault/lessons/migration-one-release-early/README.md', 'A reminder you approved', `---
 type: lesson
-title: Release notes name every migration
-summary: Check for migrations before you write release notes.
+title: A migration goes out one release before its code
+summary: The old version still runs during a release.
 status: active
 triggers:
-  prompt: ["release notes"]
+  prompt: [migration]
 ---`],
   instructions: ['CLAUDE.md', 'What agents read when they open the workspace', `# My workspace
 
@@ -187,7 +180,7 @@ const note = home.querySelector('[data-preview-note]');
 const code = home.querySelector('[data-preview]');
 const host = home.querySelector('[data-workspace-files]');
 const tree = mountWorkspaceFiles(host, {
-  defaultExpanded: ['content', 'projects', 'orbit', 'missions', 'mission', 'mission-sessions', 'vault'],
+  defaultExpanded: ['content', 'projects', 'relay', 'missions', 'mission', 'mission-sessions', 'vault'],
   defaultSelected: 'session-handoff',
   onSelect(item) {
     const preview = previews[item.id];
@@ -204,17 +197,17 @@ const tree = mountWorkspaceFiles(host, {
   items: [
     {id: 'content', label: 'content', children: [
       {id: 'projects', label: 'projects', children: [
-        {id: 'orbit', label: 'orbit', children: [
+        {id: 'relay', label: 'relay', children: [
           {id: 'project-profile', label: 'project.yaml'},
           {id: 'project-rules', label: 'rules.md'}
         ]}
       ]},
       {id: 'missions', label: 'missions', children: [
-        {id: 'mission', label: '2026-12-checkout', children: [
+        {id: 'mission', label: '2026-12-relay-outbox', children: [
           {id: 'mission-record', label: 'README.md'},
           {id: 'mission-sessions', label: 'sessions', children: [
-            {id: 'session-handoff', label: '12-14-checkout/handoff.md'},
-            {id: 'mission-summary', label: '12-15-refunds/summary.md'}
+            {id: 'session-handoff', label: '12-14-double-delivery/handoff.md'},
+            {id: 'mission-summary', label: '12-15-renew-the-lock/summary.md'}
           ]}
         ]}
       ]},

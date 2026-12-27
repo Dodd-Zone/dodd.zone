@@ -31,7 +31,7 @@
 #dodd .setup-daily {display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 72px}
 #dodd .setup-daily > div > p {margin: 18px 0; max-width: 32em}
 #dodd .setup-daily dl {scroll-margin-top: 20px}
-#dodd .setup-daily dl > div {display: grid; grid-template-columns: 230px minmax(0, 1fr); align-items: center; gap: 24px; padding-block: 11px; border-top: 1px solid var(--line)}
+#dodd .setup-daily dl > div {display: grid; grid-template-columns: 270px minmax(0, 1fr); align-items: center; gap: 24px; padding-block: 11px; border-top: 1px solid var(--line)}
 #dodd .setup-daily dl > div:last-child {border-bottom: 1px solid var(--line)}
 #dodd .setup-daily dt .cmd {display: grid; margin: 0}
 #dodd .setup-daily dd {color: var(--fg-2)}
@@ -40,6 +40,8 @@
 #dodd .setup-platforms ul {display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 24px; padding: 0; list-style: none}
 #dodd .setup-platforms strong {display: block; font: 600 24px/30px var(--font-display); letter-spacing: -.03em}
 #dodd .setup-platforms span {color: var(--fg-2)}
+
+#dodd .setup-note {grid-column: 2; margin-top: -40px; color: var(--fg-2)}
 
 #dodd .setup-source {padding-bottom: 72px}
 #dodd .setup-source details {margin-bottom: 14px; border-block: 1px solid var(--line)}
@@ -56,6 +58,7 @@
   #dodd .setup-steps li {padding-left: 62px}
   #dodd .setup-steps li::before {position: absolute; top: -6px; left: 0}
   #dodd :is(.setup-daily, .setup-platforms) {grid-template-columns: 1fr; gap: 24px}
+  #dodd .setup-note {grid-column: 1; margin-top: 0}
 }
 @container (max-width: 560px) {
   #dodd .terminal-lines {padding: 18px 16px 22px}

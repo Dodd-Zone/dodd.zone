@@ -5,6 +5,7 @@ Static site for [Dōdd](https://github.com/Dodd-Zone/dodd), an open-source local
 | Path | Purpose |
 | --- | --- |
 | `index.html`, `landing.css`, `home.js` | Home page, its styles and its moving examples |
+| `tour/` | The tour: every part of the dashboard with real screens and how it works |
 | `docs/` | Visual examples, side navigation, diagram code and links to GitHub reference docs |
 | `download/` | Setup page and its styles |
 | `changelog/` | Release list with a chart and filters, and one page per release: what to do, what changed, links to the full notes |
@@ -15,7 +16,8 @@ Static site for [Dōdd](https://github.com/Dodd-Zone/dodd), an open-source local
 | `components/sequence.js` | Plays a scene step by step while it is on screen |
 | `docs/diagrams.js`, `docs/gallery.css` | Docs diagrams and gallery |
 | `changelog/filters.js` | Changelog topic filters |
-| `img/`, `img/marks/` | Product captures and tool marks (marks belong to their owners and appear only to name supported tools) |
+| `img/tour/` | Screens of version 0.66.3 with made-up projects, for computer and phone |
+| `img/marks/` | Tool marks (marks belong to their owners and appear only to name supported tools) |
 | `styles.css`, `fonts/` | Carbon styles and self-hosted fonts |
 | `favicon.svg`, `og.png` | Icon and share card |
 
