@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dōdd v0.66.0 · A new dashboard that starts with Overview</title>
+<meta name="description" content="The dashboard is new from the start page to the last list. Overview shows what waits for you and what is late, one menu leads everywhere, and every record opens beside its list. Pictures from other websites now wait for your click.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05090A">
+<link rel="canonical" href="https://dodd.zone/changelog/v0.66.0/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/changelog/changelog.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dōdd v0.66.0 · A new dashboard that starts with Overview">
+<meta property="og:description" content="The dashboard is new from the start page to the last list. Overview shows what waits for you and what is late, one menu leads everywhere, and every record opens beside its list. Pictures from other websites now wait for your click.">
+<meta property="og:url" content="https://dodd.zone/changelog/v0.66.0/">
+<meta property="og:image" content="https://dodd.zone/og.png">
+<meta property="og:image:alt" content="Dōdd. Many projects. One starting point.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="dodd" class="variant-b">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bound top">
+    <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
+    <nav aria-label="Main">
+      <a href="/docs/">Docs</a><a href="/changelog/" aria-current="page">Changelog</a>
+      <a href="/download/">Setup</a>
+      <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="bound release-page">
+    <article class="release-detail" aria-labelledby="release-title">
+      <nav class="release-crumbs" aria-label="Breadcrumb"><a href="/changelog/">Changelog</a><span aria-hidden="true">/</span><span aria-current="page">v0.66.0</span></nav>
+      <p class="version-line">v0.66.0 · <time datetime="2026-12-24">24 Dec 2026</time></p>
+      <h1 id="release-title">A new dashboard that starts with Overview</h1>
+      <p class="release-summary">The dashboard is new from the start page to the last list. Overview shows what waits for you and what is late, one menu leads everywhere, and every record opens beside its list. Pictures from other websites now wait for your click.</p>
+      <ul class="topic-chips" aria-label="Topics" role="list">
+        <li data-topic-chip="core">Core</li>
+        <li data-topic-chip="dashboard">Dashboard</li>
+        <li data-topic-chip="packs">Packs</li>
+      </ul>
+      <aside class="release-facts">
+        <dl class="release-stats" aria-label="Changes in v0.66.0">
+          <div class="added"><dt>Added</dt><dd>24</dd></div>
+          <div class="changed"><dt>Changed</dt><dd>80</dd></div>
+          <div class="fixed"><dt>Fixed</dt><dd>31</dd></div>
+          <div class="security"><dt>Security</dt><dd>1</dd></div>
+          <div class="removed"><dt>Removed</dt><dd>2</dd></div>
+        </dl>
+        <nav class="release-jump" aria-label="On this page">
+          <a href="#steps">What you need to do</a>
+          <a href="#moved">Where things are now</a>
+          <a href="#changes">What changed</a>
+          <a href="#also">Also in this release</a>
+        </nav>
+      </aside>
+      <figure class="product-shot release-shot">
+        <figcaption><strong>The new Overview</strong><span>What waits, what is late and what comes up, in a workspace with example projects.</span></figcaption>
+        <picture>
+          <source media="(max-width: 600px)" srcset="/changelog/v0.66.0/overview-phone.webp" width="780" height="1688">
+          <img src="/changelog/v0.66.0/overview.webp" width="1440" height="900" decoding="async" alt="Dōdd Overview with four numbers for waiting decisions, overdue tasks, tasks due today and failing jobs, and below them the projects that need attention.">
+        </picture>
+      </figure>
+      <section class="release-section todo-section" aria-labelledby="steps">
+        <h2 id="steps">What you need to do</h2>
+        <p class="steps-note">Skipping versions? Read their steps too.</p>
+        <ol class="release-steps">
+          <li>
+            <span class="when">Before you update</span>
+            <div>
+              <p>Check that your packs support version 0.66. Packs made for 0.65 do not. While one pack does not allow the new version, the update stops before anything changes. Wait for its new version, or turn that pack off.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>Open Dōdd again in browser tabs that were open during the update.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>If you use Claude Code, update the plugin once.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>claude plugin update dodd@dodd</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>If you use Codex, sync it once.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd sync codex</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>If you use Antigravity, sync it once.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd sync antigravity</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>Then start a new session in Claude Code, Codex or Antigravity. An old session keeps the old guard and skills.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>If Dōdd says that <code>content/tasks/settings.yaml</code> is damaged, open that file and repair it. Dōdd no longer saves over it. Nothing else in your content has to change.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">After you update</span>
+            <div>
+              <p>If you go back to 0.65.0, nothing is lost. A roadmap that you closed by hand shows as open there, and a knowledge update that you declined shows as unavailable. It is not applied.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">If you want</span>
+            <div>
+              <p>Open the dashboard on your phone and choose “Add to the home screen”.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">If you want</span>
+            <div>
+              <p>Add <code>project: &lt;key&gt;</code> to a roadmap whose missions do not share one project.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Check the result</span>
+            <div>
+              <p>Doctor names the plugin command as long as your copy of the plugin is old.</p>
+              <div class="cmd" data-copy-label="command"><pre tabindex="0"><code>dodd doctor</code></pre></div>
+            </div>
+          </li>
+          <li>
+            <span class="when">Check the result</span>
+            <div>
+              <p>Open a document that has a picture from another website. It shows a box with a Load picture button.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="release-section" aria-labelledby="moved">
+        <h2 id="moved">Where things are now</h2>
+        <dl class="moved">
+          <div><dt>Start page Today</dt><dd><strong>Overview</strong>. Cards of packs are no longer shown there. The packs’ own pages stay.</dd></div>
+          <div><dt>Tasks: Today, Week and List</dt><dd>One list and the board. The week plan is gone.</dd></div>
+          <div><dt>Work &gt; Projects</dt><dd><strong>Projects</strong>, an entry of its own in the menu.</dd></div>
+          <div><dt>Knowledge &gt; Next steps</dt><dd>Gone. Old links lead to Tasks.</dd></div>
+          <div><dt>Knowledge &gt; Project context</dt><dd>The tab <strong>Context</strong> of each project.</dd></div>
+          <div><dt>Knowledge &gt; Proposals</dt><dd><strong>Review</strong>. The old address answers “not found”.</dd></div>
+          <div><dt>Review pages for lessons, updates and activation</dt><dd>In the list of Review. Old addresses lead there.</dd></div>
+          <div><dt>System &gt; Dōdd status and System &gt; Packs</dt><dd><strong>System &gt; Versions and updates</strong>.</dd></div>
+          <div><dt>Sessions of Antigravity</dt><dd>On no page. Their files stay as they are.</dd></div>
+          <div><dt>Linking a session to a task</dt><dd>Gone from the Sessions page. An agent links its own session.</dd></div>
+          <div><dt>Number keys</dt><dd><code>1</code> Overview, <code>2</code> Review, <code>3</code> Projects, <code>4</code> Work, <code>5</code> Knowledge, <code>6</code> Activity, <code>7</code> System.</dd></div>
+        </dl>
+      </section>
+      <section class="release-section" aria-labelledby="changes">
+        <h2 id="changes">What changed</h2>
+        <ul class="changes">
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Overview is the start page</h3>
+              <p>It shows what waits for you, what is late, what comes up in the next 7 days, how jobs and backups are doing, and what was finished in the last 24 hours.</p>
+              <dl class="was"><div><dt>Before</dt><dd>The start page was Today, with cards of packs.</dd></div><div class="now"><dt>Now</dt><dd>Four numbers stand on top, and each leads to exactly what it counts.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>One menu with seven places</h3>
+              <p>Overview, Review, Projects, Work, Knowledge, Activity and System. Projects is now an entry of its own, and the keys <code>1</code> to <code>7</code> follow the new order.</p>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Tasks is one list</h3>
+              <p>What is overdue stands first, and the open task stands beside the list.</p>
+              <dl class="was"><div><dt>Before</dt><dd>Tasks had the views Today, Week and List.</dd></div><div class="now"><dt>Now</dt><dd>One list shows all open tasks in groups by date. The board is still there, and the week plan is gone.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Change a task where you read it</h3>
+              <p>Title, status, owner, priority, due date and project change in place, and you can tick the checklist. Notes and comments you typed stay in your browser until you save, send or discard them.</p>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Create task has its own form</h3>
+              <p>It has all the usual fields, a calendar for the due date, and links to a mission and a roadmap step. What you typed stays until the task is made or you discard it.</p>
+              <dl class="was"><div><dt>Before</dt><dd>You wrote one line with signs such as <code>#label</code> and <code>due:fri</code>.</dd></div><div class="now"><dt>Now</dt><dd>You fill in fields, and a mistake is named at its field.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>A new board</h3>
+              <p>Drag a card with the mouse, by its handle on a phone, or with the keys. It stays where you dropped it, and a message says when a move did not go through.</p>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Review holds every decision</h3>
+              <p>Questions, lessons, knowledge updates, ideas and requests stand in one list, the one that waits longest on top. You decide each one in the panel beside it.</p>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>Decline or ask for changes</h3>
+              <p>You can close a knowledge update for good without applying it. Or you leave a note, and the agent reads it and answers.</p>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>Reject several at once</h3>
+              <p>Select lesson candidates and ideas in Review and reject them with one reason. Every item also has a page of its own.</p>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>History shows what was decided</h3>
+              <p>It holds every kind of decision, with search and filters. A row opens what was asked, the answer and what it led to.</p>
+              <dl class="was"><div><dt>Before</dt><dd>It held the latest 20 updates and approvals.</dd></div><div class="now"><dt>Now</dt><dd>It lists everything that was decided.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Every project has a full page</h3>
+              <p>The top shows its state, its numbers and its repositories. Below are the tabs Overview, Tasks, Missions, Roadmaps, Context and Settings.</p>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>Add a project in the dashboard</h3>
+              <p>The Projects page has “Add project” with a name, a key, a description and a folder. The settings of the new project open after it.</p>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>Every mission has a page</h3>
+              <p>It shows the numbers, the checkpoints, the tasks and the README of the mission. You can change the status there.</p>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>All sessions in one list</h3>
+              <p>The sessions of Claude Code, Codex, T3 Code and the jobs stand together, yours first. The search finds what you, the agent or its subagents said.</p>
+              <dl class="was"><div><dt>Before</dt><dd>You switched between Claude Code and Codex.</dd></div><div class="now"><dt>Now</dt><dd>One list shows both, and a filter shows one of them.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Ctrl+K finds everything by name</h3>
+              <p>Tasks, projects, missions, roadmaps, documents, lessons, jobs and sessions. Type <code>#</code> for tasks only and <code>&gt;</code> for commands only.</p>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Capture is one box</h3>
+              <p>Write the note and save it. You choose a project or another kind of item later, in the Inbox.</p>
+              <dl class="was"><div><dt>Before</dt><dd>Enter sent the note.</dd></div><div class="now"><dt>Now</dt><dd>Enter is a new line, and Ctrl+Enter saves.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Versions and updates in one place</h3>
+              <p>Dōdd and every pack are rows of one list, with the installed version, the newest release and a switch to turn a pack on or off.</p>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>Jobs shows other tools’ schedules too</h3>
+              <p>System &gt; Jobs also lists what Claude Code, Codex and T3 Code run on a schedule of their own. Dōdd only shows them and changes nothing there.</p>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>Keep feedback about Dōdd</h3>
+              <p>“Feedback” in the menu opens a form for what looks wrong or is missing. The report stays in your workspace, and nothing is sent.</p>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Restart and Update now ask first</h3>
+              <p>They name the job that is still running. If a job starts while an update prepares itself, it is stopped without a question.</p>
+              <dl class="was"><div><dt>Before</dt><dd>A restart stopped a running job without a word.</dd></div><div class="now"><dt>Now</dt><dd>You decide whether to stop it.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change changed">
+            <span class="kind">Changed</span>
+            <div>
+              <h3>Agents interrupt you less</h3>
+              <p>The approval guard still asks you about a few exact commands. In Codex, which cannot ask, those commands are blocked and you run them in a terminal.</p>
+              <dl class="was"><div><dt>Before</dt><dd>The guard asked you each time a call named something only you approve.</dd></div><div class="now"><dt>Now</dt><dd>It blocks such a call and tells the agent the right way.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>A page stays open while Dōdd is away</h3>
+              <p>The page says in one sentence that Dōdd is not answering, and goes on by itself when Dōdd is back.</p>
+              <dl class="was"><div><dt>Before</dt><dd>The browser’s own error page could take its place, and a typed note was gone.</dd></div><div class="now"><dt>Now</dt><dd>What you typed is still there.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>A full disk no longer cuts a file in half</h3>
+              <p>This covers missions, settings, tasks, approvals and the backup of Dōdd’s state.</p>
+              <dl class="was"><div><dt>Before</dt><dd>Dōdd could write the first part of a file and say “saved”.</dd></div><div class="now"><dt>Now</dt><dd>The old file stays as it was, and you see that saving failed.</dd></div></dl>
+            </div>
+          </li>
+          <li class="change fixed">
+            <span class="kind">Fixed</span>
+            <div>
+              <h3>Printing gives the whole text</h3>
+              <p>Print a page or save it as a PDF. The text stands on white paper, without the menu and the buttons.</p>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>Trust a pack from outside Dodd-Zone</h3>
+              <p><code>dodd packs trust &lt;owner&gt;/&lt;repo&gt;</code> shows what the pack holds and asks for, and records your yes. It installs nothing. <code>dodd packs untrust &lt;id&gt;</code> takes it back.</p>
+            </div>
+          </li>
+          <li class="change added">
+            <span class="kind">Added</span>
+            <div>
+              <h3>Dōdd on your phone’s home screen</h3>
+              <p>It gets its own icon and a window without the browser’s bar. Some browsers do that only for an HTTPS address. Nothing works offline.</p>
+            </div>
+          </li>
+          <li class="change security">
+            <span class="kind">Security</span>
+            <div>
+              <h3>Pictures from other websites wait for you</h3>
+              <p>Pictures from your own workspace load as before.</p>
+              <dl class="was"><div><dt>Before</dt><dd>A picture in a note was loaded from the other website at once.</dd></div><div class="now"><dt>Now</dt><dd>You see the picture’s description, its website and a Load picture button. That website is asked for nothing until you press it.</dd></div></dl>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="release-section" aria-labelledby="also">
+        <h2 id="also">Also in this release</h2>
+        <ul class="changes small">
+          <li class="change added"><span class="kind">Added</span><p>Roadmaps say which project they belong to, and you can close one by hand.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>A project’s Overview shows its worktrees. This needs a current Worktrees pack.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>System &gt; Providers shows from which folders Dōdd reads the sessions of your agents.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>An agent can file a feedback report too. It waits in Review, where you keep or reject it.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>System &gt; Feedback lists the reports that you kept.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>A record on Inbound becomes a task with one press: Make a task.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>Review names the other projects that a knowledge update changes, and offers a way out when an update was interrupted.</p></li>
+          <li class="change added"><span class="kind">Added</span><p><code>dodd packs status</code> and Doctor show which repositories you trust and what is installed from them.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The menu has a new look and can be collapsed to its icons.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The phone’s top bar and tab bar have a new look, and Back returns to the page you came from.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>On a phone, lists of choices open from the lower edge. Back on Android closes what is open instead of leaving the page.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The phone’s More menu is a short list of places.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The top bar, the tabs and the way back are the same on every page.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A page shows its frame at once, and the numbers in the menu follow a moment later.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Pages with tasks load faster, because an unchanged file is not read again.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A start of Dōdd opens only the documents that changed.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p><code>dodd start</code> answers at once and says why a start is refused.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Dōdd’s own programs start faster, most of all on Windows.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The Projects list shows first which project needs attention.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The Roadmaps list shows the steps of each plan by status.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A roadmap has a new page with a card for each stream and a row for each step.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Missions is a list like the others, and you can change a mission’s status where you read it.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A project’s Context tab shows its sources and opens one beside them.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A project’s Settings tab is one form with one Save button.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Task settings are one page for statuses, priorities, the default project and the trash.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Activity &gt; Feed says every event in one sentence, with who did it. Its search looks through the whole feed.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The Inbox lists waiting, processed and archived notes, and new notes appear by themselves.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>An open note can be edited, processed, archived and deleted in its panel. Archive and Delete have Undo.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Inbound is one list of everything your sources report.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The Jobs list says in words when each job runs, and reads itself again every minute.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>An open job says first what is wrong and shows the whole log of each run. An agent job names its cost before it runs.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Job schedules are planned with a newer library. Your saved schedules keep working.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Lessons is one list that shows which lessons work, which came back and which were never used.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>An open lesson shows its whole text and how sessions get it.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Lesson candidates are decided in Review only.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The Library is a new list of every document, with a dot at each report you have not read.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>An open document shows everything that belongs to it, and has a page of its own.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A search in the Library shows matches in the title first, and no row moves while it looks further.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Knowledge &gt; Health is one list of what is wrong in your files, and says what you or an agent can fix.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Health opens in about a second instead of several.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Review says in plain words what each item asks and what a choice does.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Review opens faster in a large workspace.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The ideas of sessions are decided in Review alone, and History can mark a sent one as done.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>An open session shows its transcript with the tool calls, the agents it started and the words you searched.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Versions and updates lists every past attempt to update.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>An open pack says first why it does not run, then shows its pages and jobs.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A project’s reports and app take the height they need. When a report’s file changes, a line offers the newer version.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Reports and apps of a project have the look of the new dashboard. You do not have to change them.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Links in reports, in apps and on the pages of packs follow one rule.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Pages of a pack have tabs, working links and clear words when something cannot be read.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A project app that reads a feed is told when the last request failed.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Filters name what is chosen, and the browser’s tab says where a page stands in the menu.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The browser’s tab shows the title of the open record, not its id.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The open row of a list is filled with a quiet green.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Corners of fields and tiles are a little less round.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Every question and notice has the look of the other dialogs and names what it is about.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The keys <code>j</code>, <code>k</code> and <code>/</code> work in more lists, and <code>?</code> shows all keyboard shortcuts.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Each thing has one name on every page, such as Retry and Planned for.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Back leaves a page in one step, however many of its tabs you looked at.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Saved addresses from 0.65.0 lead to the new pages. Only Proposals does not.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Error pages say what to do and have Retry.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A mistake in a settings, module or job file is explained in a sentence.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>When a task cannot be saved, the message says why and what to do. A task and its comments go to the trash and back together.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>Moving content rewrites links with brackets or spaces safely, and Doctor names broken links.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The approval guard keeps an agent’s own browser away from the whole Review page.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The documentation has one file for each page of the dashboard.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The documentation and the <code>dodd:triage</code> skill name the new pages.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Dates written at night use your computer’s local day in the places that were left.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A page no longer keeps its old content after a refresh.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Refresh still reads the page when you type in the search or open something meanwhile.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>The browser no longer draws a page twice when a script arrives at the wrong moment.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A mission shows the same last activity on Missions and on its project’s page.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Saving another field of a task no longer puts line breaks into the notes you are typing.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A notice that comes up while you type stays until you have read it.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A note, a comment and the GitHub issue of an idea are not lost or sent twice.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>“Mark read” shows in the Library at once.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>“Mark as read” changes only a report inside the reports folder.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A file that cannot be read is named and never counted as nothing.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Dōdd says what it could not check, such as local changes, session logs and questions.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Session titles leave out the note of T3 Code, and tokens and passwords in them are hidden.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Sessions and Feed no longer wait 20 seconds on every visit for a slow folder.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>A damaged task settings file is never saved over.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Saving the task settings keeps the comments and the order of a file that you edited by hand.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>An Inbound archive file that cannot be read is no longer written over.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Text inside code tags in a note is always shown as text.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Single keys do nothing behind an open dialog, and a screen reader hears more of what happens.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Very long texts no longer slow a page down.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Links in a project’s report work, to a place in the report and to a page of Dōdd.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Review no longer offers Apply for an update that cannot be applied because the workspace has too many files.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>The check for new releases no longer gets in the way of Git in your pack folders.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>On Linux, a rollback or an update no longer hangs after it has printed its result.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>The Git guard reads more forms of a GitHub address.</p></li>
+          <li class="change removed"><span class="kind">Removed</span><p>Notices of a pack are gone from the start page, and its labels from the lists of tasks. The labels stand in the open task.</p></li>
+          <li class="change removed"><span class="kind">Removed</span><p>The three older pages of Review are gone. Their old addresses lead to the list.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>For people who build on Dōdd: new addresses give the shared counts, what waits and who works on it.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>For people who build on Dōdd: <code>POST /api/inbound/promote</code> makes a task from an Inbound item.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>For people who build on Dōdd: new addresses give facts about jobs, schedules of other tools and whole run logs.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>For people who build on Dōdd: <code>GET /api/sessions/list</code> lists and searches the sessions of all agents.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>For people who work on Dōdd, here and in the next twelve lines: named browser tests run on GitHub with one command.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>A review can pass only after every commit was checked against a list of private words.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>The tests have a made-up workspace that is as big and uneven as a real one.</p></li>
+          <li class="change added"><span class="kind">Added</span><p>One command opens a new page in each of its states and takes pictures.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>A change to a file that builds HTML from data needs a full review.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The dashboard’s self-tests are found by name.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The checks of a pull request finish sooner.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The job for the merge queue asks GitHub only once in a minute in which nothing changed.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The type check runs TypeScript 7 and is several times faster.</p></li>
+          <li class="change changed"><span class="kind">Changed</span><p>The review tool says which review a pull request needs.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>The job for the merge queue waits for a status that GitHub shows a few seconds late.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>The same job ends in time by itself when many pull requests wait.</p></li>
+          <li class="change fixed"><span class="kind">Fixed</span><p>Self-tests lose their port less often to a test that runs beside them.</p></li>
+        </ul>
+      </section>
+      <div class="release-links">
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/v0.66.0/changelog/0.66.0.md" target="_blank" rel="noopener noreferrer">Full technical notes</a>
+        <a class="link link-text" href="https://github.com/Dodd-Zone/dodd/releases/tag/v0.66.0" target="_blank" rel="noopener noreferrer">Release files on GitHub</a>
+      </div>
+      <nav class="release-pagination" aria-label="More releases">
+        <a class="btn link-button" href="/changelog/">All releases</a>
+        <a class="btn link-button" href="/changelog/v0.65.0/">Previous · v0.65.0</a>
+        <a class="btn link-button" href="/changelog/v0.66.1/">Next · v0.66.1</a>
+      </nav>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="bound top">
+    <span class="mono">Dōdd · MIT</span>
+    <nav aria-label="Footer">
+      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/download/">Setup</a>
+      <a href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer" class="link-icon">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+<script defer src="/install.js"></script>
+<script defer src="/image-dialog.js"></script>
+</body>
+</html>

@@ -13,9 +13,13 @@
 #dodd .release-chart ol {display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; padding: 0; border-bottom: 1px solid var(--line-strong); list-style: none}
 #dodd .release-chart a {--tall: 150px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; height: calc(var(--tall) + 60px); color: var(--fg-2); font: 500 13px/20px var(--font-mono)}
 #dodd .release-chart a:hover {color: var(--fg); text-decoration: none}
-#dodd .chart-stack {display: flex; flex-direction: column-reverse; gap: 2px; width: 100%; max-width: 44px; height: calc(var(--share) * var(--tall)); transform-origin: 50% 100%}
-#dodd .chart-stack i {flex: var(--n) 0 0; min-height: 3px; background: var(--kind)}
+#dodd .chart-stack {display: flex; flex-direction: column-reverse; gap: 1px; width: 100%; max-width: 44px; height: calc(var(--share) * var(--tall)); min-height: min-content; transform-origin: 50% 100%}
+#dodd .chart-stack i {flex: var(--n) 0 0; min-height: 2px; background: var(--kind)}
 #dodd .release-chart a:hover i {filter: brightness(1.15)}
+/* The columns are too narrow for every version number: the first and the last stand at the edges */
+#dodd .release-chart li:not(:first-child, :last-child) .chart-version {visibility: hidden}
+#dodd .release-chart li:first-child .chart-version {align-self: flex-start}
+#dodd .release-chart li:last-child .chart-version {align-self: flex-end}
 #dodd .release-chart figcaption {display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; color: var(--fg-2); font-size: 14px}
 #dodd .release-chart figcaption span::before {content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px; background: var(--kind)}
 @media (prefers-reduced-motion: no-preference) {
@@ -55,7 +59,7 @@
 #dodd .release-post > p:first-of-type {font-size: 17px}
 #dodd .release-post .topic-chips {display: none}
 #dodd .release-bar {display: flex; gap: 3px; height: 8px; margin-top: 6px}
-#dodd .release-bar i {width: calc(var(--n) * 2.7%); background: var(--kind)}
+#dodd .release-bar i {width: calc(var(--n) * .7%); min-width: 3px; background: var(--kind)}
 #dodd .release-post .release-count {color: var(--fg-2); font-size: 15px}
 #dodd .release-count strong {color: var(--fg)}
 #dodd .release-count span {margin-left: 10px; color: var(--fg-3)}
@@ -96,6 +100,13 @@
 #dodd .nothing {display: flex; align-items: center; gap: 12px; margin: 10px 0 14px; color: var(--fg); font-size: 17px}
 #dodd .nothing svg {width: 20px; height: 20px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2.6}
 
+/* Old place, new place */
+#dodd .moved {margin-top: 20px}
+#dodd .moved div {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 20px; padding-block: 10px; border-top: 1px solid var(--line)}
+#dodd .moved dt {color: var(--fg-2)}
+#dodd .moved dd {color: var(--fg)}
+#dodd .release-shot {margin-top: 36px}
+
 #dodd .changes {margin-top: 20px; padding: 0; list-style: none}
 #dodd .change {display: grid; grid-template-columns: 122px minmax(0, 1fr); gap: 20px; padding-block: 22px; border-top: 1px solid var(--line)}
 #dodd .kind {color: var(--kind); font-weight: 600; white-space: nowrap}
@@ -124,9 +135,8 @@
   #dodd .release-stats > div {flex-direction: column-reverse; justify-content: flex-end}
 }
 @container (max-width: 640px) {
-  #dodd .release-chart ol {gap: 5px}
+  #dodd .release-chart ol {gap: 4px}
   #dodd .release-chart a {--tall: 110px; font-size: 12px}
-  #dodd .release-chart li:not(:first-child, :last-child) .chart-version {visibility: hidden}
   #dodd .release-rail {--col: 0px}
   #dodd .release-entry {grid-template-columns: 1fr; gap: 4px; padding: 0 0 44px 34px}
   #dodd .release-entry::before {left: 8px}
@@ -138,10 +148,6 @@
 }
 @container (max-width: 640px) {
   #dodd .todo-section {margin-inline: -16px; padding-inline: 16px; border-inline: 0; border-radius: 0; max-width: none}
-  #dodd :is(.release-steps li, .change) {grid-template-columns: 1fr; gap: 6px}
+  #dodd :is(.release-steps li, .change, .moved div) {grid-template-columns: 1fr; gap: 6px}
   #dodd .changes.small .change {gap: 2px}
-}
-/* Beside the title the chart is too narrow for every version number */
-@container (min-width: 641px) and (max-width: 1240px) {
-  #dodd .release-chart li:not(:first-child, :last-child) .chart-version {visibility: hidden}
 }
