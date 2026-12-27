@@ -18,7 +18,7 @@ const states = [
   [['waiting', 'Waits for you'], ['running', 'Back at work'], ['done', 'Fix is merged'], ['running', 'Agent at work']],
   [['waiting', 'Waits for you'], ['running', 'Back at work'], ['running', 'Tests running'], ['done', 'Work saved']],
   [['done', 'Tests pass'], ['todo', 'Next task ready'], ['running', 'Agent at work'], ['done', 'Docs updated']],
-  [['todo', 'Not started'], ['running', 'Reads the rules'], ['running', 'Agent at work'], ['waiting', 'Has a question']]
+  [['todo', 'Not started'], ['running', 'Reads rules'], ['running', 'Agent at work'], ['waiting', 'Has a question']]
 ];
 const at = states.map(() => 0);
 const order = [2, 5, 1, 0, 3, 4];

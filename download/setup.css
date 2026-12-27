@@ -2,6 +2,7 @@
 #dodd main > section {padding-top: 88px}
 #dodd main h2 {font-size: clamp(32px, 4cqw, 56px); line-height: 1.04}
 #dodd main code:not(.cmd code) {color: var(--fg); font-size: .92em; line-height: inherit; white-space: nowrap}
+#dodd .setup-daily > div > p code {white-space: normal; overflow-wrap: anywhere}
 
 #dodd main > .setup-first {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 72px; padding-top: 72px}
 #dodd .cmd.big {margin: 30px 0 16px; background: var(--surface-rail)}
