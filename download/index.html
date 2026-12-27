@@ -51,14 +51,14 @@
       <p data-at="22">Installed Dodd core 0.66.3 in C:\Users\you\dodd.</p>
       <p data-at="24">Handing over to the core setup.</p>
     </div>
-    <figcaption>Recorded on Windows with version 0.66.3. <code>--yes</code> takes the default answers.</figcaption>
+    <figcaption>Recorded on Windows with version 0.66.3 and the GitHub CLI signed in. <code>--yes</code> takes the default answers.</figcaption>
   </figure>
 </section>
 
 <section class="setup-steps bound" aria-labelledby="steps-title">
   <h2 id="steps-title">What the command does</h2>
   <ol data-sequence>
-    <li data-at="1"><strong>Checks the release</strong><span>It compares the checksum and confirms that the release was built from the main branch.</span></li>
+    <li data-at="1"><strong>Checks the release</strong><span>It compares the checksum and checks that the release is on the main branch. With the GitHub CLI signed in, it also checks where the files were built.</span></li>
     <li data-at="3"><strong>Installs it</strong><span>Everything goes into <code>~/dodd</code>, or the folder you name with <code>--org</code>.</span></li>
     <li data-at="5"><strong>Creates your workspace</strong><span>If you run setup again, it adds what is missing and overwrites nothing.</span></li>
     <li data-at="7"><strong>Connects your tools</strong><span>It offers packs, Claude Code, Codex and Antigravity, and shows each change first.</span></li>

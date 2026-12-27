@@ -1,7 +1,7 @@
 /* Tour: one line with a stop for each part of Dōdd. The line stays on screen and shows where you are. */
 /* The page is long. A jump goes there at once. */
 html {scroll-behavior: auto}
-#dodd main code:not(.cmd code), #dodd kbd {color: var(--fg); font-size: .92em; overflow-wrap: anywhere}
+#dodd main code:not(.cmd code, .log code), #dodd kbd {color: var(--fg); font-size: .92em; overflow-wrap: anywhere}
 #dodd kbd {padding: 1px 7px; border: 1px solid var(--line-strong); border-radius: 4px; font-family: var(--font-mono)}
 #dodd .tour-hero {display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; gap: 20px 72px; padding-block: 72px 56px}
 #dodd .tour-hero .page-lede {margin: 0}
@@ -92,7 +92,7 @@ html {scroll-behavior: auto}
   #dodd .part > header p {font-size: 17px}
   #dodd .shots, #dodd .tour-end > div {grid-template-columns: 1fr}
   #dodd .shot .image-open {max-height: 520px; overflow: hidden}
-  #dodd .shot[style] img {aspect-ratio: auto}
+  #dodd .shot[style] img {aspect-ratio: 780 / 1688}
   #dodd .shot.low .image-open {display: flex; align-items: flex-end}
   #dodd .how ol {grid-template-columns: 1fr}
   #dodd .how li {padding: 0 0 22px 32px}

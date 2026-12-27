@@ -112,39 +112,42 @@ name: Relay
 status: active
 purpose: Accepts events, signs them and delivers them.
 knowledge:
-  primary: [README.md, rules.md]
+  primary: [README.md, AGENTS.md]
 repos:
   - id: relay
     remote: example/relay`],
-  'project-rules': ['projects/relay/rules.md', 'What every agent has to know here', `# Rules for Relay
+  'project-rules': ['projects/relay/AGENTS.md', 'What every agent has to know here', `# Rules for Relay
 
 - Never log a request body. It holds personal data.
 - Never edit an old migration. Add a new one.
 - A migration goes out one release before its code.`],
-  'mission-record': ['missions/2026-12-relay-outbox/README.md', 'The goal and its status', `# Deliver webhooks from an outbox
+  'mission-record': ['2026-12-14-relay-outbox/README.md', 'The goal and its status', `# Deliver webhooks from an outbox
 
 Status    active
-Goal      No event is lost or sent twice
-Done      The cause of the double delivery
-Next      Write the event and its delivery together`],
-  'mission-summary': ['sessions/12-15-renew-the-lock/summary.md', 'What one session did', `# The lock is renewed
+Goal      No event is lost when a
+          process stops
+Done      The outbox table
+Next      Send the first 5 %`],
+  'mission-summary': ['2026-12-22-renew-the-lease/summary.md', 'What one session did', `# The lease is renewed
 
-The dispatcher renews its lock every 20 seconds
-while a request is open. 200 of 200 runs pass.
+A lease is a lock with an end time. The
+dispatcher now renews it every 20 seconds
+while a request is open.
+200 of 200 runs pass.
 
 Still open: none
-Friction: the test needs an endpoint that is slow on purpose`],
-  'session-handoff': ['sessions/12-14-double-delivery/handoff.md', 'What the next session reads first', `# Handoff: webhooks that arrive twice
+Friction: the test needs a slow endpoint`],
+  'session-handoff': ['2026-12-21-double-delivery/handoff.md', 'What the next session reads first', `# Handoff: webhooks that are sent twice
 
-Goal      Each event is delivered once
-Found     The lock ends while a slow request is open
-Files     dispatcher/lease.ts, two-workers.test.ts
-Checked   The new test fails 1 time in 40
-Open      The lock is not renewed yet
-Next      Renew it every 20 seconds, then 200 runs`],
-  tasks: ['tasks/T-0025-fix-the-double-delivery.md', 'One file per task', `---
+Goal      One dispatcher at a time
+Found     The lease ends too early
+Files     dispatcher/lease.ts
+Checked   The test fails 1 time in 40
+Open      The lease isn’t renewed yet
+Next      Renew it every 20 seconds`],
+  tasks: ['tasks/T-0025-fix-the-race.md', 'One file per task', `---
 id: T-0025
-title: Fix the double delivery
+title: Fix the race between two dispatchers
 status: doing
 owner: ai
 priority: p1
@@ -153,7 +156,7 @@ project: RELAY
 
 - [x] repeat it with a slow endpoint
 - [x] write a test that fails
-- [ ] renew the lock while a request is open`],
+- [ ] renew the lease while a request is open`],
   lessons: ['vault/lessons/migration-one-release-early/README.md', 'A reminder you approved', `---
 type: lesson
 title: A migration goes out one release before its code
@@ -180,7 +183,7 @@ const note = home.querySelector('[data-preview-note]');
 const code = home.querySelector('[data-preview]');
 const host = home.querySelector('[data-workspace-files]');
 const tree = mountWorkspaceFiles(host, {
-  defaultExpanded: ['content', 'projects', 'relay', 'missions', 'mission', 'mission-sessions', 'vault'],
+  defaultExpanded: ['content', 'projects', 'relay', 'missions', 'mission', 'mission-sessions', 'first-session', 'second-session', 'vault'],
   defaultSelected: 'session-handoff',
   onSelect(item) {
     const preview = previews[item.id];
@@ -199,15 +202,15 @@ const tree = mountWorkspaceFiles(host, {
       {id: 'projects', label: 'projects', children: [
         {id: 'relay', label: 'relay', children: [
           {id: 'project-profile', label: 'project.yaml'},
-          {id: 'project-rules', label: 'rules.md'}
+          {id: 'project-rules', label: 'AGENTS.md'}
         ]}
       ]},
       {id: 'missions', label: 'missions', children: [
-        {id: 'mission', label: '2026-12-relay-outbox', children: [
+        {id: 'mission', label: '2026-12-14-relay-outbox', children: [
           {id: 'mission-record', label: 'README.md'},
           {id: 'mission-sessions', label: 'sessions', children: [
-            {id: 'session-handoff', label: '12-14-double-delivery/handoff.md'},
-            {id: 'mission-summary', label: '12-15-renew-the-lock/summary.md'}
+            {id: 'first-session', label: '2026-12-21-double-delivery', children: [{id: 'session-handoff', label: 'handoff.md'}]},
+            {id: 'second-session', label: '2026-12-22-renew-the-lease', children: [{id: 'mission-summary', label: 'summary.md'}]}
           ]}
         ]}
       ]},
