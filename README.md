@@ -41,7 +41,7 @@ Then open <http://localhost:8000/>. Check the pages with reduced motion enabled 
 node .github/site-check.mjs
 ```
 
-Every pull request runs it. It is red when `CNAME` is wrong, a link or anchor of the site leads nowhere, a page loads something from another host, a picture carries text, or a command that visitors copy is not on the list in that file. A new command goes on the list in the same pull request.
+Every pull request runs it. It is red when `CNAME` is wrong, a link or anchor of the site leads nowhere, a file is empty, a page isn't whole, a page loads something from another host, a picture carries text, or a command that visitors copy is not on the list in that file. A new command goes on the list in the same pull request.
 
 ## Contributing
 

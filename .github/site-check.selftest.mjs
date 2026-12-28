@@ -14,13 +14,14 @@ const png = (...more) => Buffer.concat([Buffer.from('\x89PNG\r\n\x1a\n', 'latin1
 const part = (kind, data) => { const size = Buffer.alloc(4); size.writeUInt32LE(data.length); return Buffer.concat([Buffer.from(kind, 'latin1'), size, Buffer.from(data + (data.length % 2 ? '\0' : ''), 'latin1')]); };
 const webp = (...more) => Buffer.concat([Buffer.from('RIFF....WEBP', 'latin1'), part('VP8 ', 'pix'), ...more]);
 
+const whole = (body) => `<html><head><title>Docs · Dodd</title></head><body>${body}</body></html>\n`;
 const GOOD = {
   CNAME: 'dodd.zone\n', '.nojekyll': '', LICENSE: 'MIT\n',
-  '404.html': '<a href="/">Home</a>',
-  'index.html': `<html><head><link rel="canonical" href="https://dodd.zone/"><meta property="og:image" content="https://dodd.zone/og.png"><link rel="stylesheet" href="/a.css"></head>
+  '404.html': whole('<a href="/">Home</a>'),
+  'index.html': `<html><head><title>Dodd</title><link rel="canonical" href="https://dodd.zone/"><meta property="og:image" content="https://dodd.zone/og.png"><link rel="stylesheet" href="/a.css"></head>
     <body><h1 id="top">Dodd</h1><p>With npx and an npm installer, pnpm 10 and Git.</p><pre><code>npx <b>@dodd-zone/dodd@latest</b> setup</code></pre>
     <a href="#top">Up</a><a href="docs/?q=1#two">Docs</a><a href="https://github.com/Dodd-Zone/dodd">Code</a><img src="og.png" srcset="/og.png 1x, /b.webp 2x"><script src="/a.js"></script></body></html>`,
-  'docs/index.html': '<h2 id="two">Two</h2><a href="../">Home</a><a href="/#top">Top</a>',
+  'docs/index.html': whole('<h2 id="two">Two</h2><a href="../">Home</a><a href="/#top">Top</a>'),
   'a.css': '@font-face { src: url("/f.woff2"); } .x { background: url(b.webp); mask: url(#m); }',
   'a.js': "const at = new URL('/docs/', location.href);\n", 'f.woff2': 'font', 'og.png': png(), 'b.webp': webp(),
 };
@@ -58,6 +59,15 @@ const FAULTS = {
   'a dead anchor on the page itself': [page('<a href="#three">x</a>'), /no such place/],
   'a missing picture': [page('<img src="/c.webp">'), /c\.webp leads to nothing/],
   'a missing larger picture': [page('<img src="/og.png" srcset="/og.png 1x, /c.webp 2x">'), /c\.webp leads to nothing/],
+  'an empty page': [{ '404.html': '' }, /^404\.html: is empty/],
+  'an error text instead of a page': [{ '404.html': '<html><title>502</title>Bad Gateway</html>' }, /^404\.html: is not a whole page/],
+  'half a page': [{ '404.html': '<html><title>Dodd</title><p>Ha' }, /^404\.html: is not a whole page/],
+  'an empty picture': [{ 'b.webp': '' }, /^b\.webp: is empty/],
+  'a missing full-size picture': [page('<img src="/og.png" data-full-src="/c.webp">'), /c\.webp leads to nothing/],
+  'a script in the page that asks another host': [page("<script>fetch('https://example.org/c')</script>"), /from another host/],
+  'a script in the page that loads a missing one': [page("<script type=\"module\">import '/gone.js';</script>"), /gone\.js leads to nothing/],
+  'a link that is not an address': [page('<a href="/100%/">x</a>'), /is no address/],
+  'an option before install': [page('<code>npm -g install evil</code>'), /npm -g install evil/],
   'a missing font': [{ 'f.woff2': null }, /^a\.css: .*f\.woff2 leads to nothing/],
   'a missing share picture': [{ 'og.png': null }, /og\.png leads to nothing/],
   'a foreign script': [page("<script async src='https://cdn.example.org/a.js'></script>"), /from another host/],
