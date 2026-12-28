@@ -288,8 +288,14 @@
 #dodd.home .stage-note strong {color: var(--fg); font-weight: 600}
 
 /* Growth: six curves over the same days, each with its own scale. */
-#dodd.home .growth-zero {max-width: 52em; margin: 0 0 26px; color: var(--fg-2); font-size: 17px; line-height: 1.55}
-#dodd.home .growth-zero strong {color: var(--fg); font-weight: 600}
+#dodd.home .story {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none}
+#dodd.home .growth .story li {position: relative; gap: 4px; padding: 26px 28px 0 0; border: 0; border-top: 2px solid var(--line-strong)}
+#dodd.home .story li::before {content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--line-strong)}
+#dodd.home .growth .story li:last-child {border-top-color: var(--accent)}
+#dodd.home .story li:last-child::before {background: var(--accent)}
+#dodd.home .story b {color: var(--fg-3); font: 500 15px/20px var(--font-mono)}
+#dodd.home .growth .story h3 {color: var(--fg); font: 600 22px/28px var(--font-display); letter-spacing: -.01em}
+#dodd.home .story p {margin: 0; color: var(--fg-2); font-size: 16px; line-height: 1.5}
 #dodd.home .growth-day {display: flex; align-items: center; gap: 24px; min-height: 48px; margin-bottom: 20px}
 #dodd.home .growth-day b {flex: none; min-width: 4.4em; color: var(--fg); font: 600 34px/44px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums}
 #dodd.home .growth-day span {flex: 1; height: 2px; background: var(--line)}
@@ -327,5 +333,27 @@
   #dodd.home .curve {height: 64px}
   #dodd.home .token-tile .curve {height: 110px}
   #dodd.home .curve span {padding-right: 6px; font-size: 13px; letter-spacing: -.01em; white-space: nowrap}
+}
+#dodd.home .made-head {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 32px; margin: 56px 0 22px}
+#dodd.home .growth .made-head h3 {color: var(--fg); font: 600 30px/36px var(--font-display); letter-spacing: -.02em}
+#dodd.home .made-head p {margin: 0; color: var(--fg-2); font-size: 16px}
+#dodd.home .growth .made li {gap: 6px; padding: 18px 24px}
+#dodd.home .growth .made {grid-template-columns: repeat(4, minmax(0, 1fr))}
+#dodd.home .made-head strong {color: var(--fg); font-weight: 600}
+@container (max-width: 1100px) {
+  #dodd.home .growth .made {grid-template-columns: repeat(2, minmax(0, 1fr))}
+}
+#dodd.home .made h4 {margin: 0; color: var(--fg); font: 600 17px/24px var(--font-sans); letter-spacing: 0}
+#dodd.home .made p {margin: 0; color: var(--fg-2); font-size: 15px; line-height: 1.5}
+#dodd.home .made span {display: flex; flex-wrap: wrap; gap: 0 20px; margin: auto 0 -10px; font-size: 15px}
+#dodd.home .made a {display: inline-block; padding: 10px 0; color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px}
+#dodd.home .made a:hover {text-decoration-thickness: 2px}
+@container (max-width: 700px) {
+  #dodd.home .made-head {grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 40px}
+  #dodd.home .growth .made {grid-template-columns: minmax(0, 1fr)}
+  #dodd.home .story {grid-template-columns: minmax(0, 1fr)}
+  #dodd.home .growth .story li {padding: 0 0 26px 26px; border-top: 0; border-left: 2px solid var(--line-strong)}
+  #dodd.home .growth .story li:last-child {padding-bottom: 0; border-left-color: var(--accent)}
+  #dodd.home .story li::before {top: 4px; left: -7px}
 }
 /* end growth */
