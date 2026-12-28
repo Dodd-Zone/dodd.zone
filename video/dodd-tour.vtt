@@ -1,0 +1,232 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.337
+It's Monday morning.
+
+00:00:01.337 --> 00:00:04.156
+Your app Log Pose should bring everyone back to the ship,
+
+00:00:04.156 --> 00:00:08.280
+but Zoro is lost again, and you ask your agent to go on with the fix.
+
+00:00:08.280 --> 00:00:10.023
+But this is a new session.
+
+00:00:10.023 --> 00:00:13.719
+It doesn't know the repository, the tests, or what you found out on Friday.
+
+00:00:13.719 --> 00:00:17.412
+Dodd keeps all of that, in one folder on your computer.
+
+00:00:18.117 --> 00:00:19.577
+So let's set it up.
+
+00:00:19.577 --> 00:00:23.901
+You need Node.js 24 or newer, and Git, and then it's one command.
+
+00:00:23.901 --> 00:00:26.282
+It checks the download against the release's checksum,
+
+00:00:26.282 --> 00:00:30.192
+and it asks before it writes your files or changes your agents' settings.
+
+00:00:30.400 --> 00:00:32.118
+This is your new workspace:
+
+00:00:32.118 --> 00:00:34.004
+twelve files, all plain text.
+
+00:00:34.004 --> 00:00:35.673
+The content folder is yours.
+
+00:00:35.673 --> 00:00:38.497
+That's where missions, projects and tasks go.
+
+00:00:39.233 --> 00:00:42.777
+Now open that folder in Claude Code, Codex or Antigravity.
+
+00:00:42.777 --> 00:00:45.414
+T3 Code works too, because it runs these agents.
+
+00:00:45.414 --> 00:00:48.410
+Claude Code asks once if it may load Dodd's rules.
+
+00:00:48.410 --> 00:00:50.396
+Say yes, or it won't know them.
+
+00:00:50.950 --> 00:00:54.036
+Then tell the agent about your project, in your own words.
+
+00:00:54.036 --> 00:00:57.561
+It reads the repository, and writes down what later sessions need to know.
+
+00:00:57.561 --> 00:00:59.175
+Your code stays where it is.
+
+00:00:59.175 --> 00:01:01.365
+Dodd only notes the path.
+
+00:01:01.967 --> 00:01:05.004
+In the dashboard, Log Pose now has its own page.
+
+00:01:05.004 --> 00:01:09.312
+Context shows what agents can read about it, so if something is wrong, you see it here.
+
+00:01:09.312 --> 00:01:11.559
+This rule came straight from the repo:
+
+00:01:11.559 --> 00:01:15.282
+never log where the ship is, because the Marines read logs too.
+
+00:01:15.833 --> 00:01:19.522
+The agent also made six tasks, and each one says who does it.
+
+00:01:19.522 --> 00:01:23.395
+Two are yours, because the plan and every release wait for your yes.
+
+00:01:23.395 --> 00:01:27.659
+The other four are the agent's, each with a brief, and a check that proves it.
+
+00:01:28.467 --> 00:01:31.604
+So the agent starts on Zoro, and finds the cause again:
+
+00:01:31.604 --> 00:01:35.233
+he hears the direction once, and after twenty steps, he follows himself.
+
+00:01:35.233 --> 00:01:37.114
+It writes a test walk that shows it.
+
+00:01:37.114 --> 00:01:38.659
+And then, the day is over.
+
+00:01:38.659 --> 00:01:41.330
+But this time, one command saves a handoff:
+
+00:01:41.330 --> 00:01:44.710
+what changed, what was checked, and what comes next.
+
+00:01:49.017 --> 00:01:50.156
+Tuesday morning.
+
+00:01:50.156 --> 00:01:53.160
+You open Codex instead, and it reads the same handoff.
+
+00:01:53.160 --> 00:01:54.702
+You explain nothing.
+
+00:01:54.702 --> 00:02:00.488
+It repeats the direction every twenty steps, and Zoro comes back in 200 of 200 walks.
+
+00:02:04.183 --> 00:02:08.288
+Two weeks later, there are six projects, and the Overview shows what needs you today.
+
+00:02:08.288 --> 00:02:12.344
+Search looks through all of it, and Capture takes a quick thought for later.
+
+00:02:12.667 --> 00:02:14.921
+But some things only you can decide.
+
+00:02:14.921 --> 00:02:17.713
+They wait in Review, so no agent has to guess.
+
+00:02:17.713 --> 00:02:20.712
+Here are six questions before Zoro goes out alone,
+
+00:02:20.712 --> 00:02:22.874
+with recommendations and the reasons for them.
+
+00:02:22.874 --> 00:02:25.639
+Take them all, change any you like, and send.
+
+00:02:25.639 --> 00:02:27.162
+Then go and have lunch.
+
+00:02:27.162 --> 00:02:29.153
+All of it, if you're Luffy.
+
+00:02:31.950 --> 00:02:34.673
+After lunch, you tell the agent to go on.
+
+00:02:34.673 --> 00:02:37.567
+It reads your six answers, and gets to work.
+
+00:02:37.900 --> 00:02:40.301
+Big work like this gets a mission:
+
+00:02:40.301 --> 00:02:43.270
+the goal, the plan, and how you know that it's done.
+
+00:02:43.270 --> 00:02:47.710
+A roadmap splits it into steps, so you see how far it really is.
+
+00:02:48.000 --> 00:02:51.374
+And if you need a special view, ask your agent for a page.
+
+00:02:51.374 --> 00:02:53.182
+It becomes a tab of the project.
+
+00:02:53.182 --> 00:02:56.212
+This one follows the guide in nine small steps,
+
+00:02:56.212 --> 00:02:59.162
+and this one shows a release, while Zoro tries it.
+
+00:02:59.367 --> 00:03:01.290
+And if you wonder how you got here:
+
+00:03:01.290 --> 00:03:05.447
+Sessions searches what was said in Claude Code, Codex and T3 Code.
+
+00:03:05.447 --> 00:03:07.843
+Jobs do the routine on a schedule.
+
+00:03:07.843 --> 00:03:11.488
+Dodd's own agent jobs stay off until you turn them on.
+
+00:03:12.000 --> 00:03:13.670
+Packs add more:
+
+00:03:13.670 --> 00:03:17.709
+GitHub, worktrees, Git checks, scheduled commits, a Windows widget.
+
+00:03:17.709 --> 00:03:19.375
+You only take what you use.
+
+00:03:19.567 --> 00:03:24.073
+An update goes in beside the old version, so a rollback brings the old one back.
+
+00:03:24.073 --> 00:03:28.204
+And when you restart your computer, one command starts Dodd again.
+
+00:03:28.400 --> 00:03:32.118
+Sometimes a rule is written down, and it still gets broken.
+
+00:03:32.118 --> 00:03:35.546
+Log Pose 1.17 sent Zoro into a wall,
+
+00:03:35.546 --> 00:03:37.845
+because the new map went out together with its guide.
+
+00:03:37.845 --> 00:03:39.585
+So that became a lesson.
+
+00:03:39.585 --> 00:03:42.501
+Agents only get it after you approve it.
+
+00:03:45.183 --> 00:03:48.135
+A month later, you ask for the map of a new island.
+
+00:03:48.135 --> 00:03:53.018
+The lesson is there before the agent starts, and this time, the map goes first.
+
+00:03:55.333 --> 00:04:04.833
+The crew is made up. These numbers are real: the last 60 days of building with Dodd.
+
+00:04:05.383 --> 00:04:07.208
+So stop whenever you like.
+
+00:04:07.208 --> 00:04:10.100
+The next session finds its way back, and so does Zoro.
+
+00:04:10.100 --> 00:04:14.606
+Dodd is free and open source, and it's one command to start.

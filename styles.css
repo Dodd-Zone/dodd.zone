@@ -105,6 +105,7 @@ body{margin:0}
 #dodd .closing {justify-content: space-between; gap: 32px; padding-block: 64px}
 #dodd .closing p {margin-top: 8px}
 #dodd footer .top {height: 76px}
+#dodd footer .fan-note {margin: 0; padding-bottom: 22px; color: var(--fg-3); font-size: 13px; line-height: 20px}
 #dodd.variant-b .center {padding-bottom: 66px}
 #dodd.variant-c .hero-split {position: relative; display: grid; grid-template-columns: .89fr 1.11fr; gap: 6%; align-items: start; padding-block: 68px 80px}
 #dodd.variant-b .diagram {margin: 14px}
@@ -196,7 +197,6 @@ body{margin:0}
 #dodd .workspace-views {padding-block: 0 68px; scroll-margin-top: 20px}
 #dodd .workspace-views > p {max-width: 68ch; margin: 12px 0 24px}
 #dodd .workspace-views > .link {margin-top: 12px}
-#dodd .product-shots {display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); align-items: start; gap: 16px}
 #dodd .product-shot {overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-rail)}
 #dodd .product-shot figcaption {display: grid; gap: 4px; min-height: 74px; padding: 13px 16px}
 #dodd .product-shot figcaption strong {font: 600 16px/22px var(--font-display)}
@@ -221,7 +221,6 @@ body{margin:0}
 #dodd .image-viewer .btn {padding-inline: 12px; flex: none}
 html:has(.image-viewer[open]) {overflow: hidden}
 @container (max-width: 760px) {
-  #dodd .product-shots {grid-template-columns: 1fr}
   #dodd .product-shot figcaption {min-height: auto}
   #dodd .workspace-views {padding-bottom: 40px}
 }
@@ -370,7 +369,7 @@ html {scroll-behavior: smooth; scroll-padding-top: 84px}
 #dodd .not-found .support-links {display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px}
 /* narrow phones */
 @container (max-width: 350px) {
-  #dodd .top nav {gap: 9px; font-size: 14px}
+  #dodd .top nav {gap: 8px; font-size: 13.5px}
 }
 /* One command: the copy button sits in the middle of the box, whatever the size of the text */
 #dodd .cmd[data-copy-label="setup command"] {align-items: center}
@@ -387,3 +386,8 @@ html {scroll-behavior: smooth; scroll-padding-top: 84px}
 @media (prefers-reduced-motion: no-preference) {
   .js [data-sequence]:not(.live) [data-at] {visibility: hidden}
 }
+@container (max-width: 480px) {
+  #dodd footer .top {height: auto; flex-wrap: wrap; gap: 6px 16px; padding-block: 18px}
+  #dodd footer nav {flex-wrap: wrap; gap: 4px 16px}
+}
+#dodd video {display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-rail)}

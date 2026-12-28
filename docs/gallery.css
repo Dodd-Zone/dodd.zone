@@ -51,7 +51,6 @@
 #dodd :is(.reference, .references) a {display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 5px}
 #dodd :is(.reference, .references) a:hover {text-decoration-color: currentColor}
 #dodd .example-details:has(+ .reference) {margin-top: 6px}
-#dodd .product-shots {margin-top: 28px}
 
 @media (prefers-reduced-motion: reduce) {
   #dodd .graph-signal {display: none}

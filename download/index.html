@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dōdd · Setup</title>
-<meta name="description" content="Install Dōdd, create a local workspace and connect your coding agents.">
+<title>Dodd · Setup</title>
+<meta name="description" content="Install Dodd, create a local workspace and connect your coding agents.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05090A">
 <link rel="canonical" href="https://dodd.zone/download/">
@@ -13,11 +13,11 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/download/setup.css">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dōdd · Setup">
-<meta property="og:description" content="Install Dōdd, create a local workspace and connect your coding agents.">
+<meta property="og:title" content="Dodd · Setup">
+<meta property="og:description" content="Install Dodd, create a local workspace and connect your coding agents.">
 <meta property="og:url" content="https://dodd.zone/download/">
 <meta property="og:image" content="https://dodd.zone/og.png">
-<meta property="og:image:alt" content="Dōdd. Many projects. One starting point.">
+<meta property="og:image:alt" content="Dodd. Many projects. One starting point.">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -25,9 +25,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="bound top">
-    <a class="brand" href="/" aria-label="Dōdd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
+    <a class="brand" href="/" aria-label="Dodd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
     <nav aria-label="Main">
-      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/tour/">Tour</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/" aria-current="page">Setup</a>
       <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
@@ -36,49 +36,86 @@
 <main id="main" tabindex="-1">
 <section class="setup-first bound" id="setup">
   <div>
-    <h1 class="page-title">Set up Dōdd</h1>
-    <p class="page-lede">One command installs Dōdd, creates your workspace and opens the dashboard.</p>
+    <h1 class="page-title">Set up Dodd</h1>
+    <p class="page-lede">One command installs Dodd, creates your workspace and opens the dashboard.</p>
     <div class="cmd big" data-copy-label="setup command"><pre tabindex="0"><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
-    <p class="setup-need">You need Node.js 24 or newer. Install Git too if you want to add packs.</p>
+    <p class="setup-need">You need Node.js 24 or newer. Install Git too: packs and project folders need it.</p>
   </div>
   <figure class="terminal">
     <div class="terminal-lines" data-sequence>
       <p class="typed" data-at="1" data-type>npx @dodd-zone/dodd@latest setup --yes</p>
       <p data-at="8">Looking up the latest release of Dodd-Zone/dodd</p>
-      <p data-at="12">Verified dodd-core-0.61.0-win32-x64.tar.gz:<br><b>SHA-256 ok</b>, on main: <b>verified</b>, attestation: <b>verified</b></p>
-      <p data-at="15">Extracting 17566 files</p>
-      <p data-at="20">C:\Users\you\dodd\dodd-core -&gt; versions\dodd-core@0.61.0</p>
-      <p data-at="22">Installed Dodd core 0.61.0 in C:\Users\you\dodd.</p>
+      <p data-at="12">Verified dodd-core-0.66.3-win32-x64.tar.gz:<br><b>SHA-256 ok</b>, on main: <b>verified</b>, attestation: <b>verified</b></p>
+      <p data-at="15">Extracting 19445 files</p>
+      <p data-at="20">C:\Users\you\dodd\dodd-core -&gt; versions\dodd-core@0.66.3</p>
+      <p data-at="22">Installed Dodd core 0.66.3 in C:\Users\you\dodd.</p>
       <p data-at="24">Handing over to the core setup.</p>
     </div>
-    <figcaption>Recorded on Windows with version 0.61.0. <code>--yes</code> takes the default answers.</figcaption>
+    <figcaption>Recorded on Windows with version 0.66.3 and the GitHub CLI signed in. <code>--yes</code> takes the default answers and connects no agent.</figcaption>
   </figure>
 </section>
 
 <section class="setup-steps bound" aria-labelledby="steps-title">
   <h2 id="steps-title">What the command does</h2>
   <ol data-sequence>
-    <li data-at="1"><strong>Checks the release</strong><span>It compares the checksum and confirms that the release was built from the main branch.</span></li>
+    <li data-at="1"><strong>Checks the release</strong><span>It compares the checksum and checks that the release is on the main branch. With the GitHub CLI signed in, it also checks where the files were built.</span></li>
     <li data-at="3"><strong>Installs it</strong><span>Everything goes into <code>~/dodd</code>, or the folder you name with <code>--org</code>.</span></li>
     <li data-at="5"><strong>Creates your workspace</strong><span>If you run setup again, it adds what is missing and overwrites nothing.</span></li>
     <li data-at="7"><strong>Connects your tools</strong><span>It offers packs, Claude Code, Codex and Antigravity, and shows each change first.</span></li>
-    <li data-at="9"><strong>Starts the dashboard</strong><span>You find it at <code>localhost:38472</code>. Then open your agent in the workspace folder.</span></li>
+    <li data-at="9"><strong>Starts the dashboard</strong><span>You find it at <code>localhost:38472</code>. Open your agent in the workspace folder for the first project. Later <a href="#anywhere">any folder</a> works.</span></li>
   </ol>
 </section>
 
 <section class="setup-daily bound" id="start">
   <div>
     <h2>Every day after that</h2>
-    <p>Install the command once, then use <code>dodd</code> directly. Without it, <code>npx @dodd-zone/dodd@latest start</code> works too.</p>
+    <p>Install the command once, then use <code>dodd</code> directly. Without it, <code>npx @dodd-zone/dodd@latest start --background</code> works too.</p>
     <div class="cmd" data-copy-label="global CLI install command"><pre tabindex="0"><code>npm install -g @dodd-zone/dodd</code></pre></div>
   </div>
   <dl id="maintenance">
-    <div><dt><div class="cmd" data-copy-label="start command"><pre tabindex="0"><code>dodd start</code></pre></div></dt><dd>Start the dashboard and the scheduled jobs</dd></div>
+    <div><dt><div class="cmd" data-copy-label="start command"><pre tabindex="0"><code>dodd start --background</code></pre></div></dt><dd>Start the dashboard and the scheduled jobs. Do this after each restart of the computer</dd></div>
+    <div><dt><div class="cmd" data-copy-label="status command"><pre tabindex="0"><code>dodd status</code></pre></div></dt><dd>See whether Dodd is running</dd></div>
+    <div><dt><div class="cmd" data-copy-label="stop command"><pre tabindex="0"><code>dodd stop</code></pre></div></dt><dd>Stop the dashboard and the jobs</dd></div>
     <div><dt><div class="cmd" data-copy-label="open command"><pre tabindex="0"><code>dodd open</code></pre></div></dt><dd>Open the dashboard in your browser</dd></div>
     <div><dt><div class="cmd" data-copy-label="update command"><pre tabindex="0"><code>dodd update</code></pre></div></dt><dd>Install a newer release</dd></div>
-    <div><dt><div class="cmd" data-copy-label="rollback command"><pre tabindex="0"><code>dodd rollback</code></pre></div></dt><dd>Preview a return to the version you had before</dd></div>
+    <div><dt><div class="cmd" data-copy-label="rollback command"><pre tabindex="0"><code>dodd rollback</code></pre></div></dt><dd>See what going back would change. Stop Dodd and add <code>--yes</code> to go back</dd></div>
     <div><dt><div class="cmd" data-copy-label="doctor command"><pre tabindex="0"><code>dodd doctor</code></pre></div></dt><dd>Check the install and see what to fix</dd></div>
   </dl>
+</section>
+
+<section class="setup-daily setup-anywhere bound" id="anywhere">
+  <div>
+    <h2>Use it from any folder</h2>
+    <p>You don’t have to start your agent in the workspace. The agents you connected in setup have Dodd’s tools in every folder already. For Claude Code and Codex, these commands add a short text about Dodd to each session, and in Claude Code also its skills and hooks.</p>
+    <p>Run the one for each agent you use, then start a new session in your own project.</p>
+  </div>
+  <dl>
+    <div><dt><div class="cmd" data-copy-label="Claude Code connect command"><pre tabindex="0"><code>dodd sync claude-code --attach</code></pre></div></dt><dd><strong>Claude Code.</strong> Shows the change and asks first</dd></div>
+    <div><dt><div class="cmd" data-copy-label="Codex connect command"><pre tabindex="0"><code>dodd sync codex --attach</code></pre></div></dt><dd><strong>Codex.</strong> Writes at once; add <code>--dry-run</code> to look first. Then type <code>/hooks</code> in Codex and trust the Dodd hooks, or they don’t run</dd></div>
+    <div><dt><div class="cmd" data-copy-label="Antigravity connect command"><pre tabindex="0"><code>dodd sync antigravity</code></pre></div></dt><dd><strong>Antigravity.</strong> Writes at once. Not needed if you connected it in setup. Run it again after you update Dodd or add a pack</dd></div>
+  </dl>
+  <div class="setup-table" tabindex="0" role="region" aria-label="What works in any folder">
+    <table>
+      <thead><tr><th scope="col">In any folder</th><th scope="col">Claude Code</th><th scope="col">Codex</th><th scope="col">Antigravity</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Tasks, notes, projects and session logs (MCP)</th><td data-in="Claude Code">Yes</td><td data-in="Codex">Yes</td><td data-in="Antigravity">Yes</td></tr>
+        <tr><th scope="row">Lessons, checks and checkpoints (hooks)</th><td data-in="Claude Code">Yes</td><td data-in="Codex">After you trust them</td><td data-in="Antigravity">Yes</td></tr>
+        <tr><th scope="row">Dodd’s skills, such as <code>dodd:handoff</code> and <code>dodd:session-summary</code></th><td data-in="Claude Code">Yes</td><td data-in="Codex">No. Say “write a handoff”</td><td data-in="Antigravity">Yes</td></tr>
+        <tr><th scope="row">Skills you made in the workspace</th><td data-in="Claude Code">With <code>--skill-links on</code></td><td data-in="Codex">With <code>--skill-links on</code></td><td data-in="Antigravity">No</td></tr>
+        <tr><th scope="row">The <code>dodd</code> command</th><td colspan="3">In every terminal, once it is installed</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="setup-cases">
+    <li><strong>Dodd has to run.</strong> While it is off, your agents don’t have its tools. Start it with <code>dodd start --background</code>.</li>
+    <li><strong>Your project’s rules come first.</strong> The full rules of the workspace load only there. For a text of your own in every Claude Code and Codex session, write <code>CLAUDE.attach.md</code> in the workspace, then run the command again. Later changes reach Claude Code by themselves, unless the path of your workspace has a space. Then, and always for Codex, run it again.</li>
+    <li><strong>A folder isn’t a project yet.</strong> Dodd’s tools work in it, but Dodd knows nothing about it. Ask your agent to add it.</li>
+    <li><strong>Lessons need your yes.</strong> On a new computer, agents get them after you approve them once in the dashboard.</li>
+    <li><strong>One profile, one computer.</strong> Do you use a second profile? Run the command for it too, with <code>--claude-config-dir</code>, <code>--codex-home</code> or <code>--agy-home</code>. The connection works only on the same computer.</li>
+    <li><strong>Skills you made.</strong> Approve them in Review on the dashboard first. In the usual profiles, <code>~/.claude</code> and <code>~/.codex</code>, they also need <code>--skill-links on</code>.</li>
+    <li><strong>Check or undo it.</strong> <code>--check</code> says whether all is current. In Claude Code and Codex, <code>--detach</code> takes out what <code>--attach</code> added. Dodd’s tools stay connected, and so do the hooks in Codex.</li>
+  </ul>
+  <p class="setup-more"><a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/attach.md" target="_blank" rel="noopener noreferrer" class="link link-text">Guide to attach on GitHub</a> <a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/codex.md" target="_blank" rel="noopener noreferrer" class="link link-text">Codex</a> <a href="https://github.com/Dodd-Zone/dodd/blob/main/docs/antigravity.md" target="_blank" rel="noopener noreferrer" class="link link-text">Antigravity</a></p>
 </section>
 
 <section class="setup-platforms bound" aria-labelledby="platforms-title">
@@ -88,6 +125,7 @@
     <li><strong>Linux</strong><span>x64</span></li>
     <li><strong>macOS</strong><span>Apple silicon. The build is not yet tested on a real Mac.</span></li>
   </ul>
+  <p class="setup-note">Does Windows PowerShell say “running scripts is disabled”? Type <code>npx.cmd</code> instead of <code>npx</code>.</p>
 </section>
 
 <section class="setup-source bound">
@@ -108,9 +146,9 @@ node ops/scripts/dodd.mjs setup</code></pre></div>
 </main>
 <footer>
   <div class="bound top">
-    <span class="mono">Dōdd · MIT</span>
+    <span class="mono">Dodd · MIT</span>
     <nav aria-label="Footer">
-      <a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/tour/">Tour</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
       <a href="/download/">Setup</a>
       <a href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer" class="link-icon">GitHub</a>
     </nav>
@@ -120,8 +158,8 @@ node ops/scripts/dodd.mjs setup</code></pre></div>
 <script type="module" onerror="document.documentElement.classList.remove('js')">
 import {sequence} from '/components/sequence.js';
 const [terminal, steps] = document.querySelectorAll('[data-sequence]');
-sequence(terminal, {unit: 260, loop: false});
-sequence(steps, {unit: 420, loop: false});
+sequence(terminal, {unit: 260});
+sequence(steps, {unit: 420});
 </script>
 <script defer src="/install.js"></script>
 </body>
