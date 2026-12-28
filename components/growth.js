@@ -6,7 +6,6 @@ export function growth(host, {seconds = 3, hold = 2.5} = {}) {
   const head = host.querySelector('.growth-day');
   const label = head.querySelector('b');
   const bar = head.querySelector('i');
-  const first = Number(head.dataset.first);
   const tiles = [...host.querySelectorAll('[data-values]')].map(node => ({
     values: node.dataset.values.split(' ').map(Number), unit: node.dataset.unit, curve: node.querySelector('.curve'),
     number: node.querySelector('.grown'), dot: node.querySelector('.curve i'), svg: node.querySelector('svg')
@@ -20,7 +19,7 @@ export function growth(host, {seconds = 3, hold = 2.5} = {}) {
     const day = Math.round(at);
     const low = Math.floor(at);
     const share = at / last * 100;
-    label.textContent = 'Day ' + (first + day);
+    label.textContent = day + (day === 1 ? ' day' : ' days');
     bar.style.width = share + '%';
     for (const {values, unit, number, dot, svg} of tiles) {
       const exact = values[low] + ((values[low + 1] ?? values[low]) - values[low]) * (at - low);
@@ -52,5 +51,5 @@ export function growth(host, {seconds = 3, hold = 2.5} = {}) {
     });
   }
   show(last);
-  whileVisible(host, () => { start = 0; frame = requestAnimationFrame(tick); }, () => { cancelAnimationFrame(frame); show(last); }, .2);
+  whileVisible(head.nextElementSibling, () => { start = 0; frame = requestAnimationFrame(tick); }, () => { cancelAnimationFrame(frame); show(last); }, .2);
 }
