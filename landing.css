@@ -14,12 +14,12 @@
   .todo {--status: var(--fg-3)}
 
   /* 1. Six projects run on their tracks into one workspace */
-  .first {padding-top: clamp(36px, 7svh, 76px)}
-  .first-copy {display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end; gap: 28px 56px}
+  .first {padding-top: 44px}
+  .first-copy {display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: 28px 56px}
   h1 {font-size: clamp(42px, 5.4cqw, 76px); line-height: 1.02}
   h1 span {display: block}
   .first-text {display: grid; justify-items: start}
-  .first-text > p:first-child {max-width: 31em; margin-bottom: 22px; font-size: 19px; line-height: 1.5}
+  .first-text .cmd {margin-top: 0}
   .first-links {display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; margin-top: 18px}
   .stage {margin-top: 44px}
   .tracks {position: relative; user-select: none}
@@ -43,13 +43,10 @@
   .window img {display: block; width: 100%; height: auto}
   .stage-views {position: relative; padding-right: 92px}
   .stage-phone {position: absolute; right: 0; bottom: -36px; width: 21%; height: auto; border: 1px solid var(--line-strong); border-radius: 22px; box-shadow: 0 18px 50px #000a}
-  .first-foot {display: flex; justify-content: flex-end; align-items: center; gap: 24px; margin-top: 58px}
   .tools {display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; padding: 0; list-style: none; color: var(--fg-2); font-size: 15px}
   .tools li {display: flex; align-items: center; gap: 8px}
   .tools img {border-radius: 5px}
   .tools .inside {color: var(--fg-3, var(--fg-2))}
-  .still-toggle {min-height: 44px; color: var(--fg-2); font-size: 14px}
-  .still-toggle:hover {color: var(--fg); text-decoration: underline; text-underline-offset: 4px}
 
   main > section:not(.first, .start) {padding-top: 116px}
 
@@ -190,7 +187,6 @@
 @media (prefers-reduced-motion: reduce) {
   #dodd.home :is(.slip svg, .preview code span) {animation: none}
 }
-.still #dodd.home :is(.slip svg, .wires path.running, .preview code span) {animation: none}
 
 @keyframes home-flow {to {stroke-dashoffset: -23}}
 @keyframes home-draw {from {clip-path: inset(0 0 100% 0)} to {clip-path: inset(0 0 -10% 0)}}
@@ -218,7 +214,6 @@
     .hub {bottom: -20px}
     .stage-views {padding-right: 0; padding-top: 20px}
     .stage-phone {display: none}
-    .first-foot {margin-top: 26px}
     main > section:not(.first, .start) {padding-top: 88px}
     :is(.head, .answers-grid, .start-grid) {grid-template-columns: 1fr; gap: 28px}
     .head {gap: 16px; margin-bottom: 28px}
@@ -265,3 +260,72 @@
 @media (max-width: 370px) {
   #dodd.home .slip span {display: none}
 }
+
+/* Any folder: three agents in three projects, one workspace. */
+#dodd.home .anywhere-grid {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 28px 72px}
+#dodd.home .anywhere-grid > div > p {max-width: 34em; margin-top: 20px; font-size: 17px; line-height: 1.55}
+#dodd.home .anywhere ul {margin: 0; padding: 0; list-style: none}
+#dodd.home .anywhere li {display: flex; gap: 16px; padding: 20px 22px}
+#dodd.home .anywhere li + li {border-top: 1px solid var(--line)}
+#dodd.home .anywhere li img {flex: none; align-self: flex-start; width: 24px; height: 24px; border-radius: 5px}
+#dodd.home .anywhere li div {display: grid; flex: 1; gap: 6px; min-width: 0}
+#dodd.home .anywhere li p {margin: 0; color: var(--fg-2); font-size: 15px; line-height: 22px}
+#dodd.home .anywhere li b {margin-right: 10px; color: var(--fg); font-weight: 600}
+#dodd.home .anywhere li code {color: var(--fg-3); font-size: 13px}
+#dodd.home .anywhere li .line {color: var(--fg); font-size: 16px}
+#dodd.home .anywhere li .done {display: flex; align-items: center; gap: 8px}
+#dodd.home .anywhere li svg {width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 2}
+@container (max-width: 960px) {
+  #dodd.home .anywhere-grid {grid-template-columns: 1fr}
+}
+
+@container (min-width: 961px) and (max-width: 1320px) {
+  #dodd.home .slip {display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; align-content: center; line-height: 19px}
+  #dodd.home .slip span {grid-row: 2}
+  #dodd.home .slip svg {grid-area: 1 / 2 / 3 / 3; align-self: center}
+}
+#dodd.home .stage-note {max-width: 34em; margin: 34px 0 0; color: var(--fg-2); font-size: 18px; line-height: 1.5}
+#dodd.home .stage-note strong {color: var(--fg); font-weight: 600}
+
+/* Growth: six curves over the same days, each with its own scale. */
+#dodd.home .growth-zero {max-width: 52em; margin: 0 0 26px; color: var(--fg-2); font-size: 17px; line-height: 1.55}
+#dodd.home .growth-zero strong {color: var(--fg); font-weight: 600}
+#dodd.home .growth-day {display: flex; align-items: center; gap: 24px; min-height: 48px; margin-bottom: 20px}
+#dodd.home .growth-day b {flex: none; min-width: 4.4em; color: var(--fg); font: 600 34px/44px var(--font-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums}
+#dodd.home .growth-day span {flex: 1; height: 2px; background: var(--line)}
+#dodd.home .growth-day i {display: block; width: 100%; height: 100%; background: var(--accent)}
+#dodd.home .growth ul {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; border: 1px solid var(--line); border-width: 1px 0 0 1px; list-style: none}
+#dodd.home .growth li {display: flex; flex-direction: column; padding: 22px 24px 18px; border: 1px solid var(--line); border-width: 0 1px 1px 0}
+#dodd.home .growth h3 {margin: 0; color: var(--fg-2); font: 500 16px/22px var(--font-sans); letter-spacing: 0}
+#dodd.home .grown {margin: 2px 0 14px; color: var(--fg); font: 600 44px/52px var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums}
+#dodd.home .curve {position: relative; flex: none; height: 96px; margin-top: auto; border-bottom: 1px solid var(--line-strong)}
+#dodd.home .curve svg {display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round}
+#dodd.home .curve path {vector-effect: non-scaling-stroke}
+#dodd.home .curve .wash {fill: var(--accent); fill-opacity: .12; stroke: none}
+#dodd.home .curve i {position: absolute; top: 0; left: 100%; box-sizing: border-box; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid var(--surface-0); border-radius: 50%; background: var(--accent)}
+#dodd.home .growth .token-tile {grid-column: 1 / -1}
+#dodd.home .token-tile .curve {height: 150px}
+#dodd.home .curve .partial {stroke-dasharray: 3 5}
+#dodd.home .curve .mark {stroke: var(--line-strong); stroke-width: 1}
+#dodd.home .curve span {position: absolute; top: 0; padding-right: 12px; color: var(--fg-3); font-size: 14px; line-height: 20px}
+#dodd.home .since {margin: 10px 0 0; color: var(--fg-3); font-size: 14px; line-height: 20px}
+#dodd.home .growth-note {max-width: 60em; margin: 18px 0 8px; color: var(--fg-3); font-size: 15px}
+#dodd.home .growth summary {display: inline-block; padding: 10px 0; color: var(--fg-2); font-size: 15px; cursor: pointer}
+#dodd.home .growth-table {overflow-x: auto}
+#dodd.home .growth table {width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; text-align: right}
+#dodd.home .growth :is(td, tbody th, thead th) {padding: 8px 0 8px 14px; border-bottom: 1px solid var(--line); color: var(--fg-2); font-weight: 400}
+#dodd.home .growth tr > :first-child {padding-left: 0; text-align: left}
+#dodd.home .growth .growth-own {grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 0}
+#dodd.home .growth-own .grown {margin-bottom: 0}
+#dodd.home .growth-own .since {margin-top: 4px}
+@container (max-width: 900px) {
+  #dodd.home .growth ul {grid-template-columns: repeat(2, minmax(0, 1fr))}
+}
+@container (max-width: 600px) {
+  #dodd.home .growth li {padding: 16px 14px 14px}
+  #dodd.home .grown {margin-bottom: 10px; font-size: 32px; line-height: 40px}
+  #dodd.home .curve {height: 64px}
+  #dodd.home .token-tile .curve {height: 110px}
+  #dodd.home .curve span {padding-right: 6px; font-size: 13px; letter-spacing: -.01em; white-space: nowrap}
+}
+/* end growth */

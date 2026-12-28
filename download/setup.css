@@ -68,3 +68,36 @@
   #dodd .setup-daily dl > div {grid-template-columns: 1fr; gap: 6px}
   #dodd .setup-platforms ul {grid-template-columns: 1fr; gap: 16px}
 }
+
+#dodd .setup-anywhere {scroll-margin-top: 20px}
+#dodd .setup-anywhere dl {align-self: start}
+#dodd .setup-anywhere dl > div {grid-template-columns: 350px minmax(0, 1fr)}
+#dodd .setup-anywhere dd strong {color: var(--fg); font-weight: 600}
+#dodd .setup-anywhere :is(.setup-table, .setup-cases, .setup-more) {grid-column: 1 / -1; max-width: none; margin: 0}
+#dodd .setup-table {overflow-x: auto}
+#dodd .setup-table table {width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px; text-align: left}
+#dodd .setup-table :is(th, td) {padding: 13px 20px 13px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400}
+#dodd .setup-table thead th {color: var(--fg-3); font-size: 14px}
+#dodd .setup-table tbody th {width: 44%; color: var(--fg)}
+#dodd .setup-table td {color: var(--fg-2)}
+#dodd .setup-cases {display: grid; grid-template-columns: 1fr 1fr; gap: 26px 72px; padding: 0; list-style: none; color: var(--fg-2)}
+#dodd .setup-cases strong {display: block; color: var(--fg); font-weight: 600}
+#dodd main .setup-cases code {white-space: normal; overflow-wrap: anywhere}
+#dodd .setup-more {display: flex; flex-wrap: wrap; gap: 4px 26px}
+@container (max-width: 1100px) {
+  #dodd .setup-anywhere {grid-template-columns: minmax(0, 1fr); gap: 36px}
+}
+@container (max-width: 700px) {
+  #dodd .setup-anywhere dl > div, #dodd .setup-cases {grid-template-columns: minmax(0, 1fr)}
+  #dodd .setup-anywhere dl > div {gap: 10px; padding-block: 18px}
+  #dodd main .setup-anywhere dd code {white-space: normal; overflow-wrap: anywhere}
+}
+@container (max-width: 700px) {
+  #dodd .setup-table table {min-width: 0}
+  #dodd .setup-table thead {display: none}
+  #dodd .setup-table :is(tr, tbody th, td) {display: block; width: auto; border: 0; padding: 0}
+  #dodd .setup-table table tr {padding-block: 14px; border-top: 1px solid var(--line)}
+  #dodd .setup-table table tbody th {margin-bottom: 6px; font-weight: 600}
+  #dodd .setup-table table td {display: flex; gap: 12px; padding-block: 2px}
+  #dodd .setup-table td[data-in]::before {content: attr(data-in); flex: none; width: 108px; color: var(--fg-3)}
+}

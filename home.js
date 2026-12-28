@@ -1,8 +1,8 @@
 import {mountWorkspaceFiles} from './components/workspace-files.js';
-import {motionToggle, moving, sequence, whileVisible} from './components/sequence.js';
+import {growth} from './components/growth.js';
+import {sequence, whileVisible} from './components/sequence.js';
 
 const home = document.querySelector('#dodd');
-motionToggle(home.querySelector('.still-toggle'));
 home.querySelectorAll('[data-sequence]').forEach(scene => {
   sequence(scene, scene.dataset.sequence === 'days' ? {unit: 430, hold: 10} : {unit: 520, hold: 7});
 });
@@ -13,12 +13,12 @@ const slips = [...tracks.querySelectorAll('.slip')];
 const wires = [...tracks.querySelectorAll('[data-line]')];
 const macron = tracks.querySelector('.hub path');
 const states = [
-  [['done', 'Work saved'], ['running', 'Agent at work'], ['running', 'Tests running'], ['done', 'Tests pass']],
-  [['running', 'Agent at work'], ['done', 'Tests pass'], ['done', 'Work saved'], ['running', 'Next task']],
-  [['waiting', 'Waits for you'], ['running', 'Back at work'], ['done', 'Fix is merged'], ['running', 'Agent at work']],
-  [['waiting', 'Waits for you'], ['running', 'Back at work'], ['running', 'Tests running'], ['done', 'Work saved']],
-  [['done', 'Tests pass'], ['todo', 'Next task ready'], ['running', 'Agent at work'], ['done', 'Docs updated']],
-  [['todo', 'Not started'], ['running', 'Reads rules'], ['running', 'Agent at work'], ['waiting', 'Has a question']]
+  [['done', 'He’s back'], ['running', 'Walking'], ['waiting', 'He’s lost'], ['running', 'Sniffing']],
+  [['running', 'Cooking'], ['done', 'Meat ready'], ['waiting', 'Meat gone'], ['running', 'More meat']],
+  [['waiting', 'Needs you'], ['running', 'Adds cola'], ['done', 'SUPER'], ['running', 'Adds laser']],
+  [['waiting', 'Needs you'], ['done', 'Nami is in'], ['waiting', 'Gold gone'], ['running', 'After her']],
+  [['done', 'Printed'], ['todo', 'No photo'], ['running', 'Drawing'], ['done', 'It’ll do']],
+  [['todo', 'To do'], ['running', 'Looking'], ['done', 'It’s real'], ['waiting', 'Where?']]
 ];
 const at = states.map(() => 0);
 const order = [2, 5, 1, 0, 3, 4];
@@ -106,64 +106,63 @@ home.querySelectorAll('[data-switch]').forEach(host => {
 
 /* 4. The file tree shows what is inside, and walks through a few files until you take over. */
 const previews = {
-  'project-profile': ['projects/relay/project.yaml', 'Where the project lives', `version: 1
-key: RELAY
-name: Relay
+  'project-profile': ['projects/log-pose/project.yaml', 'Where the project lives', `version: 1
+key: POSE
+name: Log Pose
 status: active
-purpose: Accepts events, signs them and delivers them.
+purpose: For a crew with one navigator and one Zoro.
 knowledge:
   primary: [README.md, AGENTS.md]
 repos:
-  - id: relay
-    remote: example/relay`],
-  'project-rules': ['projects/relay/AGENTS.md', 'What every agent has to know here', `# Rules for Relay
+  - id: log-pose
+    remote: example/log-pose`],
+  'project-rules': ['projects/log-pose/AGENTS.md', 'What every agent has to know here', `# Rules for Log Pose
 
-- Never log a request body. It holds personal data.
-- Never edit an old migration. Add a new one.
-- A migration goes out one release before its code.`],
-  'mission-record': ['2026-12-14-relay-outbox/README.md', 'The goal and its status', `# Deliver webhooks from an outbox
+- Never log where the ship is. The Marines read logs too.
+- Every change needs a test walk with Zoro.
+- Don’t let Luffy press the buttons.`],
+  'mission-record': ['2026-12-14-back-to-the-ship/README.md', 'The goal and its status', `# Nobody gets lost. Not even Zoro
 
 Status    active
-Goal      No event is lost when a
-          process stops
-Done      The outbox table
-Next      Send the first 5 %`],
-  'mission-summary': ['2026-12-22-renew-the-lease/summary.md', 'What one session did', `# The lease is renewed
+Goal      Everyone comes back to the
+          ship. To the same ship
+Done      The new map
+Next      Zoro walks alone`],
+  'mission-summary': ['2026-12-22-repeat-the-way/summary.md', 'What one session did', `# The way is repeated
 
-A lease is a lock with an end time. The
-dispatcher now renews it every 20 seconds
-while a request is open.
-200 of 200 runs pass.
+The guide now repeats the direction every
+20 steps, until Zoro stands on the ship.
+He is back in 200 of 200 walks.
 
 Still open: none
-Friction: the test needs a slow endpoint`],
-  'session-handoff': ['2026-12-21-double-delivery/handoff.md', 'What the next session reads first', `# Handoff: webhooks that are sent twice
+Friction: he says he was never lost`],
+  'session-handoff': ['2026-12-21-wrong-way/handoff.md', 'What the next session reads first', `# Handoff: the other left
 
-Goal      One dispatcher at a time
-Found     The lease ends too early
-Files     dispatcher/lease.ts
-Checked   The test fails 1 time in 40
-Open      The lease isn’t renewed yet
-Next      Renew it every 20 seconds`],
-  tasks: ['tasks/T-0025-fix-the-race.md', 'One file per task', `---
+Goal      Zoro finds the ship. Our ship
+Found     He hears the way only once
+Files     guide/direction.ts
+Checked   Lost in 39 of 40 walks
+Open      Nobody corrects him yet
+Next      Repeat it every 20 steps`],
+  tasks: ['tasks/T-0025-tell-zoro.md', 'One file per task', `---
 id: T-0025
-title: Fix the race between two dispatchers
+title: Tell Zoro that left is the other left
 status: doing
 owner: ai
 priority: p1
-project: RELAY
+project: POSE
 ---
 
-- [x] repeat it with a slow endpoint
+- [x] get lost like Zoro
 - [x] write a test that fails
-- [ ] renew the lease while a request is open`],
-  lessons: ['vault/lessons/migration-one-release-early/README.md', 'A reminder you approved', `---
+- [ ] repeat the direction every 20 steps`],
+  lessons: ['vault/lessons/map-before-the-guide/README.md', 'A reminder you approved', `---
 type: lesson
-title: A migration goes out one release before its code
-summary: The old version still runs during a release.
+title: A new map goes out before the guide
+summary: The old guide still walks during a release.
 status: active
 triggers:
-  prompt: [migration]
+  prompt: [map]
 ---`],
   instructions: ['CLAUDE.md', 'What agents read when they open the workspace', `# My workspace
 
@@ -183,7 +182,7 @@ const note = home.querySelector('[data-preview-note]');
 const code = home.querySelector('[data-preview]');
 const host = home.querySelector('[data-workspace-files]');
 const tree = mountWorkspaceFiles(host, {
-  defaultExpanded: ['content', 'projects', 'relay', 'missions', 'mission', 'mission-sessions', 'first-session', 'second-session', 'vault'],
+  defaultExpanded: ['content', 'projects', 'pose', 'missions', 'mission', 'mission-sessions', 'first-session', 'second-session', 'vault'],
   defaultSelected: 'session-handoff',
   onSelect(item) {
     const preview = previews[item.id];
@@ -200,17 +199,17 @@ const tree = mountWorkspaceFiles(host, {
   items: [
     {id: 'content', label: 'content', children: [
       {id: 'projects', label: 'projects', children: [
-        {id: 'relay', label: 'relay', children: [
+        {id: 'pose', label: 'log-pose', children: [
           {id: 'project-profile', label: 'project.yaml'},
           {id: 'project-rules', label: 'AGENTS.md'}
         ]}
       ]},
       {id: 'missions', label: 'missions', children: [
-        {id: 'mission', label: '2026-12-14-relay-outbox', children: [
+        {id: 'mission', label: '2026-12-14-back-to-the-ship', children: [
           {id: 'mission-record', label: 'README.md'},
           {id: 'mission-sessions', label: 'sessions', children: [
-            {id: 'first-session', label: '2026-12-21-double-delivery', children: [{id: 'session-handoff', label: 'handoff.md'}]},
-            {id: 'second-session', label: '2026-12-22-renew-the-lease', children: [{id: 'mission-summary', label: 'summary.md'}]}
+            {id: 'first-session', label: '2026-12-21-wrong-way', children: [{id: 'session-handoff', label: 'handoff.md'}]},
+            {id: 'second-session', label: '2026-12-22-repeat-the-way', children: [{id: 'mission-summary', label: 'summary.md'}]}
           ]}
         ]}
       ]},
@@ -236,3 +235,5 @@ whileVisible(home.querySelector('.files-window'), () => {
   loop();
 }, () => clearTimeout(tourTimer));
 for (const type of ['pointerdown', 'keydown']) host.addEventListener(type, () => { touring = false; }, {once: true});
+
+growth(home.querySelector('.growth'));

@@ -1,6 +1,6 @@
 # dodd.zone
 
-Static site for [Dōdd](https://github.com/Dodd-Zone/dodd), an open-source local workspace for AI-assisted work. GitHub Pages serves the repository root.
+Static site for [Dodd](https://github.com/Dodd-Zone/dodd), an open-source local workspace for AI-assisted work. GitHub Pages serves the repository root.
 
 | Path | Purpose |
 | --- | --- |
@@ -14,9 +14,11 @@ Static site for [Dōdd](https://github.com/Dodd-Zone/dodd), an open-source local
 | `image-dialog.js` | Full-size image dialog |
 | `components/workspace-files.*` | Reusable workspace file tree (MIT, see its header) |
 | `components/sequence.js` | Plays a scene step by step while it is on screen |
+| `components/growth.js` | Curves that grow day by day, in a loop |
 | `docs/diagrams.js`, `docs/gallery.css` | Docs diagrams and gallery |
 | `changelog/filters.js` | Changelog topic filters |
 | `img/tour/` | Screens of version 0.66.3 with made-up projects, for computer and phone |
+| `video/` | The two videos and their still pictures. They load only after a click on Play |
 | `img/marks/` | Tool marks (marks belong to their owners and appear only to name supported tools) |
 | `styles.css`, `fonts/` | Carbon styles and self-hosted fonts |
 | `favicon.svg`, `og.png` | Icon and share card |

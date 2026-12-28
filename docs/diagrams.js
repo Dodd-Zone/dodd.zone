@@ -4,7 +4,7 @@ const galleryChapters = [
     nodes: [
       {"id": "agents", "title": "Coding agents", "detail": "Claude Code · Codex · Antigravity", "icon": "terminal", "state": ""},
       {"id": "lookup", "title": "Project lookup", "detail": "MCP · key, task or path", "icon": "search", "state": ""},
-      {"id": "workspace", "title": "Dōdd workspace", "detail": "Authorized sources", "icon": "mark", "state": "key"},
+      {"id": "workspace", "title": "Dodd workspace", "detail": "Authorized sources", "icon": "mark", "state": "key"},
       {"id": "repo", "title": "Repository", "detail": "Machine-local binding", "icon": "branch", "state": ""},
       {"id": "rules", "title": "Project guide", "detail": "Rules, notes and profiles", "icon": "file", "state": ""},
       {"id": "task", "title": "Linked work", "detail": "Tasks and session notes", "icon": "list", "state": ""}
@@ -299,15 +299,13 @@ function draw(host, item, size) {
 }
 
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
-const updates = [];
-let still = false;
 for(const host of document.querySelectorAll(".motion-figure .graph")) {
   const item = galleryChapters.find(chapter=>chapter.id===host.dataset.diagram);
   let size=0, wires=[], nodes=[], running=[], inView=false;
   function update(){
     running.forEach(animation=>animation.cancel());
     running=[];
-    if(still||motion.matches||!inView||document.hidden)return;
+    if(motion.matches||!inView||document.hidden)return;
     for(const {signal,period,rank} of wires){
       const length=signal.getTotalLength(), dash=Math.min(25,length*.35);
       signal.style.strokeDasharray=dash+" "+(length+dash*2);
@@ -344,19 +342,10 @@ for(const host of document.querySelectorAll(".motion-figure .graph")) {
   resize();
   new ResizeObserver(resize).observe(host);
   new IntersectionObserver(entries=>{inView=entries.at(-1).isIntersecting;update()},{threshold:.05}).observe(host);
-  updates.push(update);
   motion.addEventListener("change",update);
   document.addEventListener("visibilitychange",update);
   document.fonts.ready.then(()=>{size=0;resize()});
 }
-
-const stillButton=document.querySelector(".docs-still");
-stillButton.hidden=motion.matches;
-stillButton.addEventListener("click",()=>{
-  still=!still;
-  stillButton.textContent=still?"Play motion":"Pause motion";
-  updates.forEach(update=>update());
-});
 
 // The list marks the example you are reading.
 const links=new Map([...document.querySelectorAll(".docs-nav li li a")].map(link=>[link.hash.slice(1),link]));
