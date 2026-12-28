@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dodd · Tour</title>
+<meta name="description" content="A walk through Dodd with real screens: from setup to projects, tasks, questions, handoffs, lessons and jobs.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05090A">
+<link rel="canonical" href="https://dodd.zone/tour/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/tour/tour.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dodd · Tour">
+<meta property="og:description" content="A walk through Dodd with real screens: from setup to projects, tasks, questions, handoffs, lessons and jobs.">
+<meta property="og:url" content="https://dodd.zone/tour/">
+<meta property="og:image" content="https://dodd.zone/og.png">
+<meta property="og:image:alt" content="Dodd. Many projects. One starting point.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div id="dodd" class="variant-b">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bound top">
+    <a class="brand" href="/" aria-label="Dodd home"><img class="icon" src="/favicon.svg" width="23" height="23" alt=""> Dōdd</a>
+    <nav aria-label="Main">
+      <a href="/tour/" aria-current="page">Tour</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/download/">Setup</a>
+      <a class="nav-repo link-icon" href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="tour" id="main" tabindex="-1">
+<section class="tour-hero bound">
+  <h1 class="page-title">A tour of Dodd.</h1>
+  <p class="page-lede">Follow one fault from the first report to the repair, and see each part of Dodd on the way. The screens are from version 0.66.3. Even Luffy uses Dodd, so the data in them is his. He made it up. <a class="link" href="#film">Or watch it in four minutes</a></p>
+</section>
+<div class="bound tour-layout">
+<nav class="stops" aria-label="Tour">
+  <h2>Begin</h2>
+  <ol><li><a href="#install">Install</a></li><li><a href="#project">Add a project</a></li><li><a href="#anywhere">Any folder</a></li><li><a href="#overview">Overview</a></li></ol>
+  <h2>Plan</h2>
+  <ol><li><a href="#capture">Capture</a></li><li><a href="#tasks">Tasks</a></li><li><a href="#plan">Missions and roadmaps</a></li></ol>
+  <h2>Decide</h2>
+  <ol><li><a href="#questions">Questions</a></li><li><a href="#pages">Your own pages</a></li></ol>
+  <h2>Go on</h2>
+  <ol><li><a href="#sessions">Stop and continue</a></li><li><a href="#lessons">Lessons</a></li></ol>
+  <h2>Run it</h2>
+  <ol><li><a href="#jobs">Jobs</a></li><li><a href="#packs">Packs and updates</a></li></ol>
+</nav>
+<div class="chapters">
+  <section class="part" id="install" aria-labelledby="install-title">
+      <header><h2 id="install-title">Install it with one command</h2><p>Setup checks the release, creates your workspace and offers to connect the agents it finds. It asks before each step.</p></header>
+      <div class="cmd" data-copy-label="setup command"><pre tabindex="0"><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
+      <pre class="log" tabindex="0"><code>Verified dodd-core-0.66.3-win32-x64.tar.gz: <b>SHA-256 ok</b>, on main: <b>verified</b>, attestation: <b>verified</b>
+Installed Dodd core 0.66.3 in C:\Users\you\dodd.
+Workspace C:\Users\you\dodd\dodd: 12 file(s) created.</code></pre>
+      <div class="how"><h3>How it works</h3><ol><li><strong>The release is checked</strong><span>Setup compares the checksum and checks that the release is on the main branch. With the GitHub CLI signed in, it also checks where the files were built.</span></li><li><strong>Your workspace is made</strong><span>A normal folder with Markdown and YAML files. Your own repos stay where they are.</span></li><li><strong>Your agents get the tools</strong><span>Claude Code, Codex and Antigravity connect to Dodd on your computer. Setup shows each change first.</span></li></ol></div>
+      <div class="know"><p><strong>Good to know</strong> Dodd doesn’t start by itself after a restart of the computer. Run <code>dodd start --background</code> then. Jobs that were missed are caught up once.</p><p><a class="link link-text" href="/download/">See all setup steps</a></p></div>
+      <a class="next" href="#project"><span>Next</span> Add a project</a>
+  </section>
+  <section class="part" id="project" aria-labelledby="project-title">
+      <header><h2 id="project-title">Tell your agent about a project</h2><p>For the first project, open your agent in the workspace folder and say where the repo is. In this tour it’s Log Pose, the navigation app of Luffy’s crew. It has one bug report, and the bug is Zoro.</p></header>
+      <figure class="said"><figcaption>You say</figcaption><p>Add my project at ~/code/log-pose to Dodd. Its new version sends Zoro the wrong way in a test. Make a task to find out why.</p></figure>
+      <figure class="product-shot shot" style="--crop: 720">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/project-context-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/project-context-1440.webp" srcset="/img/tour/project-context-1440.webp 1440w, /img/tour/project-context-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="The Context tab of the project Log Pose with four sources and the purpose of the project." data-full-src="/img/tour/project-context-2880.webp" data-full-phone="/img/tour/project-context-phone-780.webp">
+        </picture>
+        <figcaption><strong>What an agent can read about Log Pose</strong><span>The purpose, the rules for agents and the architecture. You can search in all of it.</span></figcaption>
+      </figure>
+      <div class="how"><h3>How it works</h3><ol><li><strong>One folder per project</strong><span><code>project.yaml</code> holds the name, the purpose and the repo. Rules and notes are Markdown files beside it.</span></li><li><strong>Found by name</strong><span>In any session you say “Log Pose”. The agent looks it up by name, key, linked task or folder.</span></li><li><strong>One project at a time</strong><span>The agent gets the text of the project it asks for, and what you share with it. So projects don’t get mixed up. It isn’t access control.</span></li></ol></div>
+      <div class="know"><p><strong>Good to know</strong> If an agent sees that a project text is wrong, it can correct it at once. The history keeps the old text. Changes to <code>AGENTS.md</code>, <code>CLAUDE.md</code> and files in a <code>rules</code> folder wait for you.</p><p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/project-context.md" target="_blank" rel="noopener noreferrer">Project context</a></p></div>
+      <a class="next" href="#anywhere"><span>Next</span> Any folder</a>
+  </section>
+  <section class="part" id="anywhere" aria-labelledby="anywhere-title">
+      <header><h2 id="anywhere-title">Work from any folder</h2><p>You don’t have to start your agent in the workspace. Connect it once, and it reaches Dodd from every project on your computer.</p></header>
+      <div class="connect"><h3>Claude Code</h3><div class="cmd" data-copy-label="Claude Code command"><pre tabindex="0"><code>dodd sync claude-code --attach</code></pre></div><h3>Codex</h3><div class="cmd" data-copy-label="Codex command"><pre tabindex="0"><code>dodd sync codex --attach</code></pre></div><h3>Antigravity</h3><div class="cmd" data-copy-label="Antigravity command"><pre tabindex="0"><code>dodd sync antigravity</code></pre></div></div>
+      <div class="how"><h3>How it works</h3><ol><li><strong>Connect once</strong><span>Run the command for each agent you use. In Codex, type <code>/hooks</code> afterwards and trust the Dodd hooks.</span></li><li><strong>Keep Dodd running</strong><span><code>dodd start --background</code> after each restart of the computer. You can close the terminal.</span></li><li><strong>Work as usual</strong><span>Open your agent in your own repo. It reads your tasks and handoffs there, and saves new ones in the workspace.</span></li></ol></div>
+      <div class="know"><p><strong>Good to know</strong> The full rules of the workspace stay in the workspace. In other folders the rules of that project come first. Claude Code and Codex also get a short text about Dodd there.</p><p><a class="link link-text" href="/download/#anywhere">What works in which agent</a><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/attach.md" target="_blank" rel="noopener noreferrer">Attach</a></p></div>
+      <a class="next" href="#overview"><span>Next</span> Overview</a>
+  </section>
+  <section class="part" id="overview" aria-labelledby="overview-title">
+      <header><h2 id="overview-title">See what needs you</h2><p>The first page answers one question: what waits for me? Everything else can go on without you.</p></header>
+      <figure class="product-shot shot">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/overview-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/overview-1440.webp" srcset="/img/tour/overview-1440.webp 1440w, /img/tour/overview-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="The Overview with decisions waiting, overdue tasks, tasks due today and failing jobs, and four projects that need attention." data-full-src="/img/tour/overview-2880.webp" data-full-phone="/img/tour/overview-phone-780.webp">
+        </picture>
+        <figcaption><strong>Overview</strong><span>Four numbers on top, then the projects that need attention and the next seven days.</span></figcaption>
+      </figure>
+      <div class="how"><h3>How it works</h3><ol><li><strong>Four numbers</strong><span>Decisions, overdue tasks, tasks due today and jobs that failed. Each one opens its list.</span></li><li><strong>Projects in order</strong><span>An open decision counts most, then what is overdue, then what is due today. Quiet projects are folded away.</span></li><li><strong>The same for agents</strong><span>An agent can ask Dodd for the same as a short text. Dodd’s instructions tell it to do that first.</span></li></ol></div>
+      <div class="know"><p><strong>Good to know</strong> Every page has a layout for a small screen. Dodd only listens on your own computer. Reaching it from a phone needs a connection that you set up yourself.</p><p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/dashboard/overview.md" target="_blank" rel="noopener noreferrer">Overview</a><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/dashboard.md" target="_blank" rel="noopener noreferrer">Dashboard guide</a></p></div>
+      <a class="next" href="#capture"><span>Next</span> Capture</a>
+  </section>
+  <section class="part" id="capture" aria-labelledby="capture-title">
+      <header><h2 id="capture-title">Write it down before it’s gone</h2><p>An idea in the middle of something else takes five seconds. Press <kbd>N</kbd> on any page, type, save. Sorting comes later.</p></header>
+      <div class="shots">
+      <figure class="product-shot shot low">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/capture-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/capture-part-800.webp" srcset="/img/tour/capture-part-800.webp 800w, /img/tour/capture-part-1600.webp 1600w" sizes="(max-width: 960px) 94vw, 460px" width="800" height="500" loading="lazy" decoding="async" alt="The Capture window with a note: an alarm for when Zoro says that he knows a shortcut." data-full-src="/img/tour/capture-2880.webp" data-full-phone="/img/tour/capture-phone-780.webp">
+        </picture>
+        <figcaption><strong>Capture</strong><span>Opens over any page.</span></figcaption>
+      </figure>
+      <figure class="product-shot shot">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/inbox-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/inbox-part-800.webp" srcset="/img/tour/inbox-part-800.webp 800w, /img/tour/inbox-part-1600.webp 1600w" sizes="(max-width: 960px) 94vw, 460px" width="800" height="500" loading="lazy" decoding="async" alt="The Inbox with four notes that wait to be sorted." data-full-src="/img/tour/inbox-2880.webp" data-full-phone="/img/tour/inbox-phone-780.webp">
+        </picture>
+        <figcaption><strong>Inbox</strong><span>Notes from you and from your agents.</span></figcaption>
+      </figure>
+      </div>
+      <div class="how"><h3>How it works</h3><ol><li><strong>It lands in the Inbox</strong><span>Each note is one small file. Agents write theirs into the same place.</span></li><li><strong>You say “sort my inbox”</strong><span>The agent suggests what becomes a task, in which project, and what goes away.</span></li><li><strong>Nothing gets lost</strong><span>A note that became a task stays in the Inbox folder, marked as processed.</span></li></ol></div>
+      <div class="know"><p><strong>Good to know</strong> With the Windows widget you can write a note without opening the dashboard.</p><p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/dashboard/capture.md" target="_blank" rel="noopener noreferrer">Capture</a><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/dashboard/inbox.md" target="_blank" rel="noopener noreferrer">Inbox</a></p></div>
+      <a class="next" href="#tasks"><span>Next</span> Tasks</a>
+  </section>
+  <section class="part" id="tasks" aria-labelledby="tasks-title">
+      <header><h2 id="tasks-title">One board for you and your agents</h2><p>Each task says who does it: you or an agent. Here the agent teaches Zoro left and right, and you buy cotton candy for Chopper.</p></header>
+      <figure class="product-shot shot">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/tasks-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/board-1440.webp" srcset="/img/tour/board-1440.webp 1440w, /img/tour/board-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="The task board with the columns To do, Doing, Blocked, Waiting and Done." data-full-src="/img/tour/board-2880.webp" data-full-phone="/img/tour/tasks-phone-780.webp">
+        </picture>
+        <figcaption><strong>Your tasks</strong><span>Each task says whether it belongs to you or to an agent. On the board, a lock marks the agent’s tasks.</span></figcaption>
+      </figure>
+      <figure class="product-shot shot">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/task-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/task-1440.webp" srcset="/img/tour/task-1440.webp 1440w, /img/tour/task-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="The task Tell Zoro that left is the other left with its brief and a checklist, two of four points done." data-full-src="/img/tour/task-2880.webp" data-full-phone="/img/tour/task-phone-780.webp">
+        </picture>
+        <figcaption><strong>A task from the inside</strong><span>The brief says how to check the result. The agent ticks its own checklist.</span></figcaption>
+      </figure>
+      <div class="how"><h3>How it works</h3><ol><li><strong>You write what you want</strong><span>Or you say it, and the agent writes the task with a goal and a way to check it.</span></li><li><strong>The agent keeps it current</strong><span>It moves the card, ticks points and adds how it tested the result.</span></li><li><strong>It’s a file</strong><span>Every task is one Markdown file. The board only shows it.</span></li></ol></div>
+      <div class="know"><p><strong>Good to know</strong> A card that belongs to an agent is read-only for you, except for comments. The agent sees them when it opens the task.</p><p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/dashboard/tasks.md" target="_blank" rel="noopener noreferrer">Tasks</a><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/tasks-and-mcp.md" target="_blank" rel="noopener noreferrer">Tools for agents</a></p></div>
+      <a class="next" href="#plan"><span>Next</span> Missions and roadmaps</a>
+  </section>
+  <section class="part" id="plan" aria-labelledby="plan-title">
+      <header><h2 id="plan-title">Keep the bigger goal in sight</h2><p>Zoro in the wrong country is one fault on the way to a bigger goal: everyone comes back to the ship. The mission holds that goal. The roadmap shows how far it is.</p></header>
+      <figure class="product-shot shot">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/mission-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/mission-1440.webp" srcset="/img/tour/mission-1440.webp 1440w, /img/tour/mission-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="The mission Nobody gets lost. Not even Zoro, three of nine checkpoints done, with goal and plan." data-full-src="/img/tour/mission-2880.webp" data-full-phone="/img/tour/mission-phone-780.webp">
+        </picture>
+        <figcaption><strong>A mission</strong><span>Why this work exists, what is done and what waits for you.</span></figcaption>
+      </figure>
+      <figure class="product-shot shot">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/roadmap-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/roadmap-1440.webp" srcset="/img/tour/roadmap-1440.webp 1440w, /img/tour/roadmap-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="The roadmap Log Pose 2.0 with the streams Zoro’s guide and Release pipeline." data-full-src="/img/tour/roadmap-2880.webp" data-full-phone="/img/tour/roadmap-phone-780.webp">
+        </picture>
+        <figcaption><strong>A roadmap</strong><span>Two streams of work, with steps in order.</span></figcaption>
+      </figure>
+      <div class="how"><h3>How it works</h3><ol><li><strong>A mission has a goal</strong><span>And the sentence that says when it’s reached. Its session notes are in the same folder.</span></li><li><strong>A roadmap has steps</strong><span>A step can wait for another one, or for your decision.</span></li><li><strong>Done needs proof</strong><span>Steps that are marked done without a proof are counted separately.</span></li></ol></div>
+      <div class="know"><p><strong>Good to know</strong> You don’t need either for small work. A task alone is fine.</p><p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/dashboard/missions.md" target="_blank" rel="noopener noreferrer">Missions</a><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/dashboard/roadmaps.md" target="_blank" rel="noopener noreferrer">Roadmaps</a></p></div>
+      <a class="next" href="#questions"><span>Next</span> Questions</a>
+  </section>
+  <section class="part" id="questions" aria-labelledby="questions-title">
+      <header><h2 id="questions-title">Answer when you have time</h2><p>Agents ask a lot. Questions that can wait go into Review, so you answer them together and not one by one in a chat.</p></header>
+      <figure class="product-shot shot" style="--crop: 560">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/review-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/review-1440.webp" srcset="/img/tour/review-1440.webp 1440w, /img/tour/review-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="Review with two questions and one round of six questions." data-full-src="/img/tour/review-2880.webp" data-full-phone="/img/tour/review-phone-780.webp">
+        </picture>
+        <figcaption><strong>Review</strong><span>Everything that only you can decide, from all projects.</span></figcaption>
+      </figure>
+      <figure class="product-shot shot">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/round-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/round-1440.webp" srcset="/img/tour/round-1440.webp 1440w, /img/tour/round-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="A round of six questions about Zoro’s guide, three of them answered." data-full-src="/img/tour/round-2880.webp" data-full-phone="/img/tour/round-phone-780.webp">
+        </picture>
+        <figcaption><strong>A round of questions</strong><span>Here each option has a reason for and against it, and one is recommended.</span></figcaption>
+      </figure>
+      <div class="how"><h3>How it works</h3><ol><li><strong>Agents ask in a round</strong><span>Up to 30 questions on one page, each with options and usually a recommendation.</span></li><li><strong>You choose</strong><span>Take all recommendations, pick your own, write a sentence, or mark one to discuss first.</span></li><li><strong>Look and send</strong><span>You see all answers once more. Nothing goes out before you press Send.</span></li></ol></div>
+      <div class="know"><p><strong>Good to know</strong> Dodd can’t wake an agent that has stopped. When you’ve answered, copy the line for the agent and paste it into its session.</p><p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/dashboard/review.md" target="_blank" rel="noopener noreferrer">Review</a><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/tasks-and-mcp.md#rounds-of-questions" target="_blank" rel="noopener noreferrer">Rounds of questions</a></p></div>
+      <a class="next" href="#pages"><span>Next</span> Your own pages</a>
+  </section>
+  <section class="part" id="pages" aria-labelledby="pages-title">
+      <header><h2 id="pages-title">Give a project its own page</h2><p>A release pipeline, a refactoring, a benchmark: say what you want to see, and the agent builds a page for it. It becomes a tab of the project.</p></header>
+      <figure class="said"><figcaption>You say</figcaption><p>Make a page for Log Pose that shows our release pipeline: the stages, how long they take and what failed.</p></figure>
+      <figure class="product-shot shot">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/page-pipeline-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/page-pipeline-1440.webp" srcset="/img/tour/page-pipeline-1440.webp 1440w, /img/tour/page-pipeline-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="A project page about the release pipeline with numbers for December and the stages of version 1.19.0." data-full-src="/img/tour/page-pipeline-2880.webp" data-full-phone="/img/tour/page-pipeline-phone-780.webp">
+        </picture>
+        <figcaption><strong>Release pipeline</strong><span>Seven stages from a merge to the whole crew. Zoro tries each release first. That’s the hard part.</span></figcaption>
+      </figure>
+      <figure class="product-shot shot">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/page-guide-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/page-guide-1440.webp" srcset="/img/tour/page-guide-1440.webp 1440w, /img/tour/page-guide-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="A project page about Zoro’s guide with a list of pull requests and their state." data-full-src="/img/tour/page-guide-2880.webp" data-full-phone="/img/tour/page-guide-phone-780.webp">
+        </picture>
+        <figcaption><strong>Zoro’s guide</strong><span>Nine small pull requests, what each one changes and what is still open.</span></figcaption>
+      </figure>
+      <div class="how"><h3>How it works</h3><ol><li><strong>One HTML file</strong><span>It’s in the project’s folder, next to your notes. The agent names it in <code>project.yaml</code>.</span></li><li><strong>Dodd’s look comes with it</strong><span>Tables, numbers and charts have ready-made styles.</span></li><li><strong>It stays in its frame</strong><span>The page runs no script of its own. Everything it shows is already in the file.</span></li></ol></div>
+      <div class="know"><p><strong>Good to know</strong> A page shows what was true when it was made. Ask the agent to renew it, or let a job do that.</p><p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/project-hub.md" target="_blank" rel="noopener noreferrer">Reports, widgets and apps</a></p></div>
+      <a class="next" href="#sessions"><span>Next</span> Stop and continue</a>
+  </section>
+  <section class="part" id="sessions" aria-labelledby="sessions-title">
+      <header><h2 id="sessions-title">Stop today, go on tomorrow</h2><p>One day an agent finds the cause: Zoro hears the direction once, and then he trusts himself. The next day a new session reads the handoff and lets the app repeat it every 20 steps. It can be another program, too.</p></header>
+      <div class="talk">
+      <figure class="said"><figcaption>At the end</figcaption><p>Write a handoff, I continue tomorrow.</p></figure>
+      <figure class="said"><figcaption>The next day, in any agent</figcaption><p>Go on where the last session stopped.</p></figure>
+      </div>
+      <figure class="product-shot shot">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/session-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/session-1440.webp" srcset="/img/tour/session-1440.webp 1440w, /img/tour/session-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="A session about Zoro, who goes the wrong way, with the messages of the user and the agent." data-full-src="/img/tour/session-2880.webp" data-full-phone="/img/tour/session-phone-780.webp">
+        </picture>
+        <figcaption><strong>A session, readable afterwards</strong><span>What was asked and what the agent did. Claude Code and Codex are in one list.</span></figcaption>
+      </figure>
+      <figure class="product-shot shot" style="--crop: 560">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/search-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/search-1440.webp" srcset="/img/tour/search-1440.webp 1440w, /img/tour/search-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="Search for the word Zoro with results from missions, review, tasks and sessions." data-full-src="/img/tour/search-2880.webp" data-full-phone="/img/tour/search-phone-780.webp">
+        </picture>
+        <figcaption><strong>Search everything</strong><span>Ctrl K finds missions, questions, tasks, notes and sessions.</span></figcaption>
+      </figure>
+      <div class="how"><h3>How it works</h3><ol><li><strong>A handoff is a file</strong><span>Goal, what was found, what was checked, what is open and the next step.</span></li><li><strong>The next agent finds it</strong><span>The open steps of the last 14 days are in the short text that agents read. It doesn’t matter which program wrote them.</span></li><li><strong>Let it check first</strong><span>Ask the agent to compare the handoff with the repo before it goes on.</span></li></ol></div>
+      <div class="know"><p><strong>Good to know</strong> In Claude Code you can also type <code>/dodd:handoff</code>. When Claude Code shortens a long conversation, Dodd saves a checkpoint. In other programs, ask the agent to save one before.</p><p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/dashboard/sessions.md" target="_blank" rel="noopener noreferrer">Sessions</a><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/tasks-and-mcp.md" target="_blank" rel="noopener noreferrer">Logs and handoffs</a></p></div>
+      <a class="next" href="#lessons"><span>Next</span> Lessons</a>
+  </section>
+  <section class="part" id="lessons" aria-labelledby="lessons-title">
+      <header><h2 id="lessons-title">Teach it once</h2><p>A new street came with the same release as the guide that needs it, and the old guide sent Zoro into a wall. He cut the wall in half. That becomes a lesson: a new map goes out one release before the guide.</p></header>
+      <figure class="product-shot shot" style="--crop: 470">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/lessons-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/lessons-1440.webp" srcset="/img/tour/lessons-1440.webp 1440w, /img/tour/lessons-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="The list of four lessons, each shown when a prompt matches." data-full-src="/img/tour/lessons-2880.webp" data-full-phone="/img/tour/lessons-phone-780.webp">
+        </picture>
+        <figcaption><strong>Lessons</strong><span>Short reminders, and when each one is shown.</span></figcaption>
+      </figure>
+      <div class="how"><h3>How it works</h3><ol><li><strong>Something goes wrong</strong><span>The agent writes it into the session’s summary. A job turns that into a suggestion.</span></li><li><strong>You approve it</strong><span>No agent can do that for you. Until then no session gets the lesson.</span></li><li><strong>It comes when it fits</strong><span>You type “map”, and the agent gets this one reminder. The others stay out of the way.</span></li></ol></div>
+      <div class="know"><p><strong>Good to know</strong> The approval counts for one computer. A second computer asks you again.</p><p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/lessons.md" target="_blank" rel="noopener noreferrer">Lessons</a></p></div>
+      <a class="next" href="#jobs"><span>Next</span> Jobs</a>
+  </section>
+  <section class="part" id="jobs" aria-labelledby="jobs-title">
+      <header><h2 id="jobs-title">Let small jobs run</h2><p>Four jobs are on from the start. They’re small scripts and cost no tokens: one looks for new releases, the others collect suggestions and check your notes.</p></header>
+      <figure class="product-shot shot" style="--crop: 650">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/jobs-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/jobs-1440.webp" srcset="/img/tour/jobs-1440.webp 1440w, /img/tour/jobs-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="The jobs page with four jobs that are switched on and their last runs." data-full-src="/img/tour/jobs-2880.webp" data-full-phone="/img/tour/jobs-phone-780.webp">
+        </picture>
+        <figcaption><strong>Jobs that are on</strong><span>When each one runs next, and how the last runs went.</span></figcaption>
+      </figure>
+      <div class="how"><h3>How it works</h3><ol><li><strong>A job is a small folder</strong><span>With a time, and a script or a prompt for Claude Code.</span></li><li><strong>Claude jobs are off</strong><span>The ones that come with Dodd use tokens only after you switch them on.</span></li><li><strong>You see what failed</strong><span>Failed jobs are one of the four numbers on the Overview.</span></li></ol></div>
+      <div class="know"><p><strong>Good to know</strong> The jobs that come with Dodd run on UTC time. The dashboard shows them in your time. You can set your own time zone for each job.</p><p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/jobs.md" target="_blank" rel="noopener noreferrer">Jobs</a></p></div>
+      <a class="next" href="#packs"><span>Next</span> Packs and updates</a>
+  </section>
+  <section class="part" id="packs" aria-labelledby="packs-title">
+      <header><h2 id="packs-title">Add only what you use</h2><p>Dodd works without any pack. Five are there if you want them, and each can be switched off again.</p></header>
+      <dl class="packs">
+        <div><dt>GitHub</dt><dd>Pull requests and issues that wait for you</dd></div>
+        <div><dt>Worktrees</dt><dd>A separate checkout for each agent, all on one page</dd></div>
+        <div><dt>Windows Health Widget</dt><dd>What needs you, on the desktop</dd></div>
+        <div><dt>Workspace Automation</dt><dd>Commits your notes to Git on a schedule</dd></div>
+        <div><dt>Agent Integration</dt><dd>Git checks that stop secrets and pushes to protected branches, and a clean way to disconnect an agent</dd></div>
+      </dl>
+      <div class="shots">
+      <figure class="product-shot shot">
+        <img src="/img/tour/inbound-1440.webp" srcset="/img/tour/inbound-1440.webp 1440w, /img/tour/inbound-2000.webp 2000w" sizes="(max-width: 960px) 94vw, 460px" width="1440" height="900" loading="lazy" decoding="async" alt="The Inbound page with seven pull requests and issues from three repositories." data-full-src="/img/tour/inbound-2000.webp">
+        <figcaption><strong>GitHub</strong><span>What waits for your review.</span></figcaption>
+      </figure>
+      <figure class="product-shot shot">
+        <img src="/img/tour/worktrees-1440.webp" srcset="/img/tour/worktrees-1440.webp 1440w, /img/tour/worktrees-2000.webp 2000w" sizes="(max-width: 960px) 94vw, 460px" width="1440" height="900" loading="lazy" decoding="async" alt="The list of seven worktrees in four repositories with their checks and pull requests." data-full-src="/img/tour/worktrees-2000.webp">
+        <figcaption><strong>Worktrees</strong><span>Each checkout, its checks and its pull request.</span></figcaption>
+      </figure>
+      </div>
+      <figure class="product-shot shot" style="--crop: 740">
+        <picture>
+          <source media="(max-width: 600px)" srcset="/img/tour/versions-phone-780.webp" width="780" height="1688">
+          <img src="/img/tour/versions-1440.webp" srcset="/img/tour/versions-1440.webp 1440w, /img/tour/versions-2880.webp 2880w" sizes="(max-width: 960px) 94vw, 940px" width="1440" height="900" loading="lazy" decoding="async" alt="The versions page. Dodd 0.66.3 and two packs are up to date." data-full-src="/img/tour/versions-2880.webp" data-full-phone="/img/tour/versions-phone-780.webp">
+        </picture>
+        <figcaption><strong>Versions</strong><span>What is installed and whether something newer is out.</span></figcaption>
+      </figure>
+      <div class="how"><h3>How it works</h3><ol><li><strong>The new version goes beside the old one</strong><span>If an update fails, you’re still where you were.</span></li><li><strong>Then Dodd switches</strong><span>It checks the release first and restarts the dashboard.</span></li><li><strong>You can go back</strong><span><code>dodd rollback</code> shows what would change. With <code>--yes</code> it goes back.</span></li></ol></div>
+      <div class="know"><p><strong>Good to know</strong> Going back needs a stopped dashboard: <code>dodd stop</code> first.</p><p><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/modules-and-packs.md" target="_blank" rel="noopener noreferrer">Packs</a><a class="link link-text" href="https://github.com/Dodd-Zone/dodd/blob/main/docs/maintenance.md#updating" target="_blank" rel="noopener noreferrer">Updates</a></p></div>
+  </section>
+</div>
+</div>
+<section class="film" id="film">
+  <div class="bound">
+    <h2>Or watch it in four minutes</h2>
+    <div class="film-grid">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="/video/dodd-tour.webp" aria-label="The whole tour as a video, with a voice and with its words in the picture"><source src="/video/dodd-tour.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/video/dodd-tour.vtt"><a href="/video/dodd-tour.mp4">Open the video</a></video>
+      <ol aria-label="Parts of the video"><li><a href="/video/dodd-tour.mp4#t=0"><time>0:00</time>The problem</a></li><li><a href="/video/dodd-tour.mp4#t=17"><time>0:17</time>Install</a></li><li><a href="/video/dodd-tour.mp4#t=30"><time>0:30</time>The workspace</a></li><li><a href="/video/dodd-tour.mp4#t=39"><time>0:39</time>Open an agent</a></li><li><a href="/video/dodd-tour.mp4#t=50"><time>0:50</time>Add a project</a></li><li><a href="/video/dodd-tour.mp4#t=61"><time>1:01</time>The project page</a></li><li><a href="/video/dodd-tour.mp4#t=75"><time>1:15</time>Tasks</a></li><li><a href="/video/dodd-tour.mp4#t=88"><time>1:28</time>Stop today</a></li><li><a href="/video/dodd-tour.mp4#t=108"><time>1:48</time>Go on tomorrow</a></li><li><a href="/video/dodd-tour.mp4#t=123"><time>2:03</time>Overview</a></li><li><a href="/video/dodd-tour.mp4#t=132"><time>2:12</time>Review</a></li><li><a href="/video/dodd-tour.mp4#t=151"><time>2:31</time>After lunch</a></li><li><a href="/video/dodd-tour.mp4#t=157"><time>2:37</time>Missions and roadmaps</a></li><li><a href="/video/dodd-tour.mp4#t=167"><time>2:47</time>Your own pages</a></li><li><a href="/video/dodd-tour.mp4#t=179"><time>2:59</time>Sessions and jobs</a></li><li><a href="/video/dodd-tour.mp4#t=191"><time>3:11</time>Packs</a></li><li><a href="/video/dodd-tour.mp4#t=199"><time>3:19</time>Update and go back</a></li><li><a href="/video/dodd-tour.mp4#t=208"><time>3:28</time>Lessons</a></li><li><a href="/video/dodd-tour.mp4#t=224"><time>3:44</time>The next time</a></li><li><a href="/video/dodd-tour.mp4#t=234"><time>3:54</time>Real numbers</a></li><li><a href="/video/dodd-tour.mp4#t=244"><time>4:04</time>Start</a></li></ol>
+    </div>
+  </div>
+</section>
+<section class="tour-end">
+  <div class="bound">
+    <h2>Try it with one project.</h2>
+    <div>
+      <div class="cmd" data-copy-label="setup command"><pre tabindex="0"><code>npx @dodd-zone/dodd@latest setup</code></pre></div>
+      <p>You need Node.js 24 or newer. Install Git too: packs and project folders need it.</p>
+      <p class="end-links"><a class="link link-text" href="/download/">See the setup steps</a><a class="link link-text" href="/docs/">Read the docs</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="bound top">
+    <span class="mono">Dodd · MIT</span>
+    <nav aria-label="Footer">
+      <a href="/tour/">Tour</a><a href="/docs/">Docs</a><a href="/changelog/">Changelog</a>
+      <a href="/download/">Setup</a>
+      <a href="https://github.com/Dodd-Zone/dodd" target="_blank" rel="noopener noreferrer" class="link-icon">GitHub</a>
+    </nav>
+  </div>
+  <div class="bound"><p class="fan-note">The pictures show made-up projects. One Piece belongs to Eiichiro Oda and Shueisha. Dodd has no connection to it.</p></div>
+</footer>
+</div>
+<script defer src="/image-dialog.js"></script>
+<script defer src="/install.js"></script>
+<script type="module">
+const nav = document.querySelector('.stops');
+const links = [...nav.querySelectorAll('a')];
+const chapters = links.map(link => document.querySelector(link.hash));
+let current;
+function mark() {
+  const index = Math.max(0, chapters.findLastIndex(chapter => chapter.getBoundingClientRect().top <= innerHeight * .35));
+  if (index === current) return;
+  current = index;
+  links.forEach((link, i) => {
+    link.classList.toggle('past', i < index);
+    if (i === index) link.setAttribute('aria-current', 'step'); else link.removeAttribute('aria-current');
+  });
+  if (nav.scrollHeight > nav.clientHeight) nav.scrollTop = links[index].offsetTop - nav.clientHeight / 2;
+  if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = links[index].getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft - 16;
+}
+addEventListener('scroll', mark, {passive: true});
+const film = document.querySelector('#film video');
+document.querySelector('#film ol').addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  const start = () => { film.currentTime = Number(link.hash.slice(3)); film.play(); };
+  if (film.readyState) start(); else { film.addEventListener('loadedmetadata', start, {once: true}); film.preload = 'metadata'; film.load(); }
+  film.scrollIntoView({block: 'nearest'});
+});
+mark();
+</script>
+</body>
+</html>
