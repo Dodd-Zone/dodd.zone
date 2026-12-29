@@ -12,7 +12,6 @@
 #dodd .docs-nav li a.docs-group:hover {text-decoration: underline}
 #dodd .docs-nav li a.here {border-color: var(--accent); color: var(--fg); font-weight: 500}
 #dodd .docs-nav p {margin-top: 20px}
-#dodd .docs-nav .textbtn {color: var(--fg-2)}
 
 #dodd .gallery-groups > section {padding-top: 40px}
 #dodd .gallery-groups > section + section {margin-top: 72px; border-top: 1px solid var(--line)}
