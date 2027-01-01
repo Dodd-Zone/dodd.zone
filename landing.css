@@ -236,6 +236,7 @@
   #dodd.home {
     h1 {font-size: 10.4cqw}
     .first {padding-top: 32px}
+    .first-text > p:first-child {font-size: 17px}
     .stage {margin-top: 34px}
     .slips {grid-template-columns: 1fr 1fr}
     .slip {height: 46px; gap: 7px; font-size: 14px}
