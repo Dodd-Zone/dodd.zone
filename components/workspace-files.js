@@ -16,7 +16,7 @@ export function mountWorkspaceFiles(host, {items, defaultExpanded = [], defaultS
   }
   index(items, null, 1);
 
-  host.innerHTML = '<div class="workspace-files-title">Workspace files</div><ul class="tv" role="tree" aria-label="Workspace files" data-guides></ul><div class="workspace-files-status" aria-live="polite"></div>';
+  host.innerHTML = '<div class="workspace-files-title">Workspace files</div><ul class="tv" role="tree" aria-label="Workspace files"></ul><div class="workspace-files-status" aria-live="polite"></div>';
   const tree = host.querySelector('.tv');
   const status = host.querySelector('.workspace-files-status');
   const opened = new Set(defaultExpanded);
@@ -26,7 +26,7 @@ export function mountWorkspaceFiles(host, {items, defaultExpanded = [], defaultS
   let typed = '';
   let typedAt = 0;
 
-  const visible = () => [...rows.values()].filter(row => !row.hidden && !entries.get(row.dataset.id).item.disabled);
+  const visible = () => [...rows.values()].filter(row => !row.hidden);
   const branch = item => Array.isArray(item.children);
   const isVisible = entry => !entry.parent || (opened.has(entry.parent) && isVisible(entries.get(entry.parent)));
 
@@ -39,7 +39,6 @@ export function mountWorkspaceFiles(host, {items, defaultExpanded = [], defaultS
     row.setAttribute('aria-level', depth);
     row.setAttribute('aria-posinset', position);
     row.setAttribute('aria-setsize', total);
-    if (item.disabled) row.setAttribute('aria-disabled', 'true');
     row.innerHTML = '<span class="tv-row"><span class="tv-guides" aria-hidden="true"></span><span class="tv-chev" aria-hidden="true"></span><span class="tv-icon" aria-hidden="true"></span><span class="tv-label"></span></span>';
     row.firstElementChild.style.setProperty('--tv-d', depth - 1);
     const guides = row.querySelector('.tv-guides');
@@ -76,7 +75,6 @@ export function mountWorkspaceFiles(host, {items, defaultExpanded = [], defaultS
         mark.innerHTML = icon(glyph, 16);
         mark.dataset.glyph = glyph;
       }
-      if (row.hidden) row.setAttribute('data-collapsed', '');
     }
     const stop = visible().find(row => row.dataset.id === focused) || visible()[0];
     for (const row of rows.values()) row.tabIndex = row === stop ? 0 : -1;
@@ -84,9 +82,8 @@ export function mountWorkspaceFiles(host, {items, defaultExpanded = [], defaultS
 
   function select(id) {
     const {item} = entries.get(id);
-    if (item.disabled) return;
     selected = id;
-    status.textContent = item.detail || item.label;
+    status.textContent = item.label;
     onSelect?.(item);
   }
 
@@ -103,7 +100,7 @@ export function mountWorkspaceFiles(host, {items, defaultExpanded = [], defaultS
   });
   tree.addEventListener('click', event => {
     const row = event.target.closest('.tv-item');
-    if (!row || row.getAttribute('aria-disabled') === 'true') return;
+    if (!row) return;
     const id = row.dataset.id;
     if (!event.target.closest('.tv-chev')) select(id);
     if (branch(entries.get(id).item)) toggle(id);
@@ -127,7 +124,7 @@ export function mountWorkspaceFiles(host, {items, defaultExpanded = [], defaultS
       case 'End': next = shown.at(-1); break;
       case inward:
         if (branch(item)) {
-          if (opened.has(id)) next = rows.get(item.children.find(child => !child.disabled)?.id);
+          if (opened.has(id)) next = rows.get(item.children[0]?.id);
           else opened.add(id);
         }
         break;
@@ -139,7 +136,7 @@ export function mountWorkspaceFiles(host, {items, defaultExpanded = [], defaultS
       case ' ': select(id); break;
       case '*':
         for (const {item: sibling, parent: siblingParent} of entries.values()) {
-          if (parent === siblingParent && branch(sibling) && !sibling.disabled) opened.add(sibling.id);
+          if (parent === siblingParent && branch(sibling)) opened.add(sibling.id);
         }
         break;
       default: {

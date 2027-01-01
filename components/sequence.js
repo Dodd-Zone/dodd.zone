@@ -26,7 +26,7 @@ export function whileVisible(host, start, stop, threshold = .3) {
   }, {threshold}).observe(host);
 }
 
-export function sequence(host, {unit = 450, hold = 8, loop = true} = {}) {
+export function sequence(host, {unit = 450, hold = 8} = {}) {
   const parts = [...host.querySelectorAll('[data-at]')].map(node => ({node, at: Number(node.dataset.at)}));
   const last = Math.max(...parts.map(part => part.at));
   const typed = new Map([...host.querySelectorAll('[data-type]')].map(node => [node, node.textContent]));
@@ -53,7 +53,6 @@ export function sequence(host, {unit = 450, hold = 8, loop = true} = {}) {
     host.style.setProperty('--step', Math.min(1, step / last).toFixed(3));
   }
   function next() {
-    if (!loop && step >= last) return;
     step = step >= last + hold ? 0 : step + 1;
     show();
     timer = setTimeout(next, unit);
